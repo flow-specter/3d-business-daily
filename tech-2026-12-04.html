@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维技术日报 · 2026 年 12 月 4 日</title>
+<style>
+:root{color-scheme:light;--ink:#302e2b;--muted:#665e53;--line:#dfd7ca;--accent:#93432e;--paper:#faf9f5;--wash:#f0ebe1}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Source Sans 3",system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 24px 64px} a{color:var(--accent);text-underline-offset:3px} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px} .brand{color:var(--ink);font-weight:650;margin-right:auto}
+header{padding:24px 0 12px} h1{font:500 clamp(2rem,7vw,3.2rem)/1.2 "Instrument Serif","Songti SC",Georgia,serif;margin:0 0 10px}
+p{margin:8px 0}.meta,figcaption,footer{font-size:14px;color:var(--muted)} .summary{background:var(--wash);padding:14px 20px;border-radius:7px}
+.summary h2{margin:0;font-size:17px}.summary ul{margin:4px 0;padding-left:20px} details{padding:14px 0} summary{cursor:pointer;color:var(--muted)}
+.contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin-top:10px}
+article{border-top:1px solid var(--line);padding:24px 0;scroll-margin-top:14px} .section-name{color:var(--accent);font-size:14px;font-weight:650}
+article h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.3;margin:3px 0 4px}
+figure{margin:14px 0 10px} figure img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{margin-top:5px} .source{font-size:14px;display:flex;gap:8px 16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-top:16px} button{cursor:pointer;padding:4px 8px;background:transparent;color:var(--accent);font:inherit;border:1px solid var(--line);border-radius:4px}
+@media(max-width:550px){main{padding:21px 16px 40px}.contents{grid-template-columns:1fr}.brand{width:100%}header{padding-top:18px}}
+@media print{main{padding:0}nav,details,button,.top-link{display:none}article{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav aria-label="站点导航"><span class="brand">三维技术日报</span><a href="tech.html">最新一期</a><a href="tech-archive.html">往期日报</a><a href="index.html">行业日报</a></nav>
+<header><h1>三维技术日报</h1><p class="meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 6 篇论文 · <a href="tech-2026-12-04.html">本期固定链接</a></p></header>
+<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">20 秒速读</h2><ul>
+<li>4K4World 用不到 10 张输入照片，约 2 秒生成可用于 4K 新视角渲染的场景。</li>
+<li>TracksTo4DGS 用密集三维轨迹重建单目动态视频，六个基准平均 24.66 dB。</li>
+<li>ABRA-CAD 在 748 件 ABC 零件上达到 0.864 平均体积 IoU，其中包含截面拉伸兜底。</li>
+</ul></section>
+<details open><summary>本期目录</summary><nav class="contents" aria-label="本期目录"><a href="#3dgs">三维高斯 · 4K4World</a><a href="#4dgs">四维高斯 · TracksTo4DGS</a><a href="#world">世界模型 · WorldLifter</a><a href="#completion">三维模型补全 · DinoComplete</a><a href="#generation">三维生成 · MeshAxiom</a><a href="#mesh2cad">Mesh2CAD · ABRA-CAD</a></nav></details>
+<article id="3dgs">
+<div class="section-name">三维高斯</div>
+<h2>4K4World</h2>
+<p class="meta">12 月 1 日 · arXiv 预印本</p>
+<p><strong>2.16 秒完成场景重建</strong>。在 DL3DV 上，用不到 10 张朝前拍摄的 4K 照片重建场景。4K 新视角的 LPIPS 为 0.239，LGTM-DS 为 0.291。评测统一限定在参考视角的视锥内。</p>
+<figure>
+<a href="https://arxiv.org/html/2612.01299v1/fig/teaser_verson8.jpg" aria-label="查看 4K4World 原图"><img src="https://arxiv.org/html/2612.01299v1/fig/teaser_verson8.jpg" alt="图 1 · 放大看纹理和细边缘。"  decoding="async"></a>
+<figcaption>图 1 · 放大看纹理和细边缘。 <a href="https://arxiv.org/html/2612.01299v1/fig/teaser_verson8.jpg">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2612.01299">论文全文</a><a href="https://weiyixue999.github.io/4K4World.github.io/">项目与演示</a></div>
+</article>
+<article id="4dgs">
+<div class="section-name">四维高斯</div>
+<h2>TracksTo4DGS</h2>
+<p class="meta">11 月 30 日 · arXiv 预印本</p>
+<p><strong>六个基准平均 24.66 dB</strong>。从单目视频提取三维轨迹，为每条轨迹预测一个高斯的外观，无需逐段优化。六个新视角合成基准的平均 PSNR 为 24.66 dB，MoVieS 为 21.58 dB。论文按固定窗口评测，每个窗口内交错留出测试帧。</p>
+<figure>
+<a href="https://arxiv.org/html/2612.00210v1/qualitative_pdf.png" aria-label="查看 TracksTo4DGS 原图"><img src="https://arxiv.org/html/2612.00210v1/qualitative_pdf.png" alt="图 3 · 右侧时空切片展示单帧不易看出的运动跳变。" loading="lazy" decoding="async"></a>
+<figcaption>图 3 · 右侧时空切片展示单帧不易看出的运动跳变。 <a href="https://arxiv.org/html/2612.00210v1/qualitative_pdf.png">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2612.00210">论文全文</a><a href="https://research.nvidia.com/labs/par/projects/tracks-to-4dgs/">项目与演示</a></div>
+</article>
+<article id="world">
+<div class="section-name">世界模型</div>
+<h2>WorldLifter</h2>
+<p class="meta">12 月 1 日 · arXiv 预印本</p>
+<p><strong>同视角夹爪接触命中率 88%</strong>。从单张照片恢复任务相关物体，以物理仿真提供运动和接触约束，再由视频模型渲染。论文同视角评测中，夹爪接触命中率为 88%，Cosmos-Transfer 为 82%。生成需要相应的仿真轨迹。</p>
+<figure>
+<a href="https://arxiv.org/html/2612.00969v1/exp_fig_ours.png" aria-label="查看 WorldLifter 原图"><img src="https://arxiv.org/html/2612.00969v1/exp_fig_ours.png" alt="图 3 · 看抓取、颗粒与布料交互如何由仿真驱动。" loading="lazy" decoding="async"></a>
+<figcaption>图 3 · 看抓取、颗粒与布料交互如何由仿真驱动。 <a href="https://arxiv.org/html/2612.00969v1/exp_fig_ours.png">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2612.00969">论文全文</a></div>
+</article>
+<article id="completion">
+<div class="section-name">三维模型补全</div>
+<h2>DinoComplete</h2>
+<p class="meta">5 月 26 日首发 · 11 月 9 日更新至 v3 · 补读</p>
+<p><strong>未见类别平均 IoU 53.0%</strong>。把多视角 DINO 特征蒸馏到三维体素，推理时从残缺扫描的 TSDF 预测语义特征和补全几何。ShapeNet 未见类别的平均 IoU 为 53.0%，Bridge-Shape 为 53.5%。</p>
+<figure>
+<a href="https://arxiv.org/html/2605.26949v3/Results-main.png" aria-label="查看 DinoComplete 原图"><img src="https://arxiv.org/html/2605.26949v3/Results-main.png" alt="图 5 · 对照编织篮孔洞与笔记本背面的保留情况。" loading="lazy" decoding="async"></a>
+<figcaption>图 5 · 对照编织篮孔洞与笔记本背面的保留情况。 <a href="https://arxiv.org/html/2605.26949v3/Results-main.png">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2605.26949">论文全文</a></div>
+</article>
+<article id="generation">
+<div class="section-name">三维生成</div>
+<h2>MeshAxiom</h2>
+<p class="meta">11 月 26 日 · arXiv 预印本</p>
+<p><strong>2K 面预算下 CD 为 0.1278</strong>。从单图直接生成指定面数预算的网格。在作者的 500 件开发集上，平均 Chamfer Distance 为 0.1278，原生 TRELLIS 为 0.3009。相邻面法线一致性仍有差距。</p>
+<figure>
+<a href="https://arxiv.org/html/2611.36484v1/stack_teaser.png" aria-label="查看 MeshAxiom 原图"><img src="https://arxiv.org/html/2611.36484v1/stack_teaser.png" alt="图 1 · 上半部的线框展示生成资产的三角面分布。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 上半部的线框展示生成资产的三角面分布。 <a href="https://arxiv.org/html/2611.36484v1/stack_teaser.png">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2611.36484">论文全文</a><a href="https://alaya-lab.github.io/MeshAxiom/">项目与演示</a></div>
+</article>
+<article id="mesh2cad">
+<div class="section-name">Mesh2CAD</div>
+<h2>ABRA-CAD</h2>
+<p class="meta">11 月 27 日 · arXiv 预印本</p>
+<p><strong>748 件零件平均体积 IoU 0.864</strong>。先从网格拟合曲面并构造实体，再搜索可执行的 CadQuery 程序。748 件 ABC 零件上，启用截面拉伸兜底的平均归一化体积 IoU 为 0.864，CADENA 为 0.672。单独使用程序搜索时为 0.648。</p>
+<figure>
+<a href="https://arxiv.org/html/2611.37420v1/fig_pipeline_v7_14610.png" aria-label="查看 ABRA-CAD 原图"><img src="https://arxiv.org/html/2611.37420v1/fig_pipeline_v7_14610.png" alt="图 1 · 顺着网格、曲面与实体一路看最终 CadQuery 程序。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 顺着网格、曲面与实体一路看最终 CadQuery 程序。 <a href="https://arxiv.org/html/2611.37420v1/fig_pipeline_v7_14610.png">查看原图</a></figcaption>
+</figure>
+<div class="source"><a href="https://arxiv.org/html/2611.37420">论文全文</a></div>
+</article>
+<p class="meta">论文日期以 arXiv 提交记录为准。配图来自各论文，点击可看原图。</p>
+<button type="button" onclick="window.print()">打印</button>
+<footer><a class="top-link" href="#top">返回顶部</a></footer>
+</main>
+</body>
+</html>
