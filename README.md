@@ -1,9 +1,14 @@
 # 三维商业观察
 
-每日三维扫描、三维打印、空间智能商业简报。
+公开三维行业资料门户。
 
-- `index.html`：最新一期，固定访问入口。
-- `YYYY-MM-DD.html`：当日固定快照。
-- `archive.html`：历史索引。
+- index.html：门户首页
+- business.html：最新行业日报
+- tech.html：最新技术日报
+- scanning.html / printing.html：主题索引
+- papers.html：六方向论文索引
+- interviews.html：公开人物访谈
+- companies.html / search.html：公司与全文检索
+- YYYY-MM-DD.html / tech-YYYY-MM-DD.html：可修订的日期归档
 
-通过 GitHub Pages 从 main 分支根目录发布。页面不包含推送密钥和本机配置。
+新增日期HTML后运行 `python build_site.py`，更新门户、索引、RSS与站点地图。所有发布只含公开资料。

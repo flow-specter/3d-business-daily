@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维技术日报 · 2026 年 12 月 6 日</title>
+<style>
+:root{color-scheme:light;--ink:#302e2b;--muted:#665e53;--line:#dfd7ca;--accent:#93432e;--paper:#faf9f5;--wash:#f0ebe1}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Source Sans 3",system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 24px 64px} a{color:var(--accent);text-underline-offset:3px} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px} .brand{color:var(--ink);font-weight:650;margin-right:auto}
+header{padding:24px 0 12px} h1{font:500 clamp(2rem,7vw,3.2rem)/1.2 "Instrument Serif","Songti SC",Georgia,serif;margin:0 0 10px}
+p{margin:8px 0}.meta,figcaption,footer{font-size:14px;color:var(--muted)} .summary{background:var(--wash);padding:14px 20px;border-radius:7px}
+.summary h2{margin:0;font-size:17px}.summary ul{margin:4px 0;padding-left:20px} details{padding:14px 0} summary{cursor:pointer;color:var(--muted)}
+.contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin-top:10px}
+article{border-top:1px solid var(--line);padding:24px 0;scroll-margin-top:14px} .section-name{color:var(--accent);font-size:14px;font-weight:650}
+article h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.3;margin:3px 0 4px}
+figure{margin:14px 0 10px} figure img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{margin-top:5px} .source{font-size:14px;display:flex;gap:8px 16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-top:16px} button{cursor:pointer;padding:4px 8px;background:transparent;color:var(--accent);font:inherit;border:1px solid var(--line);border-radius:4px}
+@media(max-width:550px){main{padding:21px 16px 40px}.contents{grid-template-columns:1fr}.brand{width:100%}header{padding-top:18px}}
+@media print{main{padding:0}nav,details,button,.top-link{display:none}article{break-inside:avoid}body{background:#fff}}
+</style>
+<link rel="canonical" href="https://flow-specter.github.io/3d-business-daily/tech-2026-12-06.html"></head>
+<body><nav data-portal-nav="true" aria-label="网站导航" style="max-width:900px;margin:0 auto;padding:15px 18px;border-bottom:1px solid #ded7cb;display:flex;gap:18px;flex-wrap:wrap;font:13px/1.7 system-ui;background:#faf8f3"><a href="index.html">三维商业观察 · 首页</a><a href="business.html">行业日报</a><a href="papers.html">论文前沿</a><a href="interviews.html">人物访谈</a><a href="search.html">搜索</a></nav>
+<main id="top">
+<nav aria-label="站点导航"><span class="brand">三维技术日报</span><a href="tech.html">最新一期</a><a href="tech-archive.html">往期日报</a><a href="business.html">行业日报</a></nav>
+<header><h1>三维技术日报</h1><p class="meta"><time datetime="2026-12-06">2026 年 12 月 6 日</time> · 6 篇论文 · <a href="tech-2026-12-06.html">本期固定链接</a></p></header>
+<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">20 秒速读</h2><ul><li>EGSplat 用多视角证据约束高斯更新，DL3DV-10K 八视角达到 22.44 dB。</li><li>GAMMA 用单目视频一次前向预测 4D 高斯，DynamicReplica 达到 20.10 dB。</li><li>BRepFacetGen 先恢复 CAD 面分区，论文报告面实例分割 F1 为 0.7470。</li></ul></section>
+<details open><summary>本期目录</summary><nav class="contents" aria-label="本期目录"><a href="#3dgs">三维高斯 · EGSplat</a><a href="#4dgs">四维高斯 · GAMMA</a><a href="#world">世界模型 · SAM-WM</a><a href="#completion">三维模型补全 · AnchorComplete</a><a href="#generation">三维生成 · PhysAg3D</a><a href="#mesh2cad">Mesh2CAD · BRepFacetGen</a></nav></details>
+<article id="3dgs">
+<div class="section-name">三维高斯</div><h2>EGSplat</h2><p class="meta">12 月 3 日 · arXiv 预印本</p>
+<p><strong>按多视角证据调整每个高斯的几何更新</strong>。根据可见性、视差和基线深度比衡量观测支持，对证据少的高斯施加更强的位置约束。在 DL3DV-10K 的 8 视角设置下，PSNR 为 22.44 dB，SparseGS 为 20.81 dB。初始化使用 MASt3R 对齐的几何。</p>
+<figure><a href="https://arxiv.org/html/2612.05541v1/pipeline_v2.png"><img src="https://arxiv.org/html/2612.05541v1/pipeline_v2.png" alt="图 1 · 观察角度支持如何影响几何更新、增密和透明度。"  decoding="async"></a><figcaption>图 1 · 观察角度支持如何影响几何更新、增密和透明度。 <a href="https://arxiv.org/html/2612.05541v1/pipeline_v2.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.05541">论文全文</a><a href="https://tanveeryounis.github.io/EGSplat/">项目与演示</a></div>
+</article>
+<article id="4dgs">
+<div class="section-name">四维高斯</div><h2>GAMMA</h2><p class="meta">12 月 3 日 · arXiv 首发，作者注明 NeurIPS 2026 接收</p>
+<p><strong>单目视频一次前向得到 4D 高斯</strong>。联合预测随时间变化的场景几何、外观和运动。DynamicReplica 上，PSNR 为 20.10 dB，4DGT 为 18.08 dB。论文演示主要涵盖局部视角的交互式渲染。</p>
+<figure><a href="https://arxiv.org/html/2612.04905v1/Teaser.png"><img src="https://arxiv.org/html/2612.04905v1/Teaser.png" alt="图 1 · 对照输入视频、不同时间和不同相机视角的渲染。" loading="lazy" decoding="async"></a><figcaption>图 1 · 对照输入视频、不同时间和不同相机视角的渲染。 <a href="https://arxiv.org/html/2612.04905v1/Teaser.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.04905">论文全文</a><a href="https://weiqi-zhang.github.io/GAMMA">项目与演示</a></div>
+</article>
+<article id="world">
+<div class="section-name">世界模型</div><h2>SAM-WM</h2><p class="meta">12 月 1 日 · arXiv 预印本</p>
+<p><strong>用目标分割掩膜做规划</strong>。在冻结的 SAM3 特征空间预测动作后果，用广义 IoU 评估候选轨迹。在 Push-T 上，掩膜目标的成功率为 83 ± 2%，同用掩膜的 DINO-WM 为 19 ± 1%，用完整目标图的 LeWM 为 96 ± 3%。</p>
+<figure><a href="https://arxiv.org/html/2612.01651v1/x1.png"><img src="https://arxiv.org/html/2612.01651v1/x1.png" alt="图 1 · 从候选动作预测未来特征，再解码为可评分的掩膜。" loading="lazy" decoding="async"></a><figcaption>图 1 · 从候选动作预测未来特征，再解码为可评分的掩膜。 <a href="https://arxiv.org/html/2612.01651v1/x1.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.01651">论文全文</a><a href="https://lorebianchi98.github.io/SAM-WM/">项目与演示</a></div>
+</article>
+<article id="completion">
+<div class="section-name">三维模型补全</div><h2>AnchorComplete</h2><p class="meta">11 月 2 日 · arXiv 预印本 · 补读</p>
+<p><strong>从四视角点云补全有实际尺度的场景</strong>。把局部观测点和全局场景特征注入生成模型，再以固定物理尺寸的窗口逐步细化。Replica 四视角设置下，完整场景 Chamfer Distance 为 0.067，Seen2Scene 为 0.132。可见区 CD 为 0.055，DA3 为 0.048。</p>
+<figure><a href="https://arxiv.org/html/2611.03228v1/teaser_v9.png"><img src="https://arxiv.org/html/2611.03228v1/teaser_v9.png" alt="图 1 · 看分层展示的建筑网格，以及原始点云未覆盖的区域。" loading="lazy" decoding="async"></a><figcaption>图 1 · 看分层展示的建筑网格，以及原始点云未覆盖的区域。 <a href="https://arxiv.org/html/2611.03228v1/teaser_v9.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2611.03228">论文全文</a><a href="https://wrchen530.github.io/anchor-complete/">项目与演示</a></div>
+</article>
+<article id="generation">
+<div class="section-name">三维生成</div><h2>PhysAg3D</h2><p class="meta">10 月 29 日 · arXiv 预印本 · 补读</p>
+<p><strong>从单张照片生成可交互资产</strong>。在带纹理网格上构造部件、关节和可变形区域，再用交互渲染纠正结果。作者在 50 个物体、110 个预定义动作上评估，所有动作均无可见失稳的物体占 88%，aDSL 为 42%。该指标以视频中可见的稳定性判定。</p>
+<figure><a href="https://arxiv.org/html/2610.39924v1/teaserdba_mfp.png"><img src="https://arxiv.org/html/2610.39924v1/teaserdba_mfp.png" alt="图 1 · 看笔记本支架关节和耳机耳垫的局部形变。" loading="lazy" decoding="async"></a><figcaption>图 1 · 看笔记本支架关节和耳机耳垫的局部形变。 <a href="https://arxiv.org/html/2610.39924v1/teaserdba_mfp.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2610.39924">论文全文</a><a href="https://supra-3d.github.io/PhysAg3D/">项目与演示</a></div>
+</article>
+<article id="mesh2cad">
+<div class="section-name">Mesh2CAD</div><h2>BRepFacetGen</h2><p class="meta">12 月 2 日 · arXiv 预印本</p>
+<p><strong>先生成 CAD 面分区，再拟合 B-Rep</strong>。用条件潜变量表示同一物体的多种面分区，对解码网格做曲面拟合与拓扑重建。面实例分割的 F1 为 0.7470，表中对照 HP-Net 为 0.5896。这个数字衡量分割，论文另评估了下游 B-Rep 的连通性。</p>
+<figure><a href="https://arxiv.org/html/2612.03899v1/figures/prob_latent.png"><img src="https://arxiv.org/html/2612.03899v1/figures/prob_latent.png" alt="图 1 · 看几何潜变量与面标签潜变量如何共同解码。" loading="lazy" decoding="async"></a><figcaption>图 1 · 看几何潜变量与面标签潜变量如何共同解码。 <a href="https://arxiv.org/html/2612.03899v1/figures/prob_latent.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.03899">论文全文</a></div>
+</article>
+<p class="meta">论文日期以 arXiv 提交记录为准。配图来自各论文，点击可看原图。</p>
+<button type="button" onclick="window.print()">打印</button>
+<footer><a class="top-link" href="#top">返回顶部</a></footer>
+</main>
+</body>
+</html>
