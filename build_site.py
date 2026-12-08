@@ -1,6 +1,6 @@
 """Build the public portal from dated commercial and technical HTML editions."""
 from pathlib import Path
-import re,json,html,datetime,xml.etree.ElementTree as ET
+import re,json,html,datetime,hashlib,xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).parent
 BASE='https://flow-specter.github.io/3d-business-daily/'
@@ -38,7 +38,14 @@ def nav(active):
 
 def page(name,title,body,description='三维扫描、三维打印、公开行业资料与前沿论文。'):
     document=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · 三维商业观察</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE+name}"><meta property="og:title" content="{esc(title)} · 三维商业观察"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+name}"><meta name="theme-color" content="#faf8f3"><link rel="alternate" type="application/rss+xml" title="三维商业观察更新" href="feed.xml"><style>{CSS}</style></head><body>{nav(name)}<main id="main">{body}</main><footer class="footer"><div><strong>三维商业观察</strong><p>整理公开信息，连接产品、研究与行业人物。</p></div><div><a href="about.html">来源与更正</a><a href="archive.html">历史日报</a><a href="tech-archive.html">论文归档</a><a href="feed.xml">RSS订阅</a></div></footer></body></html>'
+    document=document.replace('</body>',interaction_script()+'</body>')
     (ROOT/name).write_text(document,encoding='utf-8')
+
+def interaction_script():
+    asset=ROOT/'water-flow.js'
+    if not asset.exists():return ''
+    version=hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
+    return f'<script data-water-flow="true" src="water-flow.js?v={version}" defer></script>'
 
 def edition_paths(tech=False):return sorted(ROOT.glob('tech-20??-??-??.html' if tech else '20??-??-??.html'),reverse=True)
 
@@ -145,6 +152,8 @@ def article_nav():
         if 'rel="canonical"' not in s:s=s.replace('</head>',f'<link rel="canonical" href="{BASE+p.name}"></head>',1)
         s=re.sub(r'<style data-site-theme="black-orange">.*?</style>','',s,flags=re.S)
         s=s.replace('</head>','<style data-site-theme="black-orange">'+THEME_CSS+'</style></head>',1)
+        s=re.sub(r'<script data-water-flow="true"[^>]*></script>','',s)
+        s=s.replace('</body>',interaction_script()+'</body>')
         p.write_text(s,encoding='utf-8')
 
 def build_ai_people():
