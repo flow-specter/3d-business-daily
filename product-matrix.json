@@ -1,78 +1,622 @@
 {
   "reviewed": "2026-12-08",
   "scanning": [
-    {"brand":"创想三维 / Creality","focus":"便携扫描、零件逆向与专业扫描","summary":"Ferret · Otter · Pika · Raptor · Sermoon","sources":[{"title":"官方扫描仪目录","url":"https://store.creality.com/collections/scanners"}],"families":[
-      {"category":"便携与通用","models":"Ferret Pro；Otter、Otter Lite/Basic；Pika","status":"官方商店列示"},
-      {"category":"Raptor系列","models":"Raptor、Raptor Pro、Raptor Pro Max、RaptorX","status":"官方商店列示"},
-      {"category":"Sermoon系列","models":"Sermoon S1、P1、P1S、X1","status":"官方商店列示"},
-      {"category":"连接配件","models":"Scan Bridge","status":"配件，不是独立扫描仪"}
-    ]},
-    {"brand":"先临三维 / SHINING 3D","focus":"从创客扫描到工业检测","summary":"EINSTAR · EinScan · FreeScan · OptimScan","sources":[{"title":"官方手持扫描与产品分类","url":"https://www.shining3d.com/handheld-3d-scanner"},{"title":"EINSTAR产品入口","url":"https://www.einstar.com/"}],"families":[
-      {"category":"EINSTAR","models":"EZ GO、Rockit、EINSTAR 2、VEGA","status":"官方目录列示；手机、电脑与一体机路线并存"},
-      {"category":"EinScan专业设计","models":"Trak、Libre、Rigil系列、H2；SP V2、SE V2桌面机","status":"官方目录列示"},
-      {"category":"FreeScan工业测量","models":"Omni系列、Combo系列、UE Nova系列、Trio、UE Pro2；Trak Nova、Trak ProW+","status":"官方目录列示"},
-      {"category":"固定式与自动化","models":"OptimScan Q12/Q9、Q12/Q9 HD、AutoScan Inspec2、RobotScan系列","status":"官方目录列示"}
-    ]},
-    {"brand":"知象光电 / Revopoint","focus":"便携扫描、一体机、计量与光学跟踪","summary":"POP · RANGE · MINI · MIRACO · Metro · Trackit","sources":[{"title":"官方产品分类与型号","url":"https://www.revopoint3d.com/"}],"families":[
-      {"category":"便携与细节","models":"INSPIRE 2、POP 3 Plus、POP 4、MINI 2、RANGE 3 / RANGE 3 Pro","status":"官方目录列示"},
-      {"category":"一体机","models":"MIRACO、MIRACO Plus","status":"官方目录列示"},
-      {"category":"一体机新产品","models":"MIRACO 2","status":"官方入口仍指向Kickstarter众筹"},
-      {"category":"工业与跟踪","models":"MetroX系列、MetroY / Pro / Ultra；Trackit、Trackit SR；Metrohub机器人系统","status":"官方目录列示"},
-      {"category":"新品预告","models":"MetroZ / MetroZ Plus","status":"官网标注Coming Soon，未列作已交付产品"}
-    ]},
-    {"brand":"思看科技 / SCANOLOGY、3DeVOK","focus":"工业测量与专业设计，两条品牌线","summary":"KSCAN · SIMSCAN · NimbleTrack · 3DeVOK","sources":[{"title":"SCANOLOGY官方产品目录","url":"https://www.3d-scantech.com/products6038/"},{"title":"3DeVOK官方目录与双品牌介绍","url":"https://www.3devok.com/"}],"families":[
-      {"category":"SCANOLOGY手持","models":"KSCAN-E、KSCAN-X；SIMSCAN、SIMSCAN-E、SIMSCAN-E/S Gen2","status":"官方目录列示"},
-      {"category":"跟踪与自动化","models":"NimbleTrack / CR、TrackScan GO、TrackScan Sharp / Sharp-Z；AM-CELL C、AM-DESK","status":"官方目录列示"},
-      {"category":"3DeVOK专业设计","models":"MQ、MT、MT Gen2","status":"官方目录列示；与SCANOLOGY分品牌展示"},
-      {"category":"软件与配件","models":"DefinSight、DefinSight Mobile、DefinSight MODEL；3DeVOK Studio、Mapping、Airgo无线手柄","status":"软件及配件，单独区分于扫描仪"}
-    ]},
-    {"brand":"拓竹 / Bambu Lab","focus":"从扫描到编辑、切片与打印","summary":"S1 · Bambu Scan","sources":[{"title":"S1官方发布与软件说明","url":"https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/"}],"families":[
-      {"category":"无线手持","models":"S1","status":"2026-11-26正式发布；无线传输至电脑处理"},
-      {"category":"配套软件","models":"Bambu Scan","status":"Windows版；发布文称macOS支持后续提供"}
-    ]},
-    {"brand":"Artec 3D","focus":"专业彩色采集、工业计量与大场景","summary":"Eva · Leo · Spider · Micro · Point · Ray · Jet","sources":[{"title":"官方扫描仪与软件目录","url":"https://www.artec3d.com/portable-3d-scanners"}],"families":[
-      {"category":"手持彩色与一体机","models":"Eva、Leo、Spider II","status":"官方目录列示；Leo内置计算机、屏幕与电池"},
-      {"category":"精密与计量","models":"Micro II、Neo、Point II、Metrology Kit","status":"官方目录列示"},
-      {"category":"大场景","models":"Ray II、Jet","status":"官方目录列示；Jet为SLAM LiDAR路线"},
-      {"category":"软件","models":"Artec Studio 20、Studio Lite、Twins、Artec Cloud","status":"软件产品"}
-    ]},
-    {"brand":"ELEGOO","focus":"打印厂商扩展扫描产品线","summary":"M1 Ultra","sources":[{"title":"官方扫描仪目录","url":"https://www.elegoo.com/collections/3d-scanners"},{"title":"M1 Ultra产品页","url":"https://www.elegoo.com/products/elegoo-m1-ultra-3d-scanner"}],"families":[
-      {"category":"扫描产品","models":"M1 Ultra","status":"已有官方产品页；全球集合页显示Sold out，地区供货另查"}
-    ]}
+    {
+      "brand": "创想三维 / Creality",
+      "focus": "便携扫描、零件逆向与专业扫描",
+      "summary": "Ferret · Otter · Pika · Raptor · Sermoon",
+      "sources": [
+        {
+          "title": "官方扫描仪目录",
+          "url": "https://store.creality.com/collections/scanners"
+        }
+      ],
+      "families": [
+        {
+          "category": "便携与通用",
+          "models": "Ferret Pro；Otter、Otter Lite/Basic；Pika",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "Raptor系列",
+          "models": "Raptor、Raptor Pro、Raptor Pro Max、RaptorX",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "Sermoon系列",
+          "models": "Sermoon S1、P1、P1S、X1",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "连接配件",
+          "models": "Scan Bridge",
+          "status": "配件，不是独立扫描仪"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Pika",
+          "src": "https://cdn.creality.com/ow/product-info/a1e61bb7-a013-4e8c-aa01-f9d0bbddb59e.png",
+          "source": "https://www.creality.com/products/creality-pika",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Raptor Pro Max",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_2_0acb98b8-205f-477c-a0e1-6683104650be.jpg?v=1794276164",
+          "source": "https://store.creality.com/products/creality-raptor-pro-max-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "先临三维 / SHINING 3D",
+      "focus": "从创客扫描到工业检测",
+      "summary": "EINSTAR · EinScan · FreeScan · OptimScan",
+      "sources": [
+        {
+          "title": "官方手持扫描与产品分类",
+          "url": "https://www.shining3d.com/handheld-3d-scanner"
+        },
+        {
+          "title": "EINSTAR产品入口",
+          "url": "https://www.einstar.com/"
+        }
+      ],
+      "families": [
+        {
+          "category": "EINSTAR",
+          "models": "EZ GO、Rockit、EINSTAR 2、VEGA",
+          "status": "官方目录列示；手机、电脑与一体机路线并存"
+        },
+        {
+          "category": "EinScan专业设计",
+          "models": "Trak、Libre、Rigil系列、H2；SP V2、SE V2桌面机",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "FreeScan工业测量",
+          "models": "Omni系列、Combo系列、UE Nova系列、Trio、UE Pro2；Trak Nova、Trak ProW+",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "固定式与自动化",
+          "models": "OptimScan Q12/Q9、Q12/Q9 HD、AutoScan Inspec2、RobotScan系列",
+          "status": "官方目录列示"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "EINSTAR Rockit",
+          "src": "https://www.einstar.com/cdn/shop/files/image_5.webp?v=1778742465&width=4001",
+          "source": "https://www.einstar.com/products/einstar-rockit",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EINSTAR VEGA",
+          "src": "https://www.einstar.com/cdn/shop/files/1400x1160px-vega_b057b966-a00e-4d71-a9d9-f32aca884054.jpg?format=webp&v=1757387466&width=1400",
+          "source": "https://www.einstar.com/products/einstar-vega",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "知象光电 / Revopoint",
+      "focus": "便携扫描、一体机、计量与光学跟踪",
+      "summary": "POP · RANGE · MINI · MIRACO · Metro · Trackit",
+      "sources": [
+        {
+          "title": "官方产品分类与型号",
+          "url": "https://www.revopoint3d.com/"
+        }
+      ],
+      "families": [
+        {
+          "category": "便携与细节",
+          "models": "INSPIRE 2、POP 3 Plus、POP 4、MINI 2、RANGE 3 / RANGE 3 Pro",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "一体机",
+          "models": "MIRACO、MIRACO Plus",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "一体机新产品",
+          "models": "MIRACO 2",
+          "status": "官方入口仍指向Kickstarter众筹"
+        },
+        {
+          "category": "工业与跟踪",
+          "models": "MetroX系列、MetroY / Pro / Ultra；Trackit、Trackit SR；Metrohub机器人系统",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "新品预告",
+          "models": "MetroZ / MetroZ Plus",
+          "status": "官网标注Coming Soon，未列作已交付产品"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "POP 4",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/b58ce7b99582c961375527c3c6b27ebb_c77b70d8-3b0a-4851-bdcc-6f70701c34fc.png?v=1780653589&width=640",
+          "source": "https://www.revopoint3d.com/products/pop4-wireless-hybrid-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MIRACO Plus",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/MIRACO_Plus.jpg?v=1775559464&width=640",
+          "source": "https://www.revopoint3d.com/products/all-in-one-3d-scanner-miracoplus",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "思看科技 / SCANOLOGY、3DeVOK",
+      "focus": "工业测量与专业设计，两条品牌线",
+      "summary": "KSCAN · SIMSCAN · NimbleTrack · 3DeVOK",
+      "sources": [
+        {
+          "title": "SCANOLOGY官方产品目录",
+          "url": "https://www.3d-scantech.com/products6038/"
+        },
+        {
+          "title": "3DeVOK官方目录与双品牌介绍",
+          "url": "https://www.3devok.com/"
+        }
+      ],
+      "families": [
+        {
+          "category": "SCANOLOGY手持",
+          "models": "KSCAN-E、KSCAN-X；SIMSCAN、SIMSCAN-E、SIMSCAN-E/S Gen2",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "跟踪与自动化",
+          "models": "NimbleTrack / CR、TrackScan GO、TrackScan Sharp / Sharp-Z；AM-CELL C、AM-DESK",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "3DeVOK专业设计",
+          "models": "MQ、MT、MT Gen2",
+          "status": "官方目录列示；与SCANOLOGY分品牌展示"
+        },
+        {
+          "category": "软件与配件",
+          "models": "DefinSight、DefinSight Mobile、DefinSight MODEL；3DeVOK Studio、Mapping、Airgo无线手柄",
+          "status": "软件及配件，单独区分于扫描仪"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "3DeVOK MT Gen2",
+          "src": "https://i.ytimg.com/vi/CHW-YyMSY2A/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=CHW-YyMSY2A",
+          "credit": "3DeVOK 官方视频封面",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "拓竹 / Bambu Lab",
+      "focus": "从扫描到编辑、切片与打印",
+      "summary": "S1 · Bambu Scan",
+      "sources": [
+        {
+          "title": "S1官方发布与软件说明",
+          "url": "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/"
+        }
+      ],
+      "families": [
+        {
+          "category": "无线手持",
+          "models": "S1",
+          "status": "2026-11-26正式发布；无线传输至电脑处理"
+        },
+        {
+          "category": "配套软件",
+          "models": "Bambu Scan",
+          "status": "Windows版；发布文称macOS支持后续提供"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "S1",
+          "src": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2026/11/S1-000.jpg",
+          "source": "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/",
+          "credit": "Bambu Lab 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "Artec 3D",
+      "focus": "专业彩色采集、工业计量与大场景",
+      "summary": "Eva · Leo · Spider · Micro · Point · Ray · Jet",
+      "sources": [
+        {
+          "title": "官方扫描仪与软件目录",
+          "url": "https://www.artec3d.com/portable-3d-scanners"
+        }
+      ],
+      "families": [
+        {
+          "category": "手持彩色与一体机",
+          "models": "Eva、Leo、Spider II",
+          "status": "官方目录列示；Leo内置计算机、屏幕与电池"
+        },
+        {
+          "category": "精密与计量",
+          "models": "Micro II、Neo、Point II、Metrology Kit",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "大场景",
+          "models": "Ray II、Jet",
+          "status": "官方目录列示；Jet为SLAM LiDAR路线"
+        },
+        {
+          "category": "软件",
+          "models": "Artec Studio 20、Studio Lite、Twins、Artec Cloud",
+          "status": "软件产品"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Artec Leo",
+          "src": "https://prod-cdn.artec3d.com/styles/688x688/s3/block-images/leo-hero.png?itok=YT44oqoM",
+          "source": "https://www.artec3d.com/portable-3d-scanners/artec-leo",
+          "credit": "Artec 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "ELEGOO",
+      "focus": "打印厂商扩展扫描产品线",
+      "summary": "M1 Ultra",
+      "sources": [
+        {
+          "title": "官方扫描仪目录",
+          "url": "https://www.elegoo.com/collections/3d-scanners"
+        },
+        {
+          "title": "M1 Ultra产品页",
+          "url": "https://www.elegoo.com/products/elegoo-m1-ultra-3d-scanner"
+        }
+      ],
+      "families": [
+        {
+          "category": "扫描产品",
+          "models": "M1 Ultra",
+          "status": "已有官方产品页；全球集合页显示Sold out，地区供货另查"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "M1 Ultra",
+          "src": "https://www.elegoo.com/cdn/shop/files/38_-_UI.jpg?v=1793698256&width=345",
+          "source": "https://www.elegoo.com/products/elegoo-m1-ultra-3d-scanner",
+          "credit": "ELEGOO 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    }
   ],
   "printing": [
-    {"brand":"创想三维 / Creality","focus":"消费FDM、多色打印与树脂","summary":"SPARKX · Ender · K系列 · HALOT","sources":[{"title":"官方商店产品目录","url":"https://store.creality.com/"},{"title":"HALOT树脂产品目录","url":"https://store.creality.com/collections/resin-3d-printer"}],"families":[
-      {"category":"入门与开放式FDM","models":"SPARKX i7、i8；Ender-3 V3 Neo / Mega及Combo","status":"官方商店列示"},
-      {"category":"K系列FDM","models":"K2、K2 Pro、K2 Plus及Combo；K3","status":"官方商店列示"},
-      {"category":"树脂打印","models":"HALOT-X1 Neo、X1、X1 Max；HALOT-MAGE S","status":"官方商店列示"},
-      {"category":"材料与后处理","models":"CFS供料；Hyper材料；UW-03清洗固化","status":"配件、耗材与后处理，分别计入工作流"}
-    ]},
-    {"brand":"拓竹 / Bambu Lab","focus":"桌面FDM、多材料与工具切换","summary":"A2L · P2S · H2系列 · H3C · P3C","sources":[{"title":"A2L官方发布","url":"https://blog.bambulab.com/bambu-lab-a2l-creative-playground-extra-large/"},{"title":"P2S官方发布与P1系列回顾","url":"https://blog.bambulab.com/the-icon-redefined-meet-the-p2s-a-completely-reengineered-version-of-the-ultra-productive-p1-series/"},{"title":"H2S官方发布","url":"https://blog.bambulab.com/h2s-the-ultimate-single-nozzle-3d-printer-now-bigger-than-ever/"},{"title":"H2系列与X2D官方升级说明","url":"https://blog.bambulab.com/h2d-h2c-and-x2d-will-support-hybrid-printing-with-multi-orifice-nozzles/"},{"title":"P3C与H3C官方介绍","url":"https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/"}],"families":[
-      {"category":"大尺寸开放式FDM","models":"A2L / Combo","status":"已正式发布，2026-06-01全球开售（日本、韩国次日）"},
-      {"category":"封闭式FDM","models":"P2S；H2S","status":"已有官方发布页"},
-      {"category":"双喷嘴与多热端","models":"H2D、H2C、X2D","status":"官方11月升级说明列示；更新计划不等同功能已下发"},
-      {"category":"换工具多材料","models":"H3C、P3C","status":"均已正式发布；P3C发布于2026-11-24"}
-      ,{"category":"历代平台","models":"P1P、P1S、X1系列","status":"官方发布文回顾的历史平台，当前地区供货需另查"}
-    ],"note":"A1、A1 mini等其余型号待本轮官方产品页补核后扩充；本表不把发布记录当作实时库存。"},
-    {"brand":"ELEGOO","focus":"消费树脂、FDM与大尺寸打印","summary":"Centauri · Neptune · OrangeStorm · Mars · Saturn · Jupiter","sources":[{"title":"官方打印目录","url":"https://www.elegoo.com/collections/3d-printing"}],"families":[
-      {"category":"封闭式FDM","models":"Centauri Carbon、Carbon 2 Combo、Centauri 2 / Combo","status":"官方目录列示"},
-      {"category":"开放式与大尺寸FDM","models":"Neptune 4 / Pro / Plus / Max；OrangeStorm Giga","status":"官方目录列示"},
-      {"category":"树脂打印","models":"Mars 5 / Ultra；Saturn 4 / Ultra / Ultra 16K；Jupiter SE、Jupiter 2","status":"官方目录列示"}
-    ],"note":"全球集合页的缺货标记不代表各地区都缺货，库存请进入当地商店查看。"},
-    {"brand":"纵维立方 / Anycubic","focus":"消费FDM、多色与树脂","summary":"Kobra · Photon · ACE · Wash & Cure","sources":[{"title":"官方全球商店目录","url":"https://store.anycubic.com/"}],"families":[
-      {"category":"FDM","models":"Kobra 4、Kobra X、Kobra S1 / S1 Max、Kobra 3 Max V2及相关Combo","status":"官方目录列示"},
-      {"category":"树脂打印","models":"Photon P1 / P1 Max；Mono M7 / Pro / Max；Mono 4 / Ultra","status":"官方目录列示"},
-      {"category":"供料与后处理","models":"ACE 2 Pro；Wash & Cure 3 / Plus / Max","status":"配件与后处理设备"}
-    ]},
-    {"brand":"Prusa Research","focus":"桌面工程打印、多工具与企业生产","summary":"MK4S · CORE One · XL · Prusa Pro","sources":[{"title":"官方打印机目录","url":"https://www.prusa3d.com/category/3d-printers/"}],"families":[
-      {"category":"桌面FDM","models":"MK4S；CORE One+、CORE One L+","status":"官方目录列示；CORE One+标注Gen2"},
-      {"category":"多工具与升级","models":"XL+；CORE One+ INDX、CORE One L+ INDX","status":"官方目录列示，具体交付期进入订单页查询"},
-      {"category":"Prusa Pro","models":"HT90、AFS、SLX","status":"官方企业产品入口列示"}
-    ]},
-    {"brand":"Formlabs","focus":"专业树脂、尼龙粉末与后处理","summary":"Form · Fuse · PreForm · 后处理系统","sources":[{"title":"官方打印机与后处理分类","url":"https://formlabs.com/3d-printers/"}],"families":[
-      {"category":"树脂与医疗","models":"Form Studio 1；Form 4 / 4L、Form 4B / 4BL Medical","status":"官方目录列示"},
-      {"category":"SLS尼龙粉末","models":"Fuse 1+、Fuse X1","status":"官方目录列示"},
-      {"category":"软件与后处理","models":"PreForm、Dashboard；Form Wash / Cure及L系列；Fuse Sift、Fuse Blast","status":"软件及后处理，和主机共同组成工作流"}
-    ]}
+    {
+      "brand": "创想三维 / Creality",
+      "focus": "消费FDM、多色打印与树脂",
+      "summary": "SPARKX · Ender · K系列 · HALOT",
+      "sources": [
+        {
+          "title": "官方商店产品目录",
+          "url": "https://store.creality.com/"
+        },
+        {
+          "title": "HALOT树脂产品目录",
+          "url": "https://store.creality.com/collections/resin-3d-printer"
+        }
+      ],
+      "families": [
+        {
+          "category": "入门与开放式FDM",
+          "models": "SPARKX i7、i8；Ender-3 V3 Neo / Mega及Combo",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "K系列FDM",
+          "models": "K2、K2 Pro、K2 Plus及Combo；K3",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "树脂打印",
+          "models": "HALOT-X1 Neo、X1、X1 Max；HALOT-MAGE S",
+          "status": "官方商店列示"
+        },
+        {
+          "category": "材料与后处理",
+          "models": "CFS供料；Hyper材料；UW-03清洗固化",
+          "status": "配件、耗材与后处理，分别计入工作流"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "K3",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/DTC_1-1600X1600.png?v=1791806421",
+          "source": "https://store.creality.com/products/k3-multi-material-multicolor-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "HALOT-X1",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/HALOT-X1_Combo-4.jpg?v=1766648384",
+          "source": "https://store.creality.com/products/halot-x1-resin-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "拓竹 / Bambu Lab",
+      "focus": "桌面FDM、多材料与工具切换",
+      "summary": "A2L · P2S · H2系列 · H3C · P3C",
+      "sources": [
+        {
+          "title": "A2L官方发布",
+          "url": "https://blog.bambulab.com/bambu-lab-a2l-creative-playground-extra-large/"
+        },
+        {
+          "title": "P2S官方发布与P1系列回顾",
+          "url": "https://blog.bambulab.com/the-icon-redefined-meet-the-p2s-a-completely-reengineered-version-of-the-ultra-productive-p1-series/"
+        },
+        {
+          "title": "H2S官方发布",
+          "url": "https://blog.bambulab.com/h2s-the-ultimate-single-nozzle-3d-printer-now-bigger-than-ever/"
+        },
+        {
+          "title": "H2系列与X2D官方升级说明",
+          "url": "https://blog.bambulab.com/h2d-h2c-and-x2d-will-support-hybrid-printing-with-multi-orifice-nozzles/"
+        },
+        {
+          "title": "P3C与H3C官方介绍",
+          "url": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/"
+        }
+      ],
+      "families": [
+        {
+          "category": "大尺寸开放式FDM",
+          "models": "A2L / Combo",
+          "status": "已正式发布，2026-06-01全球开售（日本、韩国次日）"
+        },
+        {
+          "category": "封闭式FDM",
+          "models": "P2S；H2S",
+          "status": "已有官方发布页"
+        },
+        {
+          "category": "双喷嘴与多热端",
+          "models": "H2D、H2C、X2D",
+          "status": "官方11月升级说明列示；更新计划不等同功能已下发"
+        },
+        {
+          "category": "换工具多材料",
+          "models": "H3C、P3C",
+          "status": "均已正式发布；P3C发布于2026-11-24"
+        },
+        {
+          "category": "历代平台",
+          "models": "P1P、P1S、X1系列",
+          "status": "官方发布文回顾的历史平台，当前地区供货需另查"
+        }
+      ],
+      "note": "A1、A1 mini等其余型号待本轮官方产品页补核后扩充；本表不把发布记录当作实时库存。",
+      "gallery": [
+        {
+          "model": "P3C",
+          "src": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2026/11/P3C-001.jpg",
+          "source": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
+          "credit": "Bambu Lab 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "H2S",
+          "src": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2025/08/H2S-banner_1024x667.jpg",
+          "source": "https://blog.bambulab.com/h2s-the-ultimate-single-nozzle-3d-printer-now-bigger-than-ever/",
+          "credit": "Bambu Lab 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "A2L",
+          "src": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2026/05/BBL-A2L-00-hero.jpg",
+          "source": "https://blog.bambulab.com/bambu-lab-a2l-creative-playground-extra-large/",
+          "credit": "Bambu Lab 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "ELEGOO",
+      "focus": "消费树脂、FDM与大尺寸打印",
+      "summary": "Centauri · Neptune · OrangeStorm · Mars · Saturn · Jupiter",
+      "sources": [
+        {
+          "title": "官方打印目录",
+          "url": "https://www.elegoo.com/collections/3d-printing"
+        }
+      ],
+      "families": [
+        {
+          "category": "封闭式FDM",
+          "models": "Centauri Carbon、Carbon 2 Combo、Centauri 2 / Combo",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "开放式与大尺寸FDM",
+          "models": "Neptune 4 / Pro / Plus / Max；OrangeStorm Giga",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "树脂打印",
+          "models": "Mars 5 / Ultra；Saturn 4 / Ultra / Ultra 16K；Jupiter SE、Jupiter 2",
+          "status": "官方目录列示"
+        }
+      ],
+      "note": "全球集合页的缺货标记不代表各地区都缺货，库存请进入当地商店查看。",
+      "gallery": [
+        {
+          "model": "Centauri Carbon 2 Combo",
+          "src": "https://www.elegoo.com/cdn/shop/files/CC2C-_-260811.jpg?v=1786594709&width=345",
+          "source": "https://www.elegoo.com/collections/3d-printing/products/centauri-carbon-2-combo",
+          "credit": "ELEGOO 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Saturn 4 Ultra 16K",
+          "src": "https://www.elegoo.com/cdn/shop/files/S4U16K-_01.jpg?v=1792580753&width=345",
+          "source": "https://www.elegoo.com/collections/3d-printing/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer",
+          "credit": "ELEGOO 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "纵维立方 / Anycubic",
+      "focus": "消费FDM、多色与树脂",
+      "summary": "Kobra · Photon · ACE · Wash & Cure",
+      "sources": [
+        {
+          "title": "官方全球商店目录",
+          "url": "https://store.anycubic.com/"
+        }
+      ],
+      "families": [
+        {
+          "category": "FDM",
+          "models": "Kobra 4、Kobra X、Kobra S1 / S1 Max、Kobra 3 Max V2及相关Combo",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "树脂打印",
+          "models": "Photon P1 / P1 Max；Mono M7 / Pro / Max；Mono 4 / Ultra",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "供料与后处理",
+          "models": "ACE 2 Pro；Wash & Cure 3 / Plus / Max",
+          "status": "配件与后处理设备"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Kobra S1 Max Combo",
+          "src": "https://store.anycubic.com/cdn/shop/files/1500x1500-S1MC_de495f98-0760-4106-990e-94da2e604020.jpg?v=1775641769",
+          "source": "https://store.anycubic.com/products/kobra-s1-max-combo",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon P1",
+          "src": "https://store.anycubic.com/cdn/shop/files/P1_2b11f7e9-9d73-4091-b675-748f3fea34fd.jpg?v=1774232444",
+          "source": "https://store.anycubic.com/products/photon-p1-resin-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "Prusa Research",
+      "focus": "桌面工程打印、多工具与企业生产",
+      "summary": "MK4S · CORE One · XL · Prusa Pro",
+      "sources": [
+        {
+          "title": "官方打印机目录",
+          "url": "https://www.prusa3d.com/category/3d-printers/"
+        }
+      ],
+      "families": [
+        {
+          "category": "桌面FDM",
+          "models": "MK4S；CORE One+、CORE One L+",
+          "status": "官方目录列示；CORE One+标注Gen2"
+        },
+        {
+          "category": "多工具与升级",
+          "models": "XL+；CORE One+ INDX、CORE One L+ INDX",
+          "status": "官方目录列示，具体交付期进入订单页查询"
+        },
+        {
+          "category": "Prusa Pro",
+          "models": "HT90、AFS、SLX",
+          "status": "官方企业产品入口列示"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "CORE One+",
+          "src": "https://assets.prusa3d.com/cdn-cgi/image/width=1200,format=auto,quality=85,height=630,fit=cover/https%3A%2F%2Fstorage.googleapis.com%2Fprusa3d-content-prod-14e8-asset-manager-prod%2F0d18a028-d738-4b68-a86a-b93bafbdfa94.jpg",
+          "source": "https://www.prusa3d.com/p/3d-printers/for-makers/prusa-core-one/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "XL+",
+          "src": "https://assets.prusa3d.com/cdn-cgi/image/width=1200,format=auto,quality=85,height=630,fit=cover,trim.left=0,trim.top=113,trim.width=3567,trim.height=1873/https%3A%2F%2Fstorage.googleapis.com%2Fprusa3d-content-prod-14e8-asset-manager-prod%2Fa3d3882b-b9f2-4118-b9db-e5cf279b0cc4.jpg",
+          "source": "https://www.prusa3d.com/p/3d-printers/for-makers/original-prusa-xl/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "brand": "Formlabs",
+      "focus": "专业树脂、尼龙粉末与后处理",
+      "summary": "Form · Fuse · PreForm · 后处理系统",
+      "sources": [
+        {
+          "title": "官方打印机与后处理分类",
+          "url": "https://formlabs.com/3d-printers/"
+        }
+      ],
+      "families": [
+        {
+          "category": "树脂与医疗",
+          "models": "Form Studio 1；Form 4 / 4L、Form 4B / 4BL Medical",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "SLS尼龙粉末",
+          "models": "Fuse 1+、Fuse X1",
+          "status": "官方目录列示"
+        },
+        {
+          "category": "软件与后处理",
+          "models": "PreForm、Dashboard；Form Wash / Cure及L系列；Fuse Sift、Fuse Blast",
+          "status": "软件及后处理，和主机共同组成工作流"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Form 4",
+          "src": "https://formlabs-media.formlabs.com/filer_public_thumbnails/filer_public/85/9e/859ed97e-9f47-42b5-9a57-f0daa2b5ad51/form4_seo.jpg__640x0_q85_subsampling-2.jpg",
+          "source": "https://formlabs.com/3d-printers/form-4/",
+          "credit": "Formlabs 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Fuse 1+",
+          "src": "https://formlabs-media.formlabs.com/filer_public_thumbnails/filer_public/9d/2c/9d2ce8b7-416f-4c5a-9021-e159a5aa1474/fuse_1_page_seo.jpg__640x0_q85_subsampling-2.jpg",
+          "source": "https://formlabs.com/3d-printers/fuse-1/",
+          "credit": "Formlabs 官方产品图",
+          "reviewed": "2026-12-08"
+        }
+      ]
+    }
   ]
 }
