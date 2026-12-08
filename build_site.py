@@ -124,6 +124,7 @@ def build_ai_people():
         page(e['file'],e['name']+'：'+e['title'],body)
     body='<div class="eyebrow">PEOPLE / 行业与AI人物</div><h1>听行业与AI人物的原话</h1><p class="lede">三维产业与AI领域的公开访谈、演讲和原始资料。优先关注空间智能、世界模型、算力、代理与产品落地，保留真实日期和来源。</p><div class="topics"><a href="#ai-people">AI人物</a><a href="#industry-people">三维行业人物</a><a href="#video-index">视频收藏</a></div><div class="section-head" id="ai-people"><h2>AI人物</h2><span class="meta">历史内容按真实日期收录</span></div><div class="grid">'+cards+'</div><section class="reading" id="industry-people"><div class="section-head"><h2>三维行业人物</h2></div><h3><a href="interview-kiri-wang.html">王正男：KIRI Engine与Remy的两条产品路径</a></h3><p class="meta">新京报 · 2026-09-24 · 记者韦英姿</p><p>专业工具的收入、大众空间记录的用户与商业化阶段。</p><a class="read" href="interview-kiri-wang.html">阅读摘要与原文 →</a></section><section class="reading" id="video-index"><div class="section-head"><h2>YouTube访谈收藏</h2></div><h3><a href="https://www.youtube.com/watch?v=qn1QDDBnTA0">李飞飞、Justin Johnson、Ben Mildenhall与Martin Casado：Why Fei-Fei Li Is Betting on Spatial Intelligence ↗</a></h3><p class="meta">a16z公开节目 · 视频索引</p><p>原频道介绍聚焦World Labs、世界模型与空间智能；尚未取得完整字幕及核实精确发布日期，暂不列逐段摘要。</p><h3><a href="https://www.youtube.com/watch?v=4ZEKw97zEUk">陶冶：Chat with Dr. Tao about the H2C at Formnext ↗</a></h3><p>视频索引；未取得完整字幕，保留原视频入口。</p><p class="note">原节目、图片与视频版权归原作者。本栏目概括公开资料，观点归于原受访者，演讲、访谈与节目简介分别标注。</p></section>'
     page('interviews.html','行业与AI人物',body)
+    return entries
 
 def knowledge_lessons():
     p=ROOT/'knowledge.json'
@@ -176,13 +177,20 @@ def main():
         paths=edition_paths(tech)
         page(name,title,f'<div class="eyebrow">ARCHIVE / 按日期阅读</div><h1>{title}</h1><ul class="archive-list">'+''.join(f'<li><time>{re.search(r"20\d\d-\d\d-\d\d",p.name).group()}</time><a href="{p.name}">{"三维技术日报" if tech else "扫描与打印行业日报"} →</a></li>' for p in paths)+'</ul>')
     page('about.html','来源与更正','<article class="reading"><h1>关于三维商业观察</h1><p>这里整理三维扫描、三维打印、软件与相关研究的公开信息。行业日报、论文速报和访谈索引彼此连接，方便读者查找原始资料。</p><section><h2>内容来源</h2><p>优先引用公司公告、财务披露、产品文档、论文和作者项目页。用户反馈保留型号、条件、日期和原帖；采访观点明确归于受访者。</p></section><section><h2>数据口径</h2><p>收入、出货、终端销售、订单、交付、累计用户与付费用户分别记录；没有披露的指标保留空缺。公司总览保留统计期，不把热度当作增长。</p></section><section><h2>更正与引用</h2><p>公开页面可修订。读者发现错误可在GitHub仓库提交Issue，并提供对应页面与原始资料。本站只概括和必要短引，原视频、图片和论文版权归原权利人。</p><a class="button" href="https://github.com/flow-specter/3d-business-daily/issues">反馈资料问题 ↗</a></section></article>')
-    build_ai_people()
+    ai_people=build_ai_people()
     build_basics()
     # The home page links to the expanded people collection without duplicating interview summaries.
     home_path=ROOT/'index.html'
     home_text=home_path.read_text(encoding='utf-8').replace('行业人物与访谈','行业与AI人物').replace('公开访谈原文、视频入口与中文摘要，区分受访者表述和已披露事实。','收录三维行业与AI人物的公开访谈：李飞飞、黄仁勋、Sam Altman及三维产品创业者。')
     basic_entry='<section class="learning-start"><div class="eyebrow">基础知识</div><h2><a href="basics.html">从基础知识开始</a></h2><p>扫描仪怎么测量？切片是什么？STL和STEP有何区别？从7篇短文开始了解。</p><div class="quick"><a class="button" href="basics.html">浏览全部入门文章 →</a><a class="read" href="basics-accuracy-resolution.html">先分清精度与分辨率</a></div></section>'
     home_text=home_text.replace('<div class="section-head"><h2>最近收录</h2>',basic_entry+'<div class="section-head"><h2>最近收录</h2>',1)
+    people_cards='<section class="grid people-preview" aria-label="人物专辑预览"><article class="entry"><p class="meta">2026-09-24 · 新京报 · 访谈摘要</p><h3><a href="interview-kiri-wang.html">王正男：KIRI Engine与Remy</a></h3><p>专业扫描工具与大众空间记录，两条产品线如何发展。</p><a class="read" href="interview-kiri-wang.html">阅读摘要与原文</a></article>'
+    for e in ai_people:
+        label='访谈摘要' if e['video'] else '官方节目简介'
+        people_cards+=f'<article class="entry"><p class="meta">{esc(e["date"])} · {esc(label)}</p><h3><a href="{esc(e["file"])}">{esc(e["name"])}：{esc(e["title"])}</a></h3><p>{esc(teaser(e["desc"]))}</p><a class="read" href="{esc(e["file"])}">'+('阅读摘要与原节目' if e['video'] else '阅读简介与原节目')+'</a></article>'
+    people_cards+='</section>'
+    home_text=re.sub(r'<p class="lede">收录三维行业与AI人物的公开访谈：.*?</p><h3>.*?</h3><p class="meta">.*?</p>',people_cards,home_text,count=1,flags=re.S)
+    home_text=home_text.replace('</style>','.people-preview{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.people-preview{grid-template-columns:1fr}}</style>',1)
     home_path.write_text(home_text,encoding='utf-8')
     urls=[p.name for p in ROOT.glob('*.html')]
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+esc(u)+'</loc></url>' for u in sorted(urls))+'</urlset>',encoding='utf-8')
