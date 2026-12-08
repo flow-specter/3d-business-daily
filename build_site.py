@@ -97,6 +97,9 @@ def catalogue(name,title,desc,items,intro=''):
     body=f'<div class="eyebrow">资料索引</div><h1>{title}</h1><p class="lede">{desc}</p>{intro}<div class="tools"><input id="q" type="search" aria-label="搜索标题或全文" name="q" autocomplete="off" placeholder="{placeholder}"><select id="category" aria-label="按内容类型筛选"><option value="">全部类型</option>'+''.join(f'<option>{esc(c)}</option>' for c in cats)+'</select></div><p id="count" class="results-count" aria-live="polite"></p><div id="results" class="grid">'+''.join(card(r) for r in items[:24])+'</div><p><button class="button" id="more">加载更多资料</button></p>'+SEARCH_JS.replace('DATA',data)
     page(name,title,body,desc)
 
+def matrix_picture(photo):
+    return f'<figure class="matrix-product"><a class="matrix-image" href="{esc(photo["source"])}" aria-label="查看{esc(photo["model"])}官方来源"><img src="{esc(photo["src"])}" alt="{esc(photo["model"])}，{esc(photo["credit"])}" width="640" height="480" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="matrix-image-error" hidden>图片暂未加载<br>点击查看官方原图</span></a><figcaption><strong>{esc(photo["model"])}</strong><a href="{esc(photo["source"])}">{esc(photo["credit"])}</a></figcaption></figure>'
+
 def product_matrix(kind):
     data=json.loads((ROOT/'product-matrix.json').read_text(encoding='utf-8'))
     brands=data[kind]
@@ -107,12 +110,16 @@ def product_matrix(kind):
         gallery=b.get('gallery',[])
         if gallery:
             body+='<div class="matrix-gallery" aria-label="代表型号配图">'
-            for photo in gallery:
-                body+=f'<figure class="matrix-product"><a class="matrix-image" href="{esc(photo["source"])}" aria-label="查看{esc(photo["model"])}官方来源"><img src="{esc(photo["src"])}" alt="{esc(photo["model"])}，{esc(photo["credit"])}" width="640" height="480" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="matrix-image-error" hidden>图片暂未加载<br>点击查看官方原图</span></a><figcaption><strong>{esc(photo["model"])}</strong><a href="{esc(photo["source"])}">{esc(photo["credit"])}</a></figcaption></figure>'
+            for photo in gallery[:2]:
+                body+=matrix_picture(photo)
             body+='</div>'
         if b.get('image_pending'):
             body+='<p class="matrix-pending">待补配图：'+esc('、'.join(b['image_pending']))+'。</p>'
-        body+=f'<details><summary>查看完整型号与分类</summary><table><caption class="sr-only">{esc(b["brand"])}产品线</caption><thead><tr><th scope="col">产品线</th><th scope="col">型号与系列</th></tr></thead><tbody>'
+        toggle=f'展开全部产品（共{len(gallery)}张配图）' if len(gallery)>2 else '查看完整型号与分类'
+        body+='<details class="matrix-expand"><summary><span class="matrix-show">'+toggle+'</span><span class="matrix-hide">收起产品陈列</span></summary>'
+        if len(gallery)>2:
+            body+='<div class="matrix-gallery" aria-label="其他型号配图">'+''.join(matrix_picture(photo) for photo in gallery[2:])+'</div>'
+        body+=f'<table><caption class="sr-only">{esc(b["brand"])}产品线</caption><thead><tr><th scope="col">产品线</th><th scope="col">型号与系列</th></tr></thead><tbody>'
         for f in b['families']:
             body+=f'<tr><th scope="row">{esc(f["category"])}</th><td>{esc(f["models"])}<small>{esc(f["status"])}</small></td></tr>'
         body+='</tbody></table>'
@@ -120,6 +127,8 @@ def product_matrix(kind):
         body+='<p class="matrix-sources">'+ '　'.join('<a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a>' for source in b['sources'])+'</p></details></article>'
     body+='</div></section><div class="section-head" id="news-index"><h2>新闻与用户反馈</h2></div>'
     return body
+
+CSS += '.matrix-brands{align-items:start}.matrix-expand .matrix-hide{display:none}.matrix-expand[open] .matrix-show{display:none}.matrix-expand[open] .matrix-hide{display:inline}'
 
 CSS += '''.matrix-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.matrix-product{margin:0;min-width:0}.matrix-image{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#fff;border:1px solid #e8e1d6;border-radius:3px;overflow:hidden;text-decoration:none}.matrix-image img{width:100%;height:100%;object-fit:contain;display:block}.matrix-image img[hidden]{display:none}.matrix-product figcaption{padding:9px 0 6px;line-height:1.6;font-size:12px}.matrix-product figcaption strong{display:block;font-size:13px;font-weight:550}.matrix-product figcaption a{font-size:11px;color:var(--muted)}.matrix-image-error{text-align:center;font-size:12px;color:var(--muted);padding:15px}.matrix-gallery:has(>.matrix-product:only-child){grid-template-columns:1fr}.matrix-gallery:has(>.matrix-product:only-child) .matrix-image{aspect-ratio:16/8}.matrix-gallery:has(>.matrix-product:only-child) img{max-height:220px}.matrix-gallery+.matrix-brand{margin-top:10px}@media(max-width:760px){.matrix-gallery{gap:10px}.matrix-product figcaption strong{font-size:12px}.matrix-gallery:has(>.matrix-product:only-child) .matrix-image{aspect-ratio:16/10}}'''
 
