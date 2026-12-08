@@ -143,6 +143,8 @@ def article_nav():
         s=s.replace('当日固定快照','按日期归档的日报').replace('第三方快照','查询记录').replace('固定快照','按日期归档').replace('快照','记录')
         s=s.replace('href="index.html">行业日报','href="business.html">行业日报')
         if 'rel="canonical"' not in s:s=s.replace('</head>',f'<link rel="canonical" href="{BASE+p.name}"></head>',1)
+        s=re.sub(r'<style data-site-theme="black-orange">.*?</style>','',s,flags=re.S)
+        s=s.replace('</head>','<style data-site-theme="black-orange">'+THEME_CSS+'</style></head>',1)
         p.write_text(s,encoding='utf-8')
 
 def build_ai_people():
@@ -240,5 +242,14 @@ def main():
     ET.ElementTree(rss).write(ROOT/'feed.xml',encoding='utf-8',xml_declaration=True)
     (ROOT/'README.md').write_text('# 三维商业观察\n\n公开三维行业资料门户。\n\n- index.html：门户首页\n- business.html：最新行业日报\n- tech.html：最新技术日报\n- scanning.html / printing.html：主题索引\n- papers.html：六方向论文索引\n- interviews.html：公开人物访谈\n- companies.html / search.html：公司与全文检索\n- YYYY-MM-DD.html / tech-YYYY-MM-DD.html：可修订的日期归档\n\n新增日期HTML后运行 `python build_site.py`，更新门户、索引、RSS与站点地图。所有发布只含公开资料。\n',encoding='utf-8')
     print(json.dumps({'commercial_editions':len(commercial),'technical_editions':len(technical),'search_records':len(rs),'latest_business':latest.name,'latest_tech':lt.name if lt else None}))
+
+THEME_CSS='''
+:root{--paper:#f4f0e8;--bg:#f4f0e8;--ink:#202522;--text:#202522;--muted:#68645d;--line:#d9d2c6;--accent:#9d4b21;--wash:#eae3d7;--orange:#e58a49;--dark:#202522;--cream:#f4f0e8}
+body{background:var(--paper);color:var(--ink)}.mast{background:var(--dark);color:var(--cream);border-left:5px solid var(--orange);padding:24px 28px 0;margin-top:20px}.mast .wordmark{color:var(--cream);font-family:system-ui,'Microsoft YaHei',sans-serif;font-weight:650}.mast .date,.mast .wordmark small{color:#cbc8bd}.mast .site-nav{border-color:#51564f}.mast .site-nav>a{color:var(--cream)}.mast .site-nav>a:hover,.mast .site-nav>a[aria-current]{color:#ffb37a}.mast .nav-more summary{color:var(--cream)}.mast .nav-more>div{background:var(--cream);border-color:var(--line);color:var(--ink)}.mast .nav-more>div a{color:var(--ink)}.mast .nav-more>div a:hover{color:var(--accent)}.mast a:focus-visible,.mast summary:focus-visible{outline-color:#ffb37a}
+.news-lead{background:var(--dark);color:var(--cream);padding:30px 32px;margin:0 0 32px;border-top:4px solid var(--orange);gap:36px}.news-lead h1{font-weight:650}.news-lead .issue-date{color:#ffb37a}.news-lead .lead-side{border-color:#62665e}.news-lead .lead-side p{color:#e0dccf}.news-lead a:hover{color:#ffb37a}.news-lead .button{color:var(--cream);border-color:#818479}.button.primary{background:var(--orange);color:var(--dark);border-color:var(--orange);font-weight:650}.button.primary:hover,.news-lead .button.primary:hover{background:#f0a36a;color:var(--dark);border-color:#f0a36a}.news-lead .button:focus-visible{outline-color:#ffb37a}.matrix-brand{background:#fffdf8;border-color:var(--line)}.matrix-brand h3{border-left:3px solid var(--orange);padding-left:10px}.matrix-brand summary:hover,.read:hover{color:#713314}.matrix-image{background:#fff}.matrix-pending{font-size:12px;line-height:1.8;color:var(--muted)}.topics a:hover{background:#ead0b8;color:var(--ink)}.learning-start{border-left-color:var(--orange)}.footer strong{color:var(--ink)}
+[data-portal-nav="true"]{background:#202522!important;color:#f4f0e8!important;border-left:5px solid #e58a49!important;border-bottom-color:#51564f!important}[data-portal-nav="true"] a{color:#f4f0e8!important}[data-portal-nav="true"] a:hover{color:#ffb37a!important}
+@media(max-width:760px){.mast{margin:10px 10px 0;padding:18px 15px 0}.mast .date{font-size:10px}.news-lead{padding:23px 20px;margin-left:-8px;margin-right:-8px;gap:20px}.news-lead h1{font-size:27px}.news-lead .lead-side{border-top-color:#62665e}.news-lead .quick{gap:10px}.news-lead .button{padding:9px 12px}.site-nav{gap:0}}@media print{.mast{background:white;color:#202522;margin:0;border:0}.mast .wordmark{color:#202522}.news-lead{background:white;color:#202522;border-top:2px solid #202522;padding:15px 0}.news-lead .issue-date{color:#202522}}
+'''
+CSS+=THEME_CSS
 
 if __name__=='__main__':main()
