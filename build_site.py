@@ -165,4 +165,7 @@ def main():
     (ROOT/'README.md').write_text('# 三维商业观察\n\n公开三维行业资料门户。\n\n- index.html：门户首页\n- business.html：最新行业日报\n- tech.html：最新技术日报\n- scanning.html / printing.html：主题索引\n- papers.html：六方向论文索引\n- interviews.html：公开人物访谈\n- companies.html / search.html：公司与全文检索\n- YYYY-MM-DD.html / tech-YYYY-MM-DD.html：可修订的日期归档\n\n新增日期HTML后运行 `python build_site.py`，更新门户、索引、RSS与站点地图。所有发布只含公开资料。\n',encoding='utf-8')
     print(json.dumps({'commercial_editions':len(commercial),'technical_editions':len(technical),'search_records':len(rs),'latest_business':latest.name,'latest_tech':lt.name if lt else None}))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from seo_enhance import enhance
+    enhance(ROOT, BASE)
