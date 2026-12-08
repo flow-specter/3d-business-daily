@@ -52,8 +52,6 @@
   canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:.82;contain:strict;';
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx) return;
-  const fieldCanvas=document.createElement('canvas'),fieldCtx=fieldCanvas.getContext('2d');
-  if(!fieldCtx) return;
   const style=document.createElement('style');
   style.textContent='#water-flow-toggle{position:fixed;left:14px;bottom:14px;z-index:31;border:1px solid #d9d2c6;border-radius:18px;padding:7px 12px;min-height:36px;background:#f4f0e8ed;color:#42483f;font:11px/1.5 system-ui;cursor:pointer}#water-flow-toggle:hover{border-color:#9d4b21}#water-flow-toggle:focus-visible{outline:2px solid #9d4b21;outline-offset:3px}@media print,(prefers-reduced-motion:reduce){#water-flow,#water-flow-toggle{display:none!important}}';
   document.head.append(style); document.body.append(canvas);
@@ -61,17 +59,16 @@
   toggle.setAttribute('aria-label','切换鼠标水流效果');document.body.append(toggle);
   let enabled=true;
   try {enabled=localStorage.getItem('3d-water-flow')!=='off';} catch {}
-  let surface,pixels,mask,width=0,height=0,dpr=1,raf=0,lastFrame=0,activeUntil=0;
-  let lastPointer=null,trail=[];
+  let surface,width=0,height=0,dpr=1,raf=0,lastFrame=0,activeUntil=0;
+  let lastPointer=null,trail=[],segment=0;
   function resize() {
     width=window.innerWidth; height=window.innerHeight;
-    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    dpr=Math.min(window.devicePixelRatio||1,2);
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const gw=Math.max(48,Math.min(260,Math.round(width/6)));
     const gh=Math.max(32,Math.min(180,Math.round(height/6)));
-    surface=new WaterSurface(gw,gh);fieldCanvas.width=gw;fieldCanvas.height=gh;
-    pixels=fieldCtx.createImageData(gw,gh);mask=new Float32Array(gw*gh);trail=[];lastPointer=null;
+    surface=new WaterSurface(gw,gh);trail=[];lastPointer=null;
   }
   function stop() {
     cancelAnimationFrame(raf);raf=0;activeUntil=0;trail=[];lastPointer=null;
@@ -83,44 +80,75 @@
   function pointer(event) {
     if(!enabled||document.hidden||reduced.matches||event.pointerType==='touch')return;
     const now=performance.now(),x=event.clientX,y=event.clientY;
-    if(!lastPointer||now-lastPointer.t>180){lastPointer={x,y,t:now};return;}
+    if(!lastPointer||now-lastPointer.t>180){segment++;lastPointer={x,y,t:now};return;}
     const dx=x-lastPointer.x,dy=y-lastPointer.y,dist=Math.hypot(dx,dy);
     if(dist<1)return;
-    if(dist>180){lastPointer={x,y,t:now};return;}
+    if(dist>180){segment++;lastPointer={x,y,t:now};return;}
     const speed=Math.min(2.5,dist/Math.max(8,now-lastPointer.t));
     const steps=Math.min(32,Math.max(1,Math.ceil(dist/3.5)));
     for(let s=1;s<=steps;s++) {
       const px=lastPointer.x+dx*s/steps,py=lastPointer.y+dy*s/steps;
       surface.drop(px/width*surface.w,py/height*surface.h,.12+speed*.14,1.6);
-      trail.push({x:px,y:py,t:now,radius:10+Math.min(speed,2)*2.5});
+      trail.push({x:px,y:py,t:now,radius:7+Math.min(speed,2)*2,segment});
     }
     if(trail.length>180)trail.splice(0,trail.length-180);
     lastPointer={x,y,t:now};wake(now);
   }
+  function ribbon(points,now,size=1) {
+    const left=[],right=[];
+    for(let i=0;i<points.length;i++) {
+      const p=points[i],before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)];
+      const dx=after.x-before.x,dy=after.y-before.y,length=Math.hypot(dx,dy)||1;
+      const age=Math.max(0,(now-p.t)/800),life=Math.max(0,1-age);
+      const gx=Math.max(1,Math.min(surface.w-2,Math.round(p.x/width*surface.w)));
+      const gy=Math.max(1,Math.min(surface.h-2,Math.round(p.y/height*surface.h)));
+      const field=surface.now[gy*surface.w+gx];
+      const drift=Math.sin(age*5+p.t*.008)*Math.sin(age*Math.PI)*3+Math.tanh(field)*2;
+      const taper=Math.min(1,(i+1)/4,(points.length-i)/3);
+      const radius=p.radius*life**1.2*size*taper;
+      const nx=-dy/length,ny=dx/length,cx=p.x+nx*drift,cy=p.y+ny*drift;
+      left.push([cx+nx*radius,cy+ny*radius]);right.push([cx-nx*radius,cy-ny*radius]);
+    }
+    const outline=left.concat(right.reverse());
+    if(outline.length<4)return;
+    ctx.beginPath();const first=outline[0],last=outline[outline.length-1];
+    ctx.moveTo((first[0]+last[0])/2,(first[1]+last[1])/2);
+    for(let i=0;i<outline.length;i++){
+      const p=outline[i],next=outline[(i+1)%outline.length];
+      ctx.quadraticCurveTo(p[0],p[1],(p[0]+next[0])/2,(p[1]+next[1])/2);
+    }
+    ctx.closePath();ctx.fill();
+  }
+  function renderWater(points,now) {
+    if(points.length<3)return;
+    const start=points[0],end=points[points.length-1];
+    const dx=end.x-start.x,dy=end.y-start.y,len=Math.hypot(dx,dy)||1;
+    const cx=(start.x+end.x)/2,cy=(start.y+end.y)/2,nx=-dy/len,ny=dx/len;
+    const material=ctx.createLinearGradient(cx-nx*13,cy-ny*13,cx+nx*13,cy+ny*13);
+    material.addColorStop(0,'rgba(99,135,128,.10)');
+    material.addColorStop(.22,'rgba(224,242,235,.04)');
+    material.addColorStop(.48,'rgba(255,254,245,.25)');
+    material.addColorStop(.62,'rgba(255,255,255,.43)');
+    material.addColorStop(.81,'rgba(222,239,233,.07)');
+    material.addColorStop(1,'rgba(95,128,125,.09)');
+    // Smooth filled surfaces at native display resolution, never an enlarged pixel grid.
+    ctx.save();ctx.fillStyle='rgba(94,126,120,.045)';ctx.filter='blur(2px)';ribbon(points,now,1.12);
+    ctx.filter='none';ctx.fillStyle=material;ribbon(points,now);
+    ctx.globalAlpha=.35;ctx.fillStyle=material;ribbon(points,now,.6);ctx.restore();
+  }
   function frame(now) {
     raf=0;
     if(!enabled||document.hidden||reduced.matches){stop();return;}
-    if(lastFrame&&now-lastFrame<24){raf=requestAnimationFrame(frame);return;}
+    if(lastFrame&&now-lastFrame<15){raf=requestAnimationFrame(frame);return;}
     lastFrame=now;
     ctx.clearRect(0,0,width,height);surface.step();
-    const {w,h,now:a}=surface,bits=pixels.data;bits.fill(0);
     trail=trail.filter(point=>now-point.t<800);
-    paintTrailMask(mask,w,h,width,height,trail,now);
-    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
-      const i=y*w+x,j=i*4,body=mask[i];
-      if(body<.005)continue;
-      const nx=(mask[i+1]-mask[i-1])*2.4+(a[i+1]-a[i-1])*.55;
-      const ny=(mask[i+w]-mask[i-w])*2.4+(a[i+w]-a[i-w])*.55;
-      const light=nx*-.7+ny*-.6;
-      const edge=Math.pow(Math.max(0,1-body),1.8)*body;
-      const glint=Math.pow(Math.min(1,Math.max(0,light)*2.1),2.5);
-      // A clear surface: pale reflection on one side, a slight cool shadow on the other.
-      const shine=light>0;
-      bits[j]=shine?255:113;bits[j+1]=shine?253:142;bits[j+2]=shine?246:144;
-      bits[j+3]=Math.min(120,(body*.025+edge*.18+glint*.38+Math.abs(light)*.09)*255);
+    let group=[];
+    for(const point of trail){
+      if(group.length&&point.segment!==group[0].segment){renderWater(group,now);group=[];}
+      group.push(point);
     }
-    fieldCtx.putImageData(pixels,0,0);ctx.imageSmoothingEnabled=true;
-    ctx.drawImage(fieldCanvas,0,0,width,height);
+    renderWater(group,now);
     if(now<activeUntil||trail.length)raf=requestAnimationFrame(frame);else stop();
   }
   toggle.addEventListener('click',()=>{enabled=!enabled;paintState();if(!enabled)stop();try{localStorage.setItem('3d-water-flow',enabled?'on':'off');}catch{}});
