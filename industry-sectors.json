@@ -1,0 +1,38 @@
+[
+  {
+    "id":"arvr","file":"arvr.html","title":"AR／VR与空间计算","nav":"AR/VR","industry":"AR/VR与空间计算",
+    "description":"从VR/MR头显、AR眼镜到空间交互与沉浸内容，关注产品、生态与三维研究。",
+    "news_pattern":"PICO|Meta Quest|Vision Pro|XREAL|Rokid|AR眼镜|VR头显|Space Pro",
+    "directions":[
+      {"title":"VR / MR头显","text":"头显硬件、佩戴与显示体验、空间定位，以及消费和企业应用。"},
+      {"title":"AR眼镜","text":"眼镜形态、光学显示、空间跟踪，以及计算与供电配件。"},
+      {"title":"交互与系统","text":"手眼追踪、控制器、操作系统、开发工具和应用生态。"},
+      {"title":"空间内容","text":"沉浸视频、三维场景采集、动态重建和可交互资产。"}
+    ],
+    "players":[
+      {"name":"PICO","focus":"VR/MR头显与空间应用","url":"https://www.picoxr.com/"},
+      {"name":"Meta","focus":"Quest设备、Horizon OS与开发者生态","url":"https://developers.meta.com/vr/essentials/compare-devices/"},
+      {"name":"Apple","focus":"Vision Pro与空间内容体验","url":"https://www.apple.com/apple-vision-pro/"},
+      {"name":"XREAL","focus":"AR眼镜及Beam等配套设备","url":"https://www.xreal.com/"}
+    ]
+  },
+  {
+    "id":"imaging","file":"imaging.html","title":"影像硬件","nav":"影像","industry":"影像硬件",
+    "description":"消费级相机也是三维产业的采集入口：全景、运动、随身影像和可换镜头相机都纳入关注。",
+    "news_pattern":"影石|Insta360|DJI|大疆|GoPro|全景相机|消费级相机",
+    "directions":[
+      {"title":"全景与空间采集","text":"全景相机、空间影像与多机位采集，关注素材怎样进入三维重建和沉浸内容。"},
+      {"title":"运动与随身影像","text":"运动相机、轻量相机和云台相机，关注拍摄体验、软件处理与内容使用。"},
+      {"title":"可换镜头相机","text":"相机机身、镜头与拍摄系统，关注画质、视频和采集工作流。"},
+      {"title":"三维采集工作流","text":"镜头畸变、相机标定、多视角拍摄、动态重建和摄影测量。"}
+    ],
+    "players":[
+      {"name":"DJI / 大疆","focus":"Osmo运动、随身与云台影像","url":"https://www.dji.com/products/handheld-imaging-devices"},
+      {"name":"Insta360 / 影石","focus":"全景、运动、随身和专业VR相机","url":"https://www.insta360.com/"},
+      {"name":"GoPro","focus":"运动相机、MAX全景与创作设备","url":"https://gopro.com/en/us/"},
+      {"name":"Sony / 索尼","focus":"可换镜头相机、电影机与Vlog影像","url":"https://electronics.sony.com/imaging/c/interchangeable-lens-cameras"},
+      {"name":"Canon / 佳能","focus":"EOS相机与镜头系统","url":"https://www.usa.canon.com/digital-cameras/eos-r-system"},
+      {"name":"Nikon / 尼康","focus":"相机、镜头及影像系统","url":"https://www.nikonusa.com/c/cameras"}
+    ]
+  }
+]
