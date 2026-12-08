@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维技术日报 · 2026 年 12 月 8 日</title>
+<style>
+:root{color-scheme:light;--ink:#302e2b;--muted:#665e53;--line:#dfd7ca;--accent:#93432e;--paper:#faf9f5;--wash:#f0ebe1}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Source Sans 3",system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 24px 64px} a{color:var(--accent);text-underline-offset:3px} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px} .brand{color:var(--ink);font-weight:650;margin-right:auto}
+header{padding:24px 0 12px} h1{font:500 clamp(2rem,7vw,3.2rem)/1.2 "Instrument Serif","Songti SC",Georgia,serif;margin:0 0 10px}
+p{margin:8px 0}.meta,figcaption,footer{font-size:14px;color:var(--muted)} .summary{background:var(--wash);padding:14px 20px;border-radius:7px}
+.summary h2{margin:0;font-size:17px}.summary ul{margin:4px 0;padding-left:20px} details{padding:14px 0} summary{cursor:pointer;color:var(--muted)}
+.contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin-top:10px}
+article{border-top:1px solid var(--line);padding:24px 0;scroll-margin-top:14px} .section-name{color:var(--accent);font-size:14px;font-weight:650}
+article h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.3;margin:3px 0 4px}
+figure{margin:14px 0 10px} figure img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{margin-top:5px} .source{font-size:14px;display:flex;gap:8px 16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-top:16px} button{cursor:pointer;padding:4px 8px;background:transparent;color:var(--accent);font:inherit;border:1px solid var(--line);border-radius:4px}
+@media(max-width:550px){main{padding:21px 16px 40px}.contents{grid-template-columns:1fr}.brand{width:100%}header{padding-top:18px}}
+@media print{main{padding:0}nav,details,button,.top-link{display:none}article{break-inside:avoid}body{background:#fff}}
+</style>
+<link rel="canonical" href="https://flow-specter.github.io/3d-business-daily/tech-2026-12-08.html"></head>
+<body><nav data-portal-nav="true" aria-label="网站导航" style="max-width:900px;margin:0 auto;padding:15px 18px;border-bottom:1px solid #ded7cb;display:flex;gap:18px;flex-wrap:wrap;font:13px/1.7 system-ui;background:#faf8f3"><a href="index.html">三维商业观察 · 首页</a><a href="business.html">行业日报</a><a href="papers.html">论文前沿</a><a href="interviews.html">人物访谈</a><a href="search.html">搜索</a></nav>
+<main id="top">
+<nav aria-label="站点导航"><span class="brand">三维技术日报</span><a href="tech.html">最新一期</a><a href="tech-archive.html">往期日报</a><a href="business.html">行业日报</a></nav>
+<header><h1>三维技术日报</h1><p class="meta"><time datetime="2026-12-08">2026 年 12 月 8 日</time> · 6 篇论文 · <a href="tech-2026-12-08.html">本期固定链接</a></p></header>
+<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">20 秒速读</h2><ul>
+<li>GraLagGS 用约百个控制节点建模运动，NVIDIA Dynamic Scene 短时外推达到 29.392 dB。</li>
+<li>Ithaca 把生成关键帧写回三维记忆，在 Journey 的 27 条路径上，重访 LPIPS 为 0.196。</li>
+<li>CADRoom3D 从单张照片恢复物体位姿与墙地结构，ScanNet 单候选检索感知对齐准确率达到 35.4%。</li>
+</ul></section>
+<details open><summary>本期目录</summary><nav class="contents" aria-label="本期目录"><a href="#3dgs">三维高斯 · Fast 3D Gaussian Ray Tracing</a><a href="#4dgs">四维高斯 · GraLagGS</a><a href="#world">世界模型 · Ithaca</a><a href="#completion">三维模型补全 · Shape Atlas</a><a href="#generation">三维生成 · CADRoom3D</a><a href="#mesh2cad">Mesh2CAD · CADFit</a></nav></details>
+<article id="3dgs">
+<div class="section-name">三维高斯</div>
+<h2>Fast 3D Gaussian Ray Tracing</h2>
+<p class="meta">11 月 30 日 · arXiv 预印本</p><p>用高斯光线追踪直接处理广角镜头的畸变。Fish&Chips 七场景上，论文表 3 报告 32.37 dB 和 708 FPS，改进版 3DGEER 为 31.80 dB 和 138 FPS。结果使用论文的相机标定流程。</p>
+<figure><a href="https://arxiv.org/html/2611.40342v1/teaser.png" aria-label="查看 Fast 3D Gaussian Ray Tracing 原图"><img src="https://arxiv.org/html/2611.40342v1/teaser.png" alt="图 1 · 右侧对照鱼眼照片的局部重建和误差图。" decoding="async"></a>
+<figcaption>图 1 · 右侧对照鱼眼照片的局部重建和误差图。 <a href="https://arxiv.org/html/2611.40342v1/teaser.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2611.40342">论文全文</a></div>
+</article>
+<article id="4dgs">
+<div class="section-name">四维高斯</div>
+<h2>GraLagGS</h2>
+<p class="meta">12 月 3 日 · arXiv 预印本</p><p>在约百个控制节点上学习拉格朗日动力学，再将运动传播到稠密高斯。在 NVIDIA Dynamic Scene 短时外推测试上，PSNR 为 29.392 dB，LagrangeGS 为 26.332 dB。训练先蒸馏 FreeGave 的轨迹。</p>
+<figure><a href="https://arxiv.org/html/2612.06543v1/figures/fig1.png" aria-label="查看 GraLagGS 原图"><img src="https://arxiv.org/html/2612.06543v1/figures/fig1.png" alt="图 1 · 看控制节点之间的相互作用怎样传到高斯粒子。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 看控制节点之间的相互作用怎样传到高斯粒子。 <a href="https://arxiv.org/html/2612.06543v1/figures/fig1.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.06543">论文全文</a></div>
+</article>
+<article id="world">
+<div class="section-name">世界模型</div>
+<h2>Ithaca</h2>
+<p class="meta">12 月 3 日 · arXiv 预印本</p><p>把生成的关键帧写回带几何特征的三维记忆，让相机回到生成过的区域时可以复用场景。作者的 Journey 基准包含 27 条测试路径，重访 LPIPS 为 0.196，GEN3C 为 0.225。写入记忆的点保持在原位置。</p>
+<figure><a href="https://arxiv.org/html/2612.06631v1/overview_figure.png" aria-label="查看 Ithaca 原图"><img src="https://arxiv.org/html/2612.06631v1/overview_figure.png" alt="图 2 · 看模型怎样沿指定相机轨迹读取和扩展三维记忆。" loading="lazy" decoding="async"></a>
+<figcaption>图 2 · 看模型怎样沿指定相机轨迹读取和扩展三维记忆。 <a href="https://arxiv.org/html/2612.06631v1/overview_figure.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.06631">论文全文</a></div>
+</article>
+<article id="completion">
+<div class="section-name">三维模型补全</div>
+<h2>Shape Atlas</h2>
+<p class="meta">2025 年 12 月 16 日 · arXiv 预印本 · 补读</p><p>将残缺三维形状编码成二维图集，用预训练二维扩散模型补全后再转回三维。在论文的 ShapeNet-55 划分上，平均 Chamfer Distance（ℓ² × 10³）为 1.13，PoinTr 为 10.05。F1 为 0.443，PoinTr 为 0.455。</p>
+<figure><a href="https://arxiv.org/html/2512.13991v1/teaser.png" aria-label="查看 Shape Atlas 原图"><img src="https://arxiv.org/html/2512.13991v1/teaser.png" alt="图 1 · 看残缺几何如何变成图集，以及补全结果如何回到三维。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 看残缺几何如何变成图集，以及补全结果如何回到三维。 <a href="https://arxiv.org/html/2512.13991v1/teaser.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2512.13991">论文全文</a></div>
+</article>
+<article id="generation">
+<div class="section-name">三维生成</div>
+<h2>CADRoom3D</h2>
+<p class="meta">12 月 3 日 · arXiv 预印本</p><p>从单张照片构建结构化室内场景，检索对象的 CAD 资产并预测其位姿，同时估计墙面和地面。在 ScanNet 的单候选设置中，检索感知的对齐准确率类别均值为 35.4%，SPARC 为 21.0%。可用物体形状取决于候选资产库。</p>
+<figure><a href="https://arxiv.org/html/2612.06233v1/overview.png" aria-label="查看 CADRoom3D 原图"><img src="https://arxiv.org/html/2612.06233v1/overview.png" alt="图 1 · 同一份图像几何特征用于物体放置与房间平面恢复。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 同一份图像几何特征用于物体放置与房间平面恢复。 <a href="https://arxiv.org/html/2612.06233v1/overview.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2612.06233">论文全文</a><a href="https://www.cangumeli.com/CADRoom3D/">项目与演示</a></div>
+</article>
+<article id="mesh2cad">
+<div class="section-name">Mesh2CAD</div>
+<h2>CADFit</h2>
+<p class="meta">5 月 2 日首发 · ICML 2026 · 补读</p><p>从网格迭代拟合、验证参数化 CAD 操作，支持拉伸、旋转、圆角和倒角。论文的 ABC Hard 网格测试中，体积 IoU 为 0.662，Cadrille 为 0.438。迭代优化用时通常以分钟计，当前操作集未覆盖扫掠和放样。</p>
+<figure><a href="https://arxiv.org/html/2605.01171v3/showcase-conditioned.png" aria-label="查看 CADFit 原图"><img src="https://arxiv.org/html/2605.01171v3/showcase-conditioned.png" alt="图 1 · 看从简单拉伸到带圆角和倒角的可编辑建模序列。" loading="lazy" decoding="async"></a>
+<figcaption>图 1 · 看从简单拉伸到带圆角和倒角的可编辑建模序列。 <a href="https://arxiv.org/html/2605.01171v3/showcase-conditioned.png">查看原图</a></figcaption></figure>
+<div class="source"><a href="https://arxiv.org/html/2605.01171">论文全文</a><a href="https://ghadinehme.com/cadfit.github.io/">项目页</a><a href="https://github.com/ghadinehme/CADFit">代码</a></div>
+</article>
+<p class="meta">论文日期以 arXiv 提交记录为准。配图来自各论文，点击可看原图。</p>
+<button type="button" onclick="window.print()">打印</button>
+<footer><a class="top-link" href="#top">返回顶部</a></footer>
+</main>
+</body>
+</html>
