@@ -26,11 +26,11 @@ footer{border-top:1px solid var(--line);padding-top:16px} button{cursor:pointer;
 <main id="top">
 <nav aria-label="站点导航"><span class="brand">三维技术日报</span><a href="tech.html">最新一期</a><a href="tech-archive.html">往期日报</a><a href="business.html">行业日报</a></nav>
 <header><h1>三维技术日报</h1><p class="meta"><time datetime="2026-12-06">2026 年 12 月 6 日</time> · 6 篇论文 · <a href="tech-2026-12-06.html">本期固定链接</a></p></header>
-<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">20 秒速读</h2><ul><li>EGSplat 用多视角证据约束高斯更新，DL3DV-10K 八视角达到 22.44 dB。</li><li>GAMMA 用单目视频一次前向预测 4D 高斯，DynamicReplica 达到 20.10 dB。</li><li>BRepFacetGen 先恢复 CAD 面分区，论文报告面实例分割 F1 为 0.7470。</li></ul></section>
+<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">20 秒速读</h2><ul><li>EGSplat 用多视角观测约束高斯更新，DL3DV-10K 八视角达到 22.44 dB。</li><li>GAMMA 用单目视频一次前向预测 4D 高斯，DynamicReplica 达到 20.10 dB。</li><li>BRepFacetGen 先恢复 CAD 面分区，论文报告面实例分割 F1 为 0.7470。</li></ul></section>
 <details open><summary>本期目录</summary><nav class="contents" aria-label="本期目录"><a href="#3dgs">三维高斯 · EGSplat</a><a href="#4dgs">四维高斯 · GAMMA</a><a href="#world">世界模型 · SAM-WM</a><a href="#completion">三维模型补全 · AnchorComplete</a><a href="#generation">三维生成 · PhysAg3D</a><a href="#mesh2cad">Mesh2CAD · BRepFacetGen</a></nav></details>
 <article id="3dgs">
 <div class="section-name">三维高斯</div><h2>EGSplat</h2><p class="meta">12 月 3 日 · arXiv 预印本</p>
-<p><strong>按多视角证据调整每个高斯的几何更新</strong>。根据可见性、视差和基线深度比衡量观测支持，对证据少的高斯施加更强的位置约束。在 DL3DV-10K 的 8 视角设置下，PSNR 为 22.44 dB，SparseGS 为 20.81 dB。初始化使用 MASt3R 对齐的几何。</p>
+<p><strong>按多视角观测调整每个高斯的几何更新</strong>。根据可见性、视差和基线深度比衡量观测支持，对观测不足的高斯施加更强的位置约束。在 DL3DV-10K 的 8 视角设置下，PSNR 为 22.44 dB，SparseGS 为 20.81 dB。初始化使用 MASt3R 对齐的几何。</p>
 <figure><a href="https://arxiv.org/html/2612.05541v1/pipeline_v2.png"><img src="https://arxiv.org/html/2612.05541v1/pipeline_v2.png" alt="图 1 · 观察角度支持如何影响几何更新、增密和透明度。"  decoding="async"></a><figcaption>图 1 · 观察角度支持如何影响几何更新、增密和透明度。 <a href="https://arxiv.org/html/2612.05541v1/pipeline_v2.png">查看原图</a></figcaption></figure>
 <div class="source"><a href="https://arxiv.org/html/2612.05541">论文全文</a><a href="https://tanveeryounis.github.io/EGSplat/">项目与演示</a></div>
 </article>
