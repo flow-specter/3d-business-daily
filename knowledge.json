@@ -1,0 +1,74 @@
+[
+  {
+    "slug":"scanning-basics","title":"三维扫描仪究竟在测什么？","category":"扫描入门","minutes":3,"lead":"相机主要记录图像，三维扫描要获得表面在空间中的位置；多次采集还需要对齐，才能组成模型。","diagram":["真实表面","多视角采集","对齐与融合","三维数据"],
+    "sections":[
+      {"title":"一句话理解","text":"把扫描想成给物体表面记录一组带坐标的位置。不同设备还可能同时采集颜色，但表面颜色与几何位置不是同一项信息。"},
+      {"title":"光怎样变成距离","text":"一些近距离光学扫描仪投射条纹或激光线，再通过相机观察其位置变化，用三角测量求表面坐标。另一些设备使用光飞行时间等测距方式。‘激光’与‘结构光’不是所有技术都互斥的两类，具体要看光源、投射方式与测距原理。"},
+      {"title":"为什么要绕着物体走","text":"被遮住的底面或凹槽不会因为扫描了正面就自动被测到。多个角度的数据需要有可匹配信息，再经过对齐、融合和整理。软件补出的缺失部分，也应与真实采集的表面区别对待。"}
+    ],
+    "takeaway":"读产品参数时，先确认测距原理、对象大小、工作距离与要交付的数据类型。",
+    "sources":[{"title":"Artec：三维扫描技术入门","url":"https://www.artec3d.com/learning-center/3d-scanning-technology"}]
+  },
+  {
+    "slug":"accuracy-resolution","title":"精度、重复性、分辨率，有什么区别？","category":"扫描入门","minutes":3,"lead":"细节很多、尺寸很准、重复扫描很稳定，是三件不同的事。","diagram":["准确度：接近参考值","重复性：多次是否一致","分辨率：细节能否区分"],
+    "sections":[
+      {"title":"准确度：尺寸接近参考值吗","text":"准确度描述结果接近参考尺寸的程度。产品页常把accuracy译为‘精度’，比较前要确认是单帧、单点、整体长度还是其他测量口径。"},
+      {"title":"重复性：再扫一次是否接近","text":"在相同条件下，多次测量结果很接近，说明重复性较好；但如果系统存在偏差，多次都偏离参考尺寸，也不能说明测得准确。"},
+      {"title":"分辨率：小细节能分开吗","text":"分辨率关注可区分的细节或数据采样间距。点距设得更小，通常数据也更多；软件插值增加点数，并不等于测到了原先看不见的结构。不同厂商对分辨率的定义也可能不同。"},
+      {"title":"一个概念示例","text":"假设一个参考长度为100毫米的零件，多次测得101毫米且彼此接近：它可以很稳定，却存在尺寸偏差。这个示例仅用于解释概念，不是某款扫描仪的测试。"}
+    ],
+    "takeaway":"不要用‘0.05毫米分辨率’替代‘0.05毫米测量误差’，也不要混比单帧与整件指标。",
+    "sources":[{"title":"Artec：Accuracy、precision与resolution的区别","url":"https://www.artec3d.com/learning-center/accuracy-precision-resolution"}]
+  },
+  {
+    "slug":"difficult-surfaces","title":"为什么黑色、反光和透明物体难扫描？","category":"扫描入门","minutes":2,"lead":"光学扫描需要可用的表面信号；光被吸收、镜面反射或穿过物体，都可能让测量变困难。","diagram":["黑色：返回信号弱","镜面：光偏向别处","透明：光穿透或折射"],
+    "sections":[
+      {"title":"三个不同的困难","text":"深色表面可能让相机收到的信号太弱；镜面把光集中反向某些方向，而不是均匀返回；透明或半透明材料还会透射、折射或产生内部散射。‘看得清物体’与‘能稳定求出表面坐标’并不等价。"},
+      {"title":"喷粉和贴点解决的不是同一个问题","text":"适用的表面处理可以使难扫表面更容易获得稳定信号；标记点主要提供定位与对齐线索。贴了很多点，仍不代表透明表面本身能被测准。能否处理、如何处理，应依据对象与设备手册。"},
+      {"title":"先检查哪些条件","text":"先看扫描距离、角度、曝光与表面处理条件，再判断设备是否异常。若必须保留原表面，不应把喷粉当成默认步骤；文物、精密件等对象需要事先确认处理方式。"}
+    ],
+    "takeaway":"‘免喷粉’需要结合材料、模式和环境理解，不宜扩展为所有反光或透明表面都能扫描。",
+    "sources":[{"title":"Artec支持中心：黑色、反光及透明表面","url":"https://support.artec3d.com/hc/en-us/articles/360012679439-Black-reflective-transparent-etc-surfaces"}]
+  },
+  {
+    "slug":"fdm-resin","title":"FDM与光固化打印，区别在哪里？","category":"打印入门","minutes":3,"lead":"一种把熔融材料逐条铺上去，一种用光把液态树脂逐层固化；选设备还要看材料与后处理。","diagram":["FDM / FFF：线材→熔融挤出","光固化：树脂→曝光固化"],
+    "sections":[
+      {"title":"FDM / FFF：像画线一样堆起来","text":"加热后的热塑性材料通过喷嘴挤出，按路径逐层形成零件。FFF与FDM在日常桌面打印语境中常指这类工艺。成型效果受喷嘴、路径、层间结合、材料与温度等因素影响。"},
+      {"title":"光固化：用光让树脂成形","text":"槽式光聚合利用光源使液态光敏树脂固化。激光扫描、投影或屏幕遮光等方式各有实现，不能把所有树脂机都当成同一种曝光系统。零件通常还要依材料要求清洗、后固化。"},
+      {"title":"怎么按任务理解","text":"精细模型和表面细节经常是光固化的关注点；热塑性材料、较大结构件和夹具等经常出现在FDM应用中。最终仍要比较具体材料的强度、耐热、尺寸要求、设备及完整处理流程，不能只按工艺名称定胜负。"}
+    ],
+    "takeaway":"打印机价格之外，也要把支撑处理、清洗固化、材料和操作时间算进流程。",
+    "sources":[{"title":"Formlabs：SLA与FDM的原理与应用区别","url":"https://formlabs.com/uk/blog/when-to-choose-sla-vs-fdm/"},{"title":"Prusa：打印机类型入门","url":"https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464"}]
+  },
+  {
+    "slug":"slicer-basics","title":"切片软件是什么？为什么有模型还不能直接打印？","category":"打印入门","minutes":3,"lead":"模型描述形状；切片把形状、设备与材料参数结合，生成打印机执行的数据。","diagram":["三维模型","摆放与支撑","机型和材料参数","切片与预览","打印文件"],
+    "sections":[
+      {"title":"它在流程中的位置","text":"切片软件计算各层需要形成的区域或运动路径。FDM常输出G-code等机器指令；树脂打印还可能需要逐层曝光图像和设备专用数据。模型文件与已切片文件不能混用。"},
+      {"title":"三类设置要分开","text":"机型配置描述设备能力与文件要求；材料配置涉及温度、曝光等条件；打印设置涉及层高、支撑或填充等策略。软件能选择一款机型，并不意味着所有材料都已验证。"},
+      {"title":"为什么厂商支持第三方切片","text":"厂商自有软件与第三方软件可以并存。创想2026年12月7日公告就是一个具体例子：HALOT BOX仍保留，Lychee增加三款HALOT-X1机型配置，让已有用户可以沿用熟悉的准备流程。"},
+      {"title":"打印之前看一眼预览","text":"切片预览能帮助检查支撑、空中起印、路径和层间变化。预览正确并不保证实物一定成功，但能在开机前排除一部分文件与设置问题。"}
+    ],
+    "takeaway":"收到模型后，按自己的机器和材料切片；不要默认别人的打印文件适用于你的设备。",
+    "sources":[{"title":"Prusa：PrusaSlicer及文件准备","url":"https://www.prusa3d.com/p/prusaslicer/"},{"title":"Prusa：G-code预览说明","url":"https://help.prusa3d.com/article/prusaslicer-g-code-viewer_193152"},{"title":"创想：HALOT与Lychee合作公告","url":"https://www.creality.com/blog/creality-halot-x1-lychee-slicer-partnership"}]
+  },
+  {
+    "slug":"point-mesh-cad","title":"点云、网格、CAD，以及STL、3MF、STEP","category":"模型与文件","minutes":4,"lead":"它们记录三维形状的方式不同。能打开一个文件，不代表已经恢复了可编辑的原始设计。","diagram":["点云：离散坐标","网格：顶点与面","CAD：曲面、实体与约束"],
+    "sections":[
+      {"title":"三种数据表示","text":"点云是一组空间采样点；网格将顶点连接成面，常用三角面近似表面；工程CAD常以边界表示等方式描述曲面与实体，并可在原生系统中包含设计特征和约束。扫描得到的表面与设计意图是两个层面。"},
+      {"title":"STL、3MF和STEP怎么分","text":"STL常用于传递三角网格。3MF以制造数据交换为目标，可明确长度单位，并通过核心规范或扩展组织几何、材料等信息；切片软件还可能另存自己的工程设置。STEP用于工程产品数据交换，常见用途是交换CAD几何，但扩展名本身不保证内容质量。"},
+      {"title":"为什么‘转成STEP’还不够","text":"把每个三角面变成一个CAD面，和识别出平面、圆柱、孔及尺寸约束，不是一回事。STEP一般也不携带原CAD软件的完整特征时间线。Mesh2CAD需要关心几何拟合、拓扑和可编辑程度，而不仅是能否导出某种后缀。"}
+    ],
+    "takeaway":"交付前说清用途：浏览、打印、尺寸参考，还是继续工程修改；再选择表示方式与文件格式。",
+    "sources":[{"title":"3MF Consortium：核心规范","url":"https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md"},{"title":"Autodesk：网格转换为BRep","url":"https://help.autodesk.com/cloudhelp/2019/ENU/NETF/files/GUID-427CA39B-0913-445F-923E-04861645F289.htm"},{"title":"Autodesk：STEP不保留设计时间线","url":"https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-to-recover-or-recreate-the-design-history-timeline-after-it-was-lost-in-Autodesk-Fusion.html"}]
+  },
+  {
+    "slug":"gaussians-mesh","title":"3DGS与网格模型，有什么不同？","category":"AI三维","minutes":3,"lead":"3DGS擅长重现从不同视角看到的样子；网格显式描述由面连接起来的表面。看起来像实体，并不等于适合打印。","diagram":["3DGS：位置、形状、透明度与外观","网格：顶点、边与表面"],
+    "sections":[
+      {"title":"高斯不是一个个小实体","text":"原始3D Gaussian Splatting方法用一组具有空间位置、尺度、方向、不透明度及外观参数的高斯来表示场景，并渲染新视角。屏幕上的逼真外观，并不意味着每个高斯都是可制造的小零件。"},
+      {"title":"为什么不能直接拿去打印","text":"打印通常需要明确的表面或体积边界。3DGS没有天然给出一张封闭的实体外壳；要进入制造流程，需要额外的表面重建、清理、尺寸检查和可打印性处理。针对高斯提取网格已有研究，但转换不是零成本。"},
+      {"title":"动态高斯和世界模型又是什么","text":"动态高斯在场景表示中加入随时间变化的运动或外观。‘世界模型’是更宽的研究概念，常涉及环境状态、变化或动作后果的建模，不等于一种固定文件格式，也不与3DGS同义。阅读具体论文时，应看它预测什么、输入是什么和如何评测。"}
+    ],
+    "takeaway":"观看与展示、几何编辑、尺寸测量、制造打印，需要分别验证，不能只用渲染效果判断。",
+    "sources":[{"title":"3DGS原始论文与作者项目页","url":"https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/"},{"title":"World Models原始研究与项目页","url":"https://worldmodels.github.io/"},{"title":"网站论文前沿：按具体方法继续阅读","url":"papers.html"}]
+  }
+]
