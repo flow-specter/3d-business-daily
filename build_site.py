@@ -1,6 +1,7 @@
 """Build the public portal from dated commercial and technical HTML editions."""
 from pathlib import Path
 import re,json,html,datetime,hashlib,xml.etree.ElementTree as ET
+from urllib.parse import quote as urllib_quote
 
 ROOT=Path(__file__).parent
 BASE='https://flow-specter.github.io/3d-business-daily/'
@@ -101,7 +102,15 @@ def catalogue(name,title,desc,items,intro=''):
     data=json.dumps(items,ensure_ascii=False).replace('<','\\u003c')
     cats=sorted(set(x['category'] for x in items))
     placeholder='搜索术语、概念或问题…' if name=='basics.html' else '搜索公司、型号、关键词…'
-    body=f'<div class="eyebrow">资料索引</div><h1>{title}</h1><p class="lede">{desc}</p>{intro}<div class="tools"><input id="q" type="search" aria-label="搜索标题或全文" name="q" autocomplete="off" placeholder="{placeholder}"><select id="category" aria-label="按内容类型筛选"><option value="">全部类型</option>'+''.join(f'<option>{esc(c)}</option>' for c in cats)+'</select></div><p id="count" class="results-count" aria-live="polite"></p><div id="results" class="grid">'+''.join(card(r) for r in items[:24])+'</div><p><button class="button" id="more">加载更多资料</button></p>'+SEARCH_JS.replace('DATA',data)
+    section_nav=''
+    if name in ['scanning.html','printing.html']:
+        section_nav='<nav class="page-sections" aria-label="本页内容"><span>本页内容</span><a href="#product-matrix">产品矩阵</a><a href="#brand-overview">品牌速览</a><a href="#news-index">新闻动态</a><a href="#user-feedback">用户反馈</a></nav>'
+    body=f'<div class="eyebrow">资料索引</div><h1>{title}</h1><p class="lede">{desc}</p>{section_nav}{intro}<div class="tools"><input id="q" type="search" aria-label="搜索标题或全文" name="q" autocomplete="off" placeholder="{placeholder}"><select id="category" aria-label="按内容类型筛选"><option value="">全部类型</option>'+''.join(f'<option>{esc(c)}</option>' for c in cats)+'</select></div><p id="count" class="results-count" aria-live="polite"></p><div id="results" class="grid">'+''.join(card(r) for r in items[:24])+'</div><p><button class="button" id="more">加载更多资料</button></p>'+SEARCH_JS.replace('DATA',data)
+    if section_nav:
+        feedback=[r for r in items if r['category']=='用户声音'][:4]
+        body+='<section id="user-feedback"><div class="section-head"><h2>用户反馈</h2><a href="'+name+'?category='+urllib_quote('用户声音')+'#news-index">查看全部反馈</a></div>'
+        body+='<div class="grid">'+''.join(card(r) for r in feedback)+'</div>' if feedback else '<p class="note">本栏暂无已收录的用户反馈。</p>'
+        body+='</section>'
     page(name,title,body,desc)
 
 def matrix_picture(photo):
@@ -112,6 +121,7 @@ def product_matrix(kind):
     brands=data[kind]
     label='扫描' if kind=='scanning' else '打印'
     body=f'<section class="product-matrix" id="product-matrix" aria-label="{label}产品矩阵"><div class="section-head"><h2>主要玩家与产品矩阵</h2><a href="#news-index">跳到新闻与用户反馈</a></div><p class="meta">核对于 {esc(data["reviewed"])} · {len(brands)}组品牌 · '+('覆盖消费、专业与工业扫描。' if kind=='scanning' else '首批覆盖桌面FDM、树脂及部分专业系统。')+'</p><p class="matrix-note">按产品线查看型号；展开可读分类、发布状态和官方来源。目录列示不等同当地现货。</p><div class="matrix-brands">'
+    body=body.removesuffix('<div class="matrix-brands">')+'<div id="brand-overview" class="brand-overview"><p class="meta">品牌速览 · 点击跳到对应产品陈列</p><div class="topics">'+''.join(f'<a href="#matrix-{kind}-{i}">{esc(b["brand"].split(" / ")[0])}</a>' for i,b in enumerate(brands))+'</div></div><div class="matrix-brands">'
     for i,b in enumerate(brands):
         body+=f'<article class="matrix-brand" id="matrix-{kind}-{i}"><h3>{esc(b["brand"])}</h3><p class="matrix-focus">{esc(b["focus"])}</p><p class="matrix-models">{esc(b["summary"])}</p><p class="meta">{len(b.get("gallery",[]))}张配图</p>'
         gallery=b.get('gallery',[])
@@ -260,5 +270,6 @@ body{background:var(--paper);color:var(--ink)}.mast{background:var(--dark);color
 @media(max-width:760px){.mast{margin:10px 10px 0;padding:18px 15px 0}.mast .date{font-size:10px}.news-lead{padding:23px 20px;margin-left:-8px;margin-right:-8px;gap:20px}.news-lead h1{font-size:27px}.news-lead .lead-side{border-top-color:#62665e}.news-lead .quick{gap:10px}.news-lead .button{padding:9px 12px}.site-nav{gap:0}}@media print{.mast{background:white;color:#202522;margin:0;border:0}.mast .wordmark{color:#202522}.news-lead{background:white;color:#202522;border-top:2px solid #202522;padding:15px 0}.news-lead .issue-date{color:#202522}}
 '''
 CSS+=THEME_CSS
+CSS+='''.mast{position:relative;z-index:15}.page-sections{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:24px;padding:13px 16px;margin:24px 0 28px;border-top:1px solid var(--line);border-bottom:2px solid var(--orange);background:var(--paper);box-shadow:0 5px 12px #20252208}.page-sections span{font-size:12px;color:var(--muted);white-space:nowrap}.page-sections a{font-size:13px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}.page-sections a:hover{color:var(--accent);text-decoration:underline}.page-sections a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.brand-overview{padding:8px 0 15px}.brand-overview .topics{margin:10px 0}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:80px}#user-feedback{padding-top:16px;margin-top:36px}@media(max-width:760px){.page-sections{gap:12px;padding:10px 8px;justify-content:space-between}.page-sections span{display:none}.page-sections a{font-size:12px;min-height:32px}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:72px}}@media print{.page-sections{display:none}}'''
 
 if __name__=='__main__':main()
