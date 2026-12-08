@@ -97,6 +97,23 @@ def catalogue(name,title,desc,items,intro=''):
     body=f'<div class="eyebrow">资料索引</div><h1>{title}</h1><p class="lede">{desc}</p>{intro}<div class="tools"><input id="q" type="search" aria-label="搜索标题或全文" name="q" autocomplete="off" placeholder="{placeholder}"><select id="category" aria-label="按内容类型筛选"><option value="">全部类型</option>'+''.join(f'<option>{esc(c)}</option>' for c in cats)+'</select></div><p id="count" class="results-count" aria-live="polite"></p><div id="results" class="grid">'+''.join(card(r) for r in items[:24])+'</div><p><button class="button" id="more">加载更多资料</button></p>'+SEARCH_JS.replace('DATA',data)
     page(name,title,body,desc)
 
+def product_matrix(kind):
+    data=json.loads((ROOT/'product-matrix.json').read_text(encoding='utf-8'))
+    brands=data[kind]
+    label='扫描' if kind=='scanning' else '打印'
+    body=f'<section class="product-matrix" id="product-matrix" aria-label="{label}产品矩阵"><div class="section-head"><h2>主要玩家与产品矩阵</h2><a href="#news-index">跳到新闻与用户反馈</a></div><p class="meta">核对于 {esc(data["reviewed"])} · {len(brands)}组品牌 · '+('覆盖消费、专业与工业扫描。' if kind=='scanning' else '首批覆盖桌面FDM、树脂及部分专业系统。')+'</p><p class="matrix-note">按产品线查看型号；展开可读分类、发布状态和官方来源。目录列示不等同当地现货。</p><div class="matrix-brands">'
+    for i,b in enumerate(brands):
+        body+=f'<article class="matrix-brand"><h3>{esc(b["brand"])}</h3><p class="matrix-focus">{esc(b["focus"])}</p><p class="matrix-models">{esc(b["summary"])}</p><details><summary>查看型号与官方来源</summary><table><caption class="sr-only">{esc(b["brand"])}产品线</caption><thead><tr><th scope="col">产品线</th><th scope="col">型号与系列</th></tr></thead><tbody>'
+        for f in b['families']:
+            body+=f'<tr><th scope="row">{esc(f["category"])}</th><td>{esc(f["models"])}<small>{esc(f["status"])}</small></td></tr>'
+        body+='</tbody></table>'
+        if b.get('note'):body+='<p class="matrix-note">'+esc(b['note'])+'</p>'
+        body+='<p class="matrix-sources">'+ '　'.join('<a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a>' for source in b['sources'])+'</p></details></article>'
+    body+='</div></section><div class="section-head" id="news-index"><h2>新闻与用户反馈</h2></div>'
+    return body
+
+CSS += '''.product-matrix{margin:28px 0 45px}.matrix-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.matrix-brand{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:4px;background:#fffdf9}.matrix-brand h3{font-size:18px;margin:0 0 5px}.matrix-focus,.matrix-note{font-size:13px;color:var(--muted)}.matrix-models{font-size:14px;margin:12px 0;line-height:1.8}.matrix-brand summary{color:var(--accent);font-size:13px;cursor:pointer;min-height:44px;padding:10px 0}.matrix-brand table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:12px 0}.matrix-brand th,.matrix-brand td{text-align:left;vertical-align:top;padding:12px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.matrix-brand th:first-child{width:28%;font-weight:550}.matrix-brand td small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.matrix-brand thead th{color:var(--muted);font-size:12px}.matrix-sources{font-size:12px;line-height:2}.matrix-sources a{display:inline-block}.matrix-brand details:open{margin-top:4px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#news-index{scroll-margin-top:20px}@media(max-width:760px){.matrix-brands{grid-template-columns:1fr;gap:14px}.matrix-brand{padding:17px}.product-matrix>.section-head{align-items:flex-start;flex-direction:column;gap:8px}.matrix-brand table{font-size:12px}.matrix-brand th:first-child{width:26%}}@media print{.matrix-brands{display:block}.matrix-brand{break-inside:avoid;margin-bottom:15px}}'''
+
 def article_nav():
     snippet='<nav data-portal-nav="true" aria-label="网站导航" style="max-width:900px;margin:0 auto;padding:15px 18px;border-bottom:1px solid #ded7cb;display:flex;gap:18px;flex-wrap:wrap;font:13px/1.7 system-ui;background:#faf8f3"><a href="index.html">三维商业观察 · 首页</a><a href="business.html">行业日报</a><a href="basics.html">基础知识</a><a href="papers.html">论文前沿</a><a href="interviews.html">人物访谈</a><a href="search.html">搜索</a></nav>'
     for p in edition_paths()+edition_paths(True):
@@ -165,8 +182,8 @@ def main():
     home=hero+features+'<div class="section-head"><h2>最近收录</h2><a href="search.html">检索全部资料 →</a></div><div class="grid">'+''.join(card(r) for r in news[:6])+'</div><div class="section-head"><h2>按主题查找</h2></div><div class="topics">'+''.join(f'<a href="search.html?q={esc(q)}">{esc(q)}</a>' for q in ['EINSTAR','Revopoint','Bambu','Creality','Mesh2CAD','3DGS','KIRI','Meshy','PICO'])+'</div><div class="section-head"><h2>行业人物与访谈</h2><a href="interviews.html">进入访谈专辑 →</a></div><p class="lede">公开访谈原文、视频入口与中文摘要，区分受访者表述和已披露事实。</p><h3><a href="interview-kiri-wang.html">王正男谈KIRI Engine与Remy：专业工具与大众记录</a></h3><p class="meta">新京报 · 2026-09-24 · 历史访谈整理</p>'
     page('index.html','首页',home)
     catalogue('search.html','搜索公开资料','按公司、型号、研究方向或问题查找已归档内容。',rs)
-    catalogue('scanning.html','三维扫描','产品、软件、经营披露及公开用户反馈；可按型号和公司搜索。',[r for r in news if re.search('扫描|EINSTAR|Revopoint|MIRACO|EZ GO|Rockit|Raptor',r['text'],re.I)])
-    catalogue('printing.html','三维打印','打印机、耗材、扫描到打印工作流与使用反馈。',[r for r in news if re.search('打印|切片|耗材|Bambu|拓竹',r['text'],re.I)])
+    catalogue('scanning.html','三维扫描','先看各品牌的产品线，再查新品、软件更新和用户反馈。',[r for r in news if re.search('扫描|EINSTAR|Revopoint|MIRACO|EZ GO|Rockit|Raptor',r['text'],re.I)],product_matrix('scanning'))
+    catalogue('printing.html','三维打印','按品牌了解FDM、树脂与专业产品，再读新闻和使用反馈。',[r for r in news if re.search('打印|切片|耗材|Bambu|拓竹',r['text'],re.I)],product_matrix('printing'))
     catalogue('papers.html','论文前沿','三维高斯、四维高斯、世界模型、模型补全、三维生成与Mesh2CAD。收录作者主图、论文原文与代码入口。',papers)
     catalogue('voices.html','用户的声音','公开帖子与评论的使用条件、具体体验和处理进展。',[r for r in news if r['category']=='用户声音'])
     names=[('先临三维','SHINING 3D / EinScan / EINSTAR','EINSTAR'),('知象光电','Revopoint / Revo Scan','Revopoint'),('思看科技','SCANTECH / SCANOLOGY / 3DeVOK','思看'),('创想三维','Creality / CR-Scan','创想'),('拓竹科技','Bambu Lab','拓竹'),('麒砺创新','KIRI Engine / Remy','KIRI'),('其域创新','XGRIDS / Lixel / LCC','XGRIDS'),('Tripo AI','VAST / Tripo','Tripo'),('影眸科技','Hyper3D / Rodin','Hyper3D'),('Meshy AI','Meshy','Meshy'),('PICO','VR / MR头显','PICO')]
