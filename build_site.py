@@ -103,13 +103,15 @@ def product_matrix(kind):
     label='扫描' if kind=='scanning' else '打印'
     body=f'<section class="product-matrix" id="product-matrix" aria-label="{label}产品矩阵"><div class="section-head"><h2>主要玩家与产品矩阵</h2><a href="#news-index">跳到新闻与用户反馈</a></div><p class="meta">核对于 {esc(data["reviewed"])} · {len(brands)}组品牌 · '+('覆盖消费、专业与工业扫描。' if kind=='scanning' else '首批覆盖桌面FDM、树脂及部分专业系统。')+'</p><p class="matrix-note">按产品线查看型号；展开可读分类、发布状态和官方来源。目录列示不等同当地现货。</p><div class="matrix-brands">'
     for i,b in enumerate(brands):
-        body+=f'<article class="matrix-brand"><h3>{esc(b["brand"])}</h3><p class="matrix-focus">{esc(b["focus"])}</p><p class="matrix-models">{esc(b["summary"])}</p>'
+        body+=f'<article class="matrix-brand" id="matrix-{kind}-{i}"><h3>{esc(b["brand"])}</h3><p class="matrix-focus">{esc(b["focus"])}</p><p class="matrix-models">{esc(b["summary"])}</p><p class="meta">{len(b.get("gallery",[]))}张配图</p>'
         gallery=b.get('gallery',[])
         if gallery:
             body+='<div class="matrix-gallery" aria-label="代表型号配图">'
             for photo in gallery:
                 body+=f'<figure class="matrix-product"><a class="matrix-image" href="{esc(photo["source"])}" aria-label="查看{esc(photo["model"])}官方来源"><img src="{esc(photo["src"])}" alt="{esc(photo["model"])}，{esc(photo["credit"])}" width="640" height="480" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="matrix-image-error" hidden>图片暂未加载<br>点击查看官方原图</span></a><figcaption><strong>{esc(photo["model"])}</strong><a href="{esc(photo["source"])}">{esc(photo["credit"])}</a></figcaption></figure>'
             body+='</div>'
+        if b.get('image_pending'):
+            body+='<p class="matrix-pending">待补配图：'+esc('、'.join(b['image_pending']))+'。</p>'
         body+=f'<details><summary>查看完整型号与分类</summary><table><caption class="sr-only">{esc(b["brand"])}产品线</caption><thead><tr><th scope="col">产品线</th><th scope="col">型号与系列</th></tr></thead><tbody>'
         for f in b['families']:
             body+=f'<tr><th scope="row">{esc(f["category"])}</th><td>{esc(f["models"])}<small>{esc(f["status"])}</small></td></tr>'

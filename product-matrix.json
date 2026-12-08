@@ -35,20 +35,98 @@
       ],
       "gallery": [
         {
+          "model": "Ferret Pro",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/CR-Scan_Ferret_Pro_1.png?v=1762200560&width=384",
+          "source": "https://store.creality.com/products/cr-scan-ferret-pro-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Otter",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/CR-Scan_Otter_1_7b7e47be-32c2-447d-87e3-a252c32311a4.png?v=1762200524&width=384",
+          "source": "https://store.creality.com/products/cr-scan-otter-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Otter Lite / Basic",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/4_83819860-ac77-48eb-b422-4f2fa4ab95fc.png?v=1762200947&width=384",
+          "source": "https://store.creality.com/products/otter-lite-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
           "model": "Pika",
-          "src": "https://cdn.creality.com/ow/product-info/a1e61bb7-a013-4e8c-aa01-f9d0bbddb59e.png",
-          "source": "https://www.creality.com/products/creality-pika",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1600_49c0d6ec-02e9-4002-86d4-0e95c496fffb.png?v=1782197036&width=384",
+          "source": "https://store.creality.com/products/creality-pika-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Raptor",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/CR-Scan_Raptor_1_d4e5a9de-d0b4-4753-804e-0c821e7ed6cc.png?v=1736924863&width=384",
+          "source": "https://store.creality.com/products/cr-scan-raptor-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Raptor Pro",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_93dffca7-8811-477f-89ad-07f112ab73f1.png?v=1762200765&width=384",
+          "source": "https://store.creality.com/products/creality-raptor-pro-3d-scanner",
           "credit": "Creality 官方产品图",
           "reviewed": "2026-12-08"
         },
         {
           "model": "Raptor Pro Max",
-          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_2_0acb98b8-205f-477c-a0e1-6683104650be.jpg?v=1794276164",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_2_0acb98b8-205f-477c-a0e1-6683104650be.jpg?v=1794276164&width=384",
           "source": "https://store.creality.com/products/creality-raptor-pro-max-3d-scanner",
           "credit": "Creality 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "RaptorX",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/CR-Scan_RaptorX_1.png?v=1762200590&width=384",
+          "source": "https://store.creality.com/products/creality-raptorx",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Sermoon P1",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Shopify_1.png?v=1775007473&width=384",
+          "source": "https://store.creality.com/products/creality-sermoon-p1-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Sermoon P1S",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_7.png?v=1790066932&width=384",
+          "source": "https://store.creality.com/products/creality-sermoon-p1s-all-in-one-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Sermoon S1",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1_41b85866-b087-4dfe-93e6-845f5c4624d8.png?v=1762201559&width=384",
+          "source": "https://store.creality.com/products/creality-sermoon-s1-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Sermoon X1",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/20250905-164908.png?v=1775630829&width=384",
+          "source": "https://store.creality.com/products/creality-sermoon-x1-3d-scanner",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Scan Bridge",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/15b315476b10e5d97e3cd58acd469c03-Photoroom_9cd9a9ff-7a3e-4bf8-923b-39e3bd11d822.png?v=1776820234&width=384",
+          "source": "https://store.creality.com/products/creality-scan-bridge",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     },
     {
       "brand": "先临三维 / SHINING 3D",
@@ -100,7 +178,138 @@
           "source": "https://www.einstar.com/products/einstar-vega",
           "credit": "SHINING 3D 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EINSTAR 2",
+          "src": "https://www.einstar.com/cdn/shop/files/einstar2_1.jpg?v=1759116916&width=1500",
+          "source": "https://www.einstar.com/products/einstar-2",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan Rigil Lite",
+          "src": "https://www.einstar.com/cdn/shop/files/rigil-lite3_6d9effbc-2559-4714-b324-315982f9050e.jpg?v=1775616252&width=1080",
+          "source": "https://www.einstar.com/products/einscan-rigil-lite",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan Trak",
+          "src": "https://www.einstar.com/cdn/shop/files/trak.jpg?v=1787131357&width=534",
+          "source": "https://www.einstar.com/products/einscan-trak",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EINSTAR EZ GO",
+          "src": "https://www.shining3d.com/hs-fs/hubfs/Website-2024/Product%20Renderings/ez%20go%20rendering%201.png?width=198&height=135&name=ez%20go%20rendering%201.png",
+          "source": "https://www.shining3d.com/entry-level-solutions/best-cost-effective-3d-scanners-for-beginners/einstar-ez-go?hsLang=en",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan Libre",
+          "src": "https://www.shining3d.com/hs-fs/hubfs/Website-2024/images/EinScan%20Libre-2.png?width=198&height=135&name=EinScan%20Libre-2.png",
+          "source": "https://www.shining3d.com/professional-solutions/all-in-one-3d-scanner/einscan-libre?hsLang=en",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan Omni",
+          "src": "https://www.shining3d.com/hs-fs/hubfs/Website-2024/images/FreeScan%20Omni%20with%20Smart%20Dock.png?width=198&height=135&name=FreeScan%20Omni%20with%20Smart%20Dock.png",
+          "source": "https://www.shining3d.com/metrology-solutions/standalone-inspection-ready-metrology-3d-scanner/freescan-omni-series?hsLang=en",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan Combo+ Wireless",
+          "src": "https://www.shining3d.com/hs-fs/hubfs/Website-2024/images/FreeScan%20Combo%20Wireless%20Featured.png?width=198&height=135&name=FreeScan%20Combo%20Wireless%20Featured.png",
+          "source": "https://www.shining3d.com/metrology-solutions/laser-handheld-3d-scanner/freescan-combo-wireless?hsLang=en",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan UE Nova",
+          "src": "https://www.shining3d.com/hs-fs/hubfs/UE%20Nova%20rendering-1.png?width=198&height=135&name=UE%20Nova%20rendering-1.png",
+          "source": "https://www.shining3d.com/metrology-solutions/laser-handheld-3d-scanner/freescan-ue-nova-series?hsLang=en",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan Combo",
+          "src": "https://www.shining3d.com/hubfs/combo.png",
+          "source": "https://www.shining3d.com/handheld-3d-scanner",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan UE Pro2",
+          "src": "https://www.shining3d.com/hubfs/FreeScan%20UE%20Pro2-2.png",
+          "source": "https://www.shining3d.com/handheld-3d-scanner",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan Trio",
+          "src": "https://www.shining3d.com/hubfs/trio-1.png",
+          "source": "https://www.shining3d.com/handheld-3d-scanner",
+          "credit": "SHINING 3D 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan H2",
+          "src": "https://www.shining3d.com/hubfs/EinScan%20H2%20hybrid%20light%20source%203D%20scanner.jpg",
+          "source": "https://www.shining3d.com/professional-solutions/hybrid-light-source-handheld-3d-scanners/einscan-h2?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan SP V2",
+          "src": "https://www.shining3d.com/hubfs/Website-2024/Featured%20image(website%20pages%20only)/Product%20EinScan%20SP%20V2.jpg",
+          "source": "https://www.shining3d.com/professional-solutions/desktop-3d-scanner/einscan-sp-v2?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "EinScan SE V2",
+          "src": "https://www.shining3d.com/hubfs/Website-2024/Featured%20image(website%20pages%20only)/EinScan%20SE%20V2.jpg",
+          "source": "https://www.shining3d.com/professional-solutions/desktop-3d-scanner/einscan-se-v2?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "FreeScan Trak Nova系列",
+          "src": "https://www.shining3d.com/hubfs/FreeScan%20Trak%20Nova.jpg",
+          "source": "https://www.shining3d.com/metrology-solutions/optical-3d-measuring-and-dynamic-tracking-system/freescan-trak-nova-series?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "OptimScan Q12/Q9 HD",
+          "src": "https://www.shining3d.com/hubfs/Q12%20HD%E5%B0%81%E9%9D%A2.png",
+          "source": "https://www.shining3d.com/metrology-solutions/high-precision-3d-inspection-scanner/optimscan-q12-q9-hd?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "OptimScan Q12/Q9",
+          "src": "https://www.shining3d.com/hubfs/OptimScan%20Q12.webp",
+          "source": "https://www.shining3d.com/metrology-solutions/high-precision-3d-inspection-scanner/optimscan-q12/q9?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "AutoScan Inspec2",
+          "src": "https://www.shining3d.com/hubfs/600_300.png",
+          "source": "https://www.shining3d.com/metrology-solutions/high-precision-3d-inspection-system/autoscan-inspec2?hsLang=en",
+          "credit": "SHINING 3D 官方产品页配图",
+          "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "FreeScan Trak ProW+",
+        "RobotScan系列",
+        "EinScan Rigil"
       ]
     },
     {
@@ -154,7 +363,101 @@
           "source": "https://www.revopoint3d.com/products/all-in-one-3d-scanner-miracoplus",
           "credit": "Revopoint 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MetroY Ultra",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-1-metroy-ultra.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/metroy-ultra-metrology-solution",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MetroY / MetroY Pro",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-1-metroy.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/blue-laser-3d-scanner-metroy",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MetroX系列",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-1-metrox-series.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/3d-laser-scanner-metrox",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MIRACO",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-2-miraco.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/standalone-3d-scanner-miraco",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "RANGE 3 / RANGE 3 Pro",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-3-range3.png?v=1792667120&width=800",
+          "source": "https://www.revopoint3d.com/products/range3-wireless-handheld-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "INSPIRE 2",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-3-inspire2.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/infrared-laser-3d-scanner-inspire2",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "POP 3 Plus",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-3-pop3-plus.png?v=1789956728&width=800",
+          "source": "https://www.revopoint3d.com/products/portable-3d-scanner-pop3",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MINI 2",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-3-mini2.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/industry-3d-scanner-mini",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Trackit SR",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-4-trackit-sr.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/wireless-tracking-3d-scanner-trackit-sr",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Trackit",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-4-trackit.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/trackit-optical-tracking-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Metrohub 09TR",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-5-metrohub-09tr.png?v=1790735249&width=800",
+          "source": "https://www.revopoint3d.com/products/metrohub-09tr-robotic-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Metrohub 09YU",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/shs-5-metrohub-09yu.png?v=1789956729&width=800",
+          "source": "https://www.revopoint3d.com/products/metrohub-09yu-robotic-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MIRACO 2",
+          "src": "https://www.revopoint3d.com/cdn/shop/files/header-product--yr-miraco2.png?v=1796191406&width=420",
+          "source": "https://www.kickstarter.com/projects/revopoint3d/517436016?ref=6enzlp",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "MetroZ / MetroZ Plus（预告）"
       ]
     },
     {
@@ -200,7 +503,84 @@
           "source": "https://www.youtube.com/watch?v=CHW-YyMSY2A",
           "credit": "3DeVOK 官方视频封面",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "KSCAN-E",
+          "src": "matrix-kscan-e-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=4",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第4页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "KSCAN-X",
+          "src": "matrix-kscan-x-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=5",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第5页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "SIMSCAN-E",
+          "src": "matrix-simscan-e-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=7",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第7页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "SIMSCAN Gen2",
+          "src": "matrix-simscan-gen2-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=8",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第8页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "NimbleTrack",
+          "src": "matrix-nimbletrack-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=10",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第10页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "NimbleTrack-CR",
+          "src": "matrix-nimbletrack-cr-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=11",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第11页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "AM-CELL C",
+          "src": "matrix-am-cell-c-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=13",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第13页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "AM-DESK",
+          "src": "matrix-am-desk-brochure.webp",
+          "source": "https://www.3d-scantech.com/upload/other/20250730/051baf0d1fad36dd57b5243b2f5d869b.pdf#page=14",
+          "credit": "SCANOLOGY 官方手册截图 · 2025年7月版 · PDF第14页",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "3DeVOK MT",
+          "src": "https://i.ytimg.com/vi/pFbamWRfGCw/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=pFbamWRfGCw",
+          "credit": "3DeVOK 官方视频封面",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "SIMSCAN-S Gen2",
+          "src": "https://i.ytimg.com/vi/lFoIb0y2LTs/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=lFoIb0y2LTs",
+          "credit": "SCANOLOGY 官方视频封面",
+          "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "SIMSCAN-E Gen2",
+        "TrackScan GO",
+        "TrackScan Sharp / Sharp-Z",
+        "3DeVOK MQ",
+        "Airgo无线手柄"
       ]
     },
     {
@@ -233,7 +613,8 @@
           "credit": "Bambu Lab 官方产品图",
           "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     },
     {
       "brand": "Artec 3D",
@@ -274,8 +655,65 @@
           "source": "https://www.artec3d.com/portable-3d-scanners/artec-leo",
           "credit": "Artec 3D 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Artec Eva",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/eva.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Artec Jet",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/artec-jet-icon.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Metrology Kit",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/kit.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Micro II",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/micro2.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Artec Neo",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/neo-18x18.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Point II",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/artec-point.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Ray II",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/ray2.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Spider II",
+          "src": "https://prod-cdn.artec3d.com/menu-icons/artec-spider-2.svg",
+          "source": "https://www.artec3d.com/portable-3d-scanners",
+          "credit": "Artec 3D 官方型号示意图",
+          "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     },
     {
       "brand": "ELEGOO",
@@ -306,7 +744,8 @@
           "credit": "ELEGOO 官方产品图",
           "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     }
   ],
   "printing": [
@@ -360,8 +799,93 @@
           "source": "https://store.creality.com/products/halot-x1-resin-3d-printer",
           "credit": "Creality 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "K2",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/K2_Combo-_1.png?v=1762073455&width=384",
+          "source": "https://store.creality.com/products/k2-combo-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "K2 Pro",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/K2_Pro_Combo-_1.png?v=1762929981&width=384",
+          "source": "https://store.creality.com/products/k2-pro-combo-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "K2 Plus",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/K2_plus_45_cfs.png?v=1766129203&width=384",
+          "source": "https://store.creality.com/products/creality-k2-plus-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Ender-3 V3 Neo / Combo",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Front_Zoom-1600X1600.png?v=1790837669&width=384",
+          "source": "https://store.creality.com/products/ender-3-v3-neo-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Ender-3 V3 Mega / Combo",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/DTC-_1-1600X1600.png?v=1792568964&width=384",
+          "source": "https://store.creality.com/products/ender-3-v3-mega-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "SPARKX i8",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/20260924-092327.webp?v=1790233426&width=384",
+          "source": "https://store.creality.com/products/sparkx-i8-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "SPARKX i7系列",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/20260205-180420.png?v=1775037851&width=384",
+          "source": "https://store.creality.com/products/sparkx-i7-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "CFS",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/1.png?v=1767862098&width=384",
+          "source": "https://store.creality.com/products/cfs-creality-filament-system",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "HALOT-X1 Neo",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/20260909-090122.png?v=1788933125",
+          "source": "https://store.creality.com/products/halot-x1-neo-resin-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "HALOT-X1 Max",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/d4f70b20ae08baa91175811c4f952f6f.png?v=1793157819",
+          "source": "https://store.creality.com/products/halot-x1-max-resin-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "HALOT-MAGE S",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Halot-mage_S_bf82e598-9814-4d11-a5a0-c5321e99448e.png?v=1762200654",
+          "source": "https://store.creality.com/products/halot-mage-s-14k-resin-3d-printer",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "UW-03",
+          "src": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/uw-02_.151.png?v=1762200550",
+          "source": "https://store.creality.com/products/uw-03-washing-curing-machine",
+          "credit": "Creality 官方产品图",
+          "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     },
     {
       "brand": "拓竹 / Bambu Lab",
@@ -439,6 +963,15 @@
           "credit": "Bambu Lab 官方产品图",
           "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "H2D",
+        "H2C",
+        "X2D",
+        "P2S",
+        "P1P",
+        "P1S",
+        "X1系列"
       ]
     },
     {
@@ -484,6 +1017,16 @@
           "credit": "ELEGOO 官方产品图",
           "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "Centauri Carbon",
+        "Centauri 2 / Combo",
+        "Neptune 4 / Pro / Plus / Max",
+        "OrangeStorm Giga",
+        "Mars 5 / Ultra",
+        "Saturn 4 / Ultra",
+        "Jupiter SE",
+        "Jupiter 2"
       ]
     },
     {
@@ -527,8 +1070,121 @@
           "source": "https://store.anycubic.com/products/photon-p1-resin-3d-printer",
           "credit": "Anycubic 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra 4",
+          "src": "https://store.anycubic.com/cdn/shop/files/K4_e1aa4e34-f02c-4b83-80b8-611023ad8a56.jpg?v=1780454214",
+          "source": "https://store.anycubic.com/products/kobra-4-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra 4 Combo",
+          "src": "https://store.anycubic.com/cdn/shop/files/1500_x_1500_2eda68e7-9c81-4c31-a123-5677b7ad0d96.jpg?v=1778815467",
+          "source": "https://store.anycubic.com/products/kobra-4-combo-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra X",
+          "src": "https://store.anycubic.com/cdn/shop/files/1500_x_1500_3f432b49-f275-430e-aa46-cdec1849dde1.jpg?v=1779436676",
+          "source": "https://store.anycubic.com/products/kobra-x",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra S1 ACE 2 Pro Combo",
+          "src": "https://store.anycubic.com/cdn/shop/files/en_07b4d47c-1bc2-4538-90ce-cccc91a16dc7.jpg?v=1778842526",
+          "source": "https://store.anycubic.com/products/kobra-s1-ace-2-pro-combo-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra S1 Max",
+          "src": "https://store.anycubic.com/cdn/shop/files/S1M_3ff45c1a-59a6-4188-9ac8-8755658a6a06.jpg?v=1775641762",
+          "source": "https://store.anycubic.com/products/kobra-s1-max",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Kobra 3 Max V2",
+          "src": "https://store.anycubic.com/cdn/shop/files/K3MV2.jpg?v=1793958111",
+          "source": "https://store.anycubic.com/products/kobra-3-max-v2-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon P1 Max",
+          "src": "https://store.anycubic.com/cdn/shop/files/1500_x_1500_0bf14b8d-0642-42bd-be3c-fe39d662ca9b.jpg?v=1783940523",
+          "source": "https://store.anycubic.com/products/photon-p1-max-best-large-resin-3d-printer",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon Mono M7",
+          "src": "https://store.anycubic.com/cdn/shop/files/PhotonMonoM7_8.jpg?v=1760525699",
+          "source": "https://store.anycubic.com/products/photon-mono-m7",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon Mono M7 Pro",
+          "src": "https://store.anycubic.com/cdn/shop/files/PhotonMonoM7Pro_4.jpg?v=1761208755",
+          "source": "https://store.anycubic.com/products/photon-mono-m7-pro",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon Mono M7 Max",
+          "src": "https://store.anycubic.com/cdn/shop/files/M7M_92289d31-a117-4515-9452-7a103e7f2ea7.jpg?v=1794306957",
+          "source": "https://store.anycubic.com/products/photon-mono-m7-max",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon Mono 4",
+          "src": "https://store.anycubic.com/cdn/shop/files/Mono4_348b0a8e-7d73-4abf-9a19-133373ad5778.jpg?v=1764933494",
+          "source": "https://store.anycubic.com/products/photon-mono-4",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Photon Mono 4 Ultra",
+          "src": "https://store.anycubic.com/cdn/shop/files/PhotonMono4Ultra_2.jpg?v=1764930898",
+          "source": "https://store.anycubic.com/products/photon-mono-4-ultra",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Wash & Cure 3",
+          "src": "https://store.anycubic.com/cdn/shop/files/Wash_Cure3_1.jpg?v=1753857788",
+          "source": "https://store.anycubic.com/products/wash-cure-3",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Wash & Cure 3 Plus",
+          "src": "https://store.anycubic.com/cdn/shop/files/Wash_Cure3Plus_1_36df3ba5-36cd-458e-b9bc-e93574bb83c3.jpg?v=1753857534",
+          "source": "https://store.anycubic.com/products/wash-cure-3-plus",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Wash & Cure 3 Max",
+          "src": "https://store.anycubic.com/cdn/shop/files/Wash_Cure3Max_5.jpg?v=1753841607",
+          "source": "https://store.anycubic.com/products/wash-cure-3-max",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "ACE 2 Pro",
+          "src": "https://store.anycubic.com/cdn/shop/files/ACE_2_Pro_0e2061cb-791b-4d79-b372-019fcf37387f.jpg?v=1776047805",
+          "source": "https://store.anycubic.com/products/ace-2-pro",
+          "credit": "Anycubic 官方产品图",
+          "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     },
     {
       "brand": "Prusa Research",
@@ -571,7 +1227,46 @@
           "source": "https://www.prusa3d.com/p/3d-printers/for-makers/original-prusa-xl/",
           "credit": "Prusa Research 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MK4S",
+          "src": "https://www.prusa3d.com/cdn-cgi/image/width=298,format=auto,quality=85/content/images/product/a130cc86-af09-4867-9714-793646cc6883.jpg",
+          "source": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "CORE One L+",
+          "src": "https://www.prusa3d.com/cdn-cgi/image/width=298,format=auto,quality=85/content/images/product/f1c37450-2e6d-41d4-80c2-4675fad912fb.jpg",
+          "source": "https://www.prusa3d.com/product/prusa-core-one-l-hightemp-hotend-2/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "CORE One+ INDX",
+          "src": "https://www.prusa3d.com/cdn-cgi/image/width=298,format=auto,quality=85/content/images/product/e1b9050f-737f-4598-879c-d3635cf8c2ff.jpg",
+          "source": "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "CORE One L+ INDX",
+          "src": "https://www.prusa3d.com/cdn-cgi/image/width=298,format=auto,quality=85/content/images/product/58ab2dab-1483-4d4a-a5b1-4adc8d38d209.jpg",
+          "source": "https://www.prusa3d.com/product/prusa-core-one-l-indx-8-tool/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Prusa Pro HT90",
+          "src": "https://www.prusa3d.com/cdn-cgi/image/width=298,format=auto,quality=85/content/images/product/f7764e91-cff7-49ba-86e8-4795c7732095.jpg",
+          "source": "https://www.prusa3d.com/product/prusa-pro-ht90-7/",
+          "credit": "Prusa Research 官方产品图",
+          "reviewed": "2026-12-08"
         }
+      ],
+      "image_pending": [
+        "Prusa Pro AFS",
+        "Prusa Pro SLX"
       ]
     },
     {
@@ -615,8 +1310,86 @@
           "source": "https://formlabs.com/3d-printers/fuse-1/",
           "credit": "Formlabs 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form Studio 1",
+          "src": "https://formlabs-media.formlabs.com/filer_public/97/6f/976f256a-4043-4c73-87c4-1a5031a2c84a/cms_optimized_png-09302026_fs1_lounge_film_040.png",
+          "source": "https://formlabs.com/3d-printers/form-studio-1/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form 4B",
+          "src": "https://formlabs-media.formlabs.com/filer_public_thumbnails/filer_public/52/79/5279f8ec-c4dd-4cde-8827-8ab9780abff4/form4bseomedical.jpg__640x0_q85_subsampling-2.jpg",
+          "source": "https://formlabs.com/3d-printers/form-4b/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form 4L",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2F71%2F4e%2F714e620e-8031-49df-aaa5-f1004d300bfc%2Flacrosse_head.jpg&w=3840&q=75",
+          "source": "https://formlabs.com/3d-printers/form-4l/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form 4BL",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2F94%2F28%2F9428978d-2459-4a3b-bce7-8e9522b9df55%2Ff4l_perspr_open_dark_med_v5_ik_240907.png&w=3840&q=75",
+          "source": "https://formlabs.com/3d-printers/form-4bl/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Fuse X1",
+          "src": "https://formlabs-media.formlabs.com/filer_public_thumbnails/filer_public/a1/de/a1deafa4-e86d-4b40-8f06-b5243dc1efb8/light_1-1_fuse_x1-04.png__1184x0_subsampling-2.png",
+          "source": "https://formlabs.com/3d-printers/fuse-x1/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form Wash",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2Fc4%2F0a%2Fc40aac4f-0fa4-4013-b8a5-3fa57972948d%2Fformlabs_wash_plus_front_ik_240314_store.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/form-wash/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form Cure",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2Fb6%2Fa8%2Fb6a895b9-e9fe-42d4-8502-252c63b6cf47%2F02172025_form_cure_2nd_gen_002_shadow_store.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/form-cure/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form Wash L",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2F22%2F9e%2F229e5ab1-272c-49f6-843f-ce580cbb7f17%2Fwash-dental.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/form-wash-l-2nd-generation/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Form Cure L",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2Fdc%2Ff3%2Fdcf3b769-48b8-4520-8a58-1e3f22571a88%2Fform_cure_l_v2_light_background_002_store_3.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/form-cure-l-v2/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Fuse Sift",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2Fa1%2F77%2Fa1775757-c52c-416e-b9b8-112fcb1213f6%2F07252020_sift_038.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/fuse-sift/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
+        },
+        {
+          "model": "Fuse Blast",
+          "src": "https://formlabs.com/_next/image/?url=https%3A%2F%2Fformlabs-media.formlabs.com%2Ffiler_public%2F26%2F9c%2F269c285a-10f7-43e0-8e5c-3618d30e6741%2F10102023_blast_silhouette_v2_8218_store.png&w=3840&q=75",
+          "source": "https://formlabs.com/products/fuse-blast/",
+          "credit": "Formlabs 官方产品页配图",
+          "reviewed": "2026-12-08"
         }
-      ]
+      ],
+      "image_pending": []
     }
   ]
 }
