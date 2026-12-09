@@ -173,6 +173,8 @@ def catalogue(name,title,desc,items,intro='',research=None):
     section_nav=''
     if name in ['scanning.html','printing.html']:
         section_nav='<nav class="page-sections" aria-label="本页内容"><span>本页内容</span><a href="#product-matrix">产品矩阵</a><a href="#brand-overview">品牌速览</a><a href="#news-index">新闻动态</a><a href="#user-feedback">用户反馈</a><a href="#related-research">相关研究</a></nav>'
+        if name=='scanning.html':
+            section_nav=section_nav.replace('>产品矩阵</a>', '>硬件扫描仪</a><a href="#scanning-software">扫描与重建软件</a>')
     body=f'<div class="eyebrow">资料索引</div><h1>{title}</h1><p class="lede">{desc}</p>{section_nav}{intro}<div class="tools"><input id="q" type="search" aria-label="搜索标题或全文" name="q" autocomplete="off" placeholder="{placeholder}"><select id="category" aria-label="按内容类型筛选"><option value="">全部类型</option>'+''.join(f'<option>{esc(c)}</option>' for c in cats)+'</select></div><p id="count" class="results-count" aria-live="polite"></p><div id="results" class="grid">'+''.join(card(r) for r in items[:24])+'</div><p><button class="button" id="more">加载更多资料</button></p>'+SEARCH_JS.replace('DATA',data)
     if section_nav:
         feedback=[r for r in items if r['category']=='用户声音'][:4]
@@ -216,8 +218,25 @@ def product_matrix(kind):
         body+='</tbody></table>'
         if b.get('note'):body+='<p class="matrix-note">'+esc(b['note'])+'</p>'
         body+='<p class="matrix-sources">'+ '　'.join('<a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a>' for source in b['sources'])+'</p></details></article>'
-    body+='</div></section><div class="section-head" id="news-index"><h2>新闻与用户反馈</h2></div>'
+    body+='</div></section>'
+    if kind=='scanning':
+        body=body.replace('<h2>主要玩家与产品矩阵</h2>', '<h2>硬件扫描仪</h2>', 1)
+        body+=scanning_software(data.get('scanning_software',[]))
+    body+='<div class="section-head" id="news-index"><h2>新闻与用户反馈</h2></div>'
     return body
+
+def scanning_software(brands):
+    body='<section id="scanning-software" class="software-matrix"><div class="section-head"><h2>扫描与重建软件</h2></div><p class="lede">用手机、相机或已有影像采集真实物体与空间，生成网格、高斯场景或空间资料。专用扫描仪的配套软件仍随硬件品牌介绍。</p><div class="matrix-brands">'
+    for brand in brands:
+        body+='<article class="matrix-brand" id="software-'+esc(brand['id'])+'"><h3>'+esc(brand['brand'])+'</h3><p class="matrix-focus">'+esc(brand['focus'])+'</p><p class="matrix-models">'+esc(brand['summary'])+'</p><p class="meta">核对于 '+esc(brand['reviewed'])+'</p>'
+        gallery=brand.get('gallery',[])
+        if gallery:body+='<div class="matrix-gallery">'+''.join(matrix_picture(p) for p in gallery[:2])+'</div>'
+        body+='<details class="matrix-expand"><summary><span class="matrix-show">'+('展开全部产品（共'+str(len(gallery))+'张配图）' if len(gallery)>2 else '查看产品与使用方式')+'</span><span class="matrix-hide">收起产品介绍</span></summary>'
+        if len(gallery)>2:body+='<div class="matrix-gallery">'+''.join(matrix_picture(p) for p in gallery[2:])+'</div>'
+        for item in brand['products']:
+            body+='<h4>'+esc(item['name'])+'</h4><p>'+esc(item['description'])+'</p>'
+        body+='<p class="matrix-note">'+esc(brand['note'])+'</p><p class="matrix-sources">'+' · '.join('<a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a>' for source in brand['sources'])+'</p></details></article>'
+    return body+'</div></section>'
 
 CSS += '.matrix-brands{align-items:start}.matrix-expand .matrix-hide{display:none}.matrix-expand[open] .matrix-show{display:none}.matrix-expand[open] .matrix-hide{display:inline}'
 
@@ -299,7 +318,7 @@ def main():
     home=hero+features+'<div class="section-head"><h2>最近收录</h2><a href="search.html">检索全部资料 →</a></div><div class="grid">'+''.join(card(r) for r in news[:6])+'</div><div class="section-head"><h2>按主题查找</h2></div><div class="topics">'+''.join(f'<a href="search.html?q={esc(q)}">{esc(q)}</a>' for q in ['EINSTAR','Revopoint','Bambu','Creality','Mesh2CAD','3DGS','KIRI','Meshy','PICO','SpAItial'])+'</div><div class="section-head"><h2>行业人物与访谈</h2><a href="interviews.html">进入访谈专辑 →</a></div><p class="lede">公开访谈原文、视频入口与中文摘要，区分受访者表述和已披露事实。</p><h3><a href="interview-kiri-wang.html">王正男谈KIRI Engine与Remy：专业工具与大众记录</a></h3><p class="meta">新京报 · 2026-09-24 · 历史访谈整理</p>'
     page('index.html','首页',home)
     catalogue('search.html','搜索公开资料','按公司、型号、研究方向或问题查找已归档内容。',rs)
-    catalogue('scanning.html','三维扫描','查看品牌产品、新闻与用户反馈，也可浏览相关研究。',[r for r in news if re.search('扫描|EINSTAR|Revopoint|MIRACO|EZ GO|Rockit|Raptor',r['text'],re.I)],product_matrix('scanning'),research=papers)
+    catalogue('scanning.html','三维扫描','从硬件扫描仪到手机扫描与重建软件，查看产品、新闻、用户反馈与相关研究。',[r for r in news if re.search('扫描|EINSTAR|Revopoint|MIRACO|EZ GO|Rockit|Raptor',r['text'],re.I)],product_matrix('scanning'),research=papers)
     catalogue('printing.html','三维打印','查看打印产品、新闻、使用反馈与建模制造相关研究。',[r for r in news if re.search('打印|切片|耗材|Bambu|拓竹',r['text'],re.I)],product_matrix('printing'),research=papers)
     catalogue('papers.html','论文前沿','按研究方向或应用行业浏览。每篇保留作者主图、原文与已有代码入口。',papers)
     catalogue('voices.html','用户的声音','公开帖子与评论的使用条件、具体体验和处理进展。',[r for r in news if r['category']=='用户声音'])
@@ -349,7 +368,7 @@ body{background:var(--paper);color:var(--ink)}.mast{background:var(--dark);color
 '''
 CSS+=THEME_CSS
 CSS+='''.paper-industries{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.paper-industries a{font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--accent)}.related-research{margin-top:35px}.related-research .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-detail figure{margin:25px 0}.paper-detail figure img{display:block;width:100%;height:auto;background:white}.paper-detail figcaption{font-size:12px;color:var(--muted);margin-top:8px}.paper-detail .section-name{font-size:12px;color:var(--accent)}.research-fit{border-left:3px solid var(--orange);padding:14px 20px!important;margin-top:25px}.research-fit h2{margin-top:0}.paper-detail .source{display:flex;gap:16px;flex-wrap:wrap}@media(max-width:760px){.related-research .grid{grid-template-columns:1fr}}@media(max-width:360px){.page-sections{gap:6px}.page-sections a{font-size:11px}}'''
-CSS+='''.mast{position:relative;z-index:15}.page-sections{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:24px;padding:13px 16px;margin:24px 0 28px;border-top:1px solid var(--line);border-bottom:2px solid var(--orange);background:var(--paper);box-shadow:0 5px 12px #20252208}.page-sections span{font-size:12px;color:var(--muted);white-space:nowrap}.page-sections a{font-size:13px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}.page-sections a:hover{color:var(--accent);text-decoration:underline}.page-sections a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.brand-overview{padding:8px 0 15px}.brand-overview .topics{margin:10px 0}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:80px}#user-feedback{padding-top:16px;margin-top:36px}@media(max-width:760px){.page-sections{gap:12px;padding:10px 8px;justify-content:space-between}.page-sections span{display:none}.page-sections a{font-size:12px;min-height:32px}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:72px}}@media print{.page-sections{display:none}}'''
+CSS+='''.software-matrix{margin:32px 0 45px;scroll-margin-top:80px}.software-matrix .lede{margin-bottom:22px}.page-sections{overflow-x:auto}.page-sections>a{flex-shrink:0}.software-matrix h4{margin:18px 0 5px}.mast{position:relative;z-index:15}.page-sections{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:24px;padding:13px 16px;margin:24px 0 28px;border-top:1px solid var(--line);border-bottom:2px solid var(--orange);background:var(--paper);box-shadow:0 5px 12px #20252208}.page-sections span{font-size:12px;color:var(--muted);white-space:nowrap}.page-sections a{font-size:13px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}.page-sections a:hover{color:var(--accent);text-decoration:underline}.page-sections a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.brand-overview{padding:8px 0 15px}.brand-overview .topics{margin:10px 0}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:80px}#user-feedback{padding-top:16px;margin-top:36px}@media(max-width:760px){.page-sections{gap:12px;padding:10px 8px;justify-content:space-between}.page-sections span{display:none}.page-sections a{font-size:12px;min-height:32px}.product-matrix,#brand-overview,#news-index,#user-feedback,.matrix-brand{scroll-margin-top:72px}}@media print{.page-sections{display:none}}'''
 
 CSS+='@media(max-width:360px){.page-sections{gap:6px}.page-sections a{font-size:11px}}'
 CSS+='''.sector-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-bottom:28px}.sector-directions article{padding:18px 0;border-bottom:1px solid var(--line)}.sector-directions h3{font-size:19px}.sector-directions p,#industry-players .company p{font-size:14px;color:var(--muted)}#industry-scope,#industry-players,#sector-news,#related-research{scroll-margin-top:80px}.industry-entry{margin:5px 0 35px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.industry-entry h2{font-size:20px;margin-bottom:17px}.industry-entry-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.industry-entry-links a{font-size:17px;text-decoration:none;border-left:3px solid var(--orange);padding-left:13px}.industry-entry-links small{display:block;font-size:12px;color:var(--muted);margin-top:5px}@media(max-width:760px){.industry-entry-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.industry-entry-links a{font-size:15px}.sector-directions{grid-template-columns:1fr}}'''

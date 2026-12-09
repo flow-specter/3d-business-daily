@@ -1425,5 +1425,95 @@
       ],
       "image_pending": []
     }
+  ],
+  "scanning_software": [
+    {
+      "id": "spaitial",
+      "brand": "SpAItial AI",
+      "reviewed": "2026-12-09",
+      "focus": "手机场景采集、云端重建与生成补全",
+      "summary": "Echo-3高斯场景、Echo-3 Mesh纹理网格；Capture App与开发者API。",
+      "products": [
+        {
+          "name": "Echo-3 / Capture",
+          "description": "采集真实空间，重建高斯场景。支持相机图像、内参及可选的手机运动轨迹。"
+        },
+        {
+          "name": "Echo-3 Mesh",
+          "description": "从同类采集数据生成纹理三角网格，导出GLB、FBX、USDZ与OBJ；面向场景编辑、展示与仿真。"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Echo-3 Mesh · 纹理场景",
+          "src": "https://spaitial.ai/images/echo3-mesh/eclectic-textured.webp",
+          "source": "https://spaitial.ai/",
+          "credit": "SpAItial官方重建示例，版权归原权利人"
+        },
+        {
+          "model": "Echo-3 Mesh · 线框与几何",
+          "src": "https://spaitial.ai/images/echo3-mesh/eclectic-wireclay.webp",
+          "source": "https://spaitial.ai/",
+          "credit": "SpAItial官方几何示例，版权归原权利人"
+        }
+      ],
+      "note": "官方示例不代表所有采集结果；生成补全区域与实测几何需区分。米制尺度不等于测量精度。",
+      "sources": [
+        {
+          "title": "官网",
+          "url": "https://spaitial.ai/"
+        },
+        {
+          "title": "采集与API文档",
+          "url": "https://docs.spaitial.ai/api/capture-worlds"
+        },
+        {
+          "title": "公司与产品资料",
+          "url": "2026-12-09.html#spaitial"
+        }
+      ]
+    },
+    {
+      "id": "kiri",
+      "brand": "KIRI Engine",
+      "reviewed": "2026-12-09",
+      "focus": "手机物体与场景扫描、摄影测量与3DGS",
+      "summary": "照片扫描、LiDAR扫描及3DGS扫描，提供手机App和Web入口。",
+      "products": [
+        {
+          "name": "Photo Scan",
+          "description": "利用多视角照片进行摄影测量重建，面向真实物体的三维采集。"
+        },
+        {
+          "name": "LiDAR Scan / 3DGS Scan",
+          "description": "带LiDAR的iOS设备可采集空间；官网另列3DGS扫描及Mesh导出，并将无特征物体扫描并入3DGS流程。"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "KIRI Engine · Photo Scan",
+          "src": "https://www.kiriengine.app/static/image/home/photo-scan.webp",
+          "source": "https://www.kiriengine.app/",
+          "credit": "KIRI Engine官方功能示意，版权归原权利人"
+        },
+        {
+          "model": "KIRI Engine · 无特征物体扫描",
+          "src": "https://www.kiriengine.app/static/image/home/featureless-object-scan.webp",
+          "source": "https://www.kiriengine.app/",
+          "credit": "KIRI Engine官方功能示意，版权归原权利人"
+        }
+      ],
+      "note": "功能按模式与设备区分；LiDAR扫描需要相应传感器，具体套餐与导出范围查看官网。",
+      "sources": [
+        {
+          "title": "官网与功能目录",
+          "url": "https://www.kiriengine.app/"
+        },
+        {
+          "title": "站内KIRI资料",
+          "url": "search.html?q=KIRI"
+        }
+      ]
+    }
   ]
 }
