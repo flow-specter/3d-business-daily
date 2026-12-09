@@ -300,8 +300,16 @@ def build_basics():
     intro='<section class="learning-start"><div class="eyebrow">从这里开始</div><h2>先搞懂流程，再读参数与新闻。</h2><p>扫描获取三维数据，模型处理决定怎样使用，切片把模型交给打印机。AI三维还需要分清外观、几何和制造要求。</p><div class="topics"><a href="basics-scanning-basics.html">01 扫描怎样工作</a><a href="basics-point-mesh-cad.html">02 三维数据与文件</a><a href="basics-slicer-basics.html">03 切片到打印</a><a href="basics-gaussians-mesh.html">04 认识3DGS</a></div></section>'
     catalogue('basics.html','基础知识','用短文章解释三维扫描、打印、模型文件与AI三维的常见概念。按四个方向阅读，也可搜索具体问题。',lessons,intro)
 
+def build_market_context():
+    path=ROOT/'market-context.json'
+    if not path.exists():return
+    data=json.loads(path.read_text(encoding='utf-8'))
+    body='<article class="market-context"><p class="eyebrow">行业资料 / 按披露更新</p><h1>行业经营参考</h1><p class="lede">'+esc(data['description'])+'</p><p class="meta">最近整理：'+esc(data['reviewed'])+'；每项统计期与披露日期见对应来源。</p><p><a class="button" href="business.html">返回最新日报</a> <a class="button" href="companies.html">按公司查找</a></p><section><h2>市场统计</h2>'+data['chart_html']+data['chart_sources_html']+'</section><section><h2>公司最近公开数据</h2><div class="context-table">'+data['company_table_html']+'</div></section><p class="note">'+esc(data['note'])+'</p></article>'
+    page('market-context.html','行业经营参考',body,data['description'])
+
 def main():
     article_nav()
+    build_market_context()
     commercial=edition_paths();technical=edition_paths(True)
     latest=commercial[0]; lt=technical[0] if technical else None
     (ROOT/'business.html').write_text(latest.read_text(encoding='utf-8').replace(BASE+latest.name,BASE+latest.name),encoding='utf-8')
@@ -331,7 +339,7 @@ def main():
     catalogue('papers.html','论文前沿','按研究方向或应用行业浏览。每篇保留作者主图、原文与已有代码入口。',papers)
     catalogue('voices.html','用户的声音','公开帖子与评论的使用条件、具体体验和处理进展。',[r for r in news if r['category']=='用户声音'])
     names=[('先临三维','SHINING 3D / EinScan / EINSTAR','EINSTAR'),('知象光电','Revopoint / Revo Scan','Revopoint'),('思看科技','SCANTECH / SCANOLOGY / 3DeVOK','思看'),('创想三维','Creality / CR-Scan','创想'),('拓竹科技','Bambu Lab','拓竹'),('麒砺创新','KIRI Engine / Remy','KIRI'),('其域创新','XGRIDS / Lixel / LCC','XGRIDS'),('Tripo AI','VAST / Tripo','Tripo'),('影眸科技','Hyper3D / Rodin','Hyper3D'),('Meshy AI','Meshy','Meshy'),('PICO','VR / MR头显','PICO'),('SpAItial AI','Echo-3 / Echo-3 Mesh / Capture','SpAItial'),('Polycam','物体扫描 / 空间采集 / 平面图','Polycam'),('World Labs','Atlas / 世界生成与重建','World Labs')]
-    page('companies.html','公司索引','<div class="eyebrow">COMPANIES / 公开资料入口</div><h1>按公司查找</h1><p class="lede">进入公司相关日报、产品变化与用户反馈。资料按原始来源的日期和范围展示。</p><div class="company-grid">'+''.join(f'<article class="company"><h3><a href="search.html?q={esc(q)}">{esc(n)} ↗</a></h3><small>{esc(en)}</small></article>' for n,en,q in names)+'</div>')
+    page('companies.html','公司索引','<div class="eyebrow">COMPANIES / 公开资料入口</div><h1>按公司查找</h1><p class="lede">进入公司相关日报、产品变化与用户反馈。资料按原始来源的日期和范围展示。<a href="market-context.html">查看行业经营参考 →</a></p><div class="company-grid">'+''.join(f'<article class="company"><h3><a href="search.html?q={esc(q)}">{esc(n)} ↗</a></h3><small>{esc(en)}</small></article>' for n,en,q in names)+'</div>')
     page('interviews.html','人物访谈','<div class="eyebrow">PEOPLE / 访谈专辑</div><h1>听行业人物的原话</h1><p class="lede">以公开采访为来源，保留原作者、时间与链接。文字摘要只覆盖已读取的内容。</p><section class="reading"><div class="section-head"><h2>文字访谈</h2></div><h3><a href="interview-kiri-wang.html">王正男：KIRI Engine与Remy的两条产品路径</a></h3><p class="meta">新京报 · 2026-09-24 · 记者韦英姿</p><p>专业工具的收入、大众空间记录的用户与商业化阶段。</p><a class="read" href="interview-kiri-wang.html">阅读摘要与原文 →</a><div class="section-head"><h2>YouTube访谈收藏</h2></div><h3><a href="https://www.youtube.com/watch?v=4ZEKw97zEUk">Chat with Dr. Tao about the H2C at Formnext ↗</a></h3><p>视频索引：陶冶谈H2C。当前未取得可核对的完整字幕，仅提供原视频入口，不生成逐段摘要或时间戳。</p><p class="note">视频可访问性与播放由YouTube提供，原内容版权归原频道。</p></section>')
     page('interview-kiri-wang.html','王正男谈KIRI Engine与Remy','<article class="reading"><div class="eyebrow">INTERVIEW / 历史公开访谈</div><h1>专业工具与大众记录：<br>KIRI Engine、Remy的两条路径</h1><p class="meta">原文：新京报贝壳财经 · 2026-09-24 · 记者韦英姿，编辑王进雨</p><p class="lede">以下为原采访的简要概括，数据与计划均对应采访时点。</p><section><h2>一分钟摘要</h2><ul><li>受访者表示，公司当时主要依靠面向专业用户的KIRI Engine贡献收入；Remy尚未订阅收费。</li><li>报道披露Remy用户约280万、月活近100万，来自鸿蒙生态；属于用户规模，非付费人数。</li><li>他把降低记录门槛、提升分享与使用频率作为Remy的关注点；文中提到2026年8月与影石合作。</li></ul></section><section><h2>读原文时可关注</h2><p>两条产品线的用户和商业阶段如何区别，手机与相机合作怎样扩展输入，以及三维内容如何通过现有二维社交平台分享。</p><a class="button primary" href="https://www.bjnews.com.cn/detail/1789701140129753.html">阅读新京报完整访谈 ↗</a></section><p class="note">本文为公开来源摘要，不代表受访者或本站对当前经营状态的新增披露。</p></article>')
     for tech,name,title in [(False,'archive.html','行业日报归档'),(True,'tech-archive.html','论文日报归档')]:
@@ -396,6 +404,7 @@ NAV_CSS="""
 @media(max-width:760px){.mast{margin:10px 10px 0;padding:18px 15px 0}.mast .site-nav{gap:20px}.mast .industry-nav{margin-top:16px}.mast .site-nav a{font-size:12px;min-height:42px}.mast .date{font-size:10px}.mast .wordmark{font-size:20px}.industry-entry-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.mast .site-nav{display:none}.mast{background:white;color:#202522;border:0;margin:0}.mast .wordmark{color:#202522}}
 """
+CSS+=""".market-context section{margin:30px 0}.market-context h2{margin:20px 0}.market-context .chart{margin:22px 0}.market-context .chart svg{max-width:820px;display:block;background:#fffdf8;padding:16px}.context-table{overflow-x:auto}.context-table table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}.context-table th,.context-table td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}.context-table th{font-weight:600}.market-context .note{max-width:850px}@media print{.context-table table{min-width:0;font-size:11px}.context-table{overflow:visible}}"""
 CSS+=NAV_CSS
 
 if __name__=='__main__':main()
