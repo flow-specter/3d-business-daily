@@ -1390,6 +1390,40 @@
         }
       ],
       "image_pending": []
+    },
+    {
+      "brand": "SnowX",
+      "focus": "桌面金属打印与封闭粉末工作流",
+      "summary": "SnowPod · SnowPath",
+      "sources": [
+        {
+          "title": "官方产品与众筹入口",
+          "url": "https://www.snowx.com/en-US"
+        }
+      ],
+      "families": [
+        {
+          "category": "桌面SLM/LPBF",
+          "models": "SnowPod",
+          "status": "2026年12月9日核到官网标注众筹已上线；批量交付未确认"
+        },
+        {
+          "category": "配套工作流",
+          "models": "SnowPath、封闭粉末盒与粉末回收",
+          "status": "按厂商公开产品说明整理，完整配置和耗材费用待核"
+        }
+      ],
+      "note": "12月9日首次收录，按众筹阶段跟踪；没有把认缴当作销量或交付。",
+      "gallery": [
+        {
+          "model": "SnowPod",
+          "src": "https://snowx-digital-prod-2m15x8p5.s3.us-east-1.amazonaws.com/snowx-official/product_info/bento/real_metal_output.jpg",
+          "source": "https://www.snowx.com/en-US",
+          "credit": "SnowX 官方产品图",
+          "reviewed": "2026-12-09"
+        }
+      ],
+      "image_pending": []
     }
   ]
 }
