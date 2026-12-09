@@ -33,14 +33,14 @@ def nav(active):
     if active.startswith('basics-'):active='basics.html'
     if active.startswith('paper-'):active='papers.html'
     industries=[('index.html','首页'),('scanning.html','三维扫描'),('printing.html','三维打印')]+[(sector['file'],sector['nav']) for sector in sector_definitions()]
-    contents=[('business.html','行业日报'),('papers.html','论文前沿'),('basics.html','基础知识'),('interviews.html','人物访谈'),('companies.html','公司索引'),('voices.html','用户声音'),('archive.html','历史归档'),('search.html','搜索')]
+    contents=[('business.html','行业日报'),('papers.html','论文前沿'),('basics.html','基础知识'),('interviews.html','人物访谈'),('companies.html','公司索引'),('voices.html','用户声音'),('archive.html','历史归档'),('about.html','关于我们'),('search.html','搜索')]
     def row(label,items,kind):
         links=''.join('<a href="'+u+'"'+(' aria-current="page"' if u==active else '')+'>'+t+'</a>' for u,t in items)
         return '<nav class="site-nav '+kind+'" aria-label="'+label+'导航"><span class="nav-label">'+label+'</span>'+links+'</nav>'
     return '<a class="skip" href="#main">跳至正文</a><header class="mast"><div class="mast-top"><a class="wordmark" href="index.html">三维商业观察</a><span class="date">三维产业 · 产品 · 研究</span></div>'+row('行业',industries,'industry-nav')+row('内容',contents,'content-nav')+'</header>'
 
 def page(name,title,body,description='三维扫描、三维打印、公开行业资料与前沿论文。'):
-    document=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · 三维商业观察</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE+name}"><meta property="og:title" content="{esc(title)} · 三维商业观察"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+name}"><meta name="theme-color" content="#faf8f3"><link rel="alternate" type="application/rss+xml" title="三维商业观察更新" href="feed.xml"><style>{CSS}</style></head><body>{nav(name)}<main id="main">{body}</main><footer class="footer"><div><strong>三维商业观察</strong><p>整理公开信息，连接产品、研究与行业人物。</p></div><div><a href="about.html">来源与更正</a><a href="archive.html">历史日报</a><a href="tech-archive.html">论文归档</a><a href="feed.xml">RSS订阅</a></div></footer></body></html>'
+    document=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · 三维商业观察</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE+name}"><meta property="og:title" content="{esc(title)} · 三维商业观察"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+name}"><meta name="theme-color" content="#faf8f3"><link rel="alternate" type="application/rss+xml" title="三维商业观察更新" href="feed.xml"><style>{CSS}</style></head><body>{nav(name)}<main id="main">{body}</main><footer class="footer"><div><strong>三维商业观察</strong><p>整理公开信息，连接产品、研究与行业人物。</p></div><div><a href="about.html">关于我们</a><a href="archive.html">历史日报</a><a href="tech-archive.html">论文归档</a><a href="feed.xml">RSS订阅</a></div></footer></body></html>'
     document=document.replace('</body>',interaction_script()+'</body>')
     (ROOT/name).write_text(document,encoding='utf-8')
 
@@ -337,7 +337,14 @@ def main():
     for tech,name,title in [(False,'archive.html','行业日报归档'),(True,'tech-archive.html','论文日报归档')]:
         paths=edition_paths(tech)
         page(name,title,f'<div class="eyebrow">ARCHIVE / 按日期阅读</div><h1>{title}</h1><ul class="archive-list">'+''.join(f'<li><time>{re.search(r"20\d\d-\d\d-\d\d",p.name).group()}</time><a href="{p.name}">{"三维技术日报" if tech else "扫描与打印行业日报"} →</a></li>' for p in paths)+'</ul>')
-    page('about.html','来源与更正','<article class="reading"><h1>关于三维商业观察</h1><p>这里整理三维扫描、三维打印、软件与相关研究的公开信息。行业日报、论文速报和访谈索引彼此连接，方便读者查找原始资料。</p><section><h2>内容来源</h2><p>优先引用公司公告、财务披露、产品文档、论文和作者项目页。用户反馈保留型号、条件、日期和原帖；采访观点明确归于受访者。</p></section><section><h2>数据口径</h2><p>收入、出货、终端销售、订单、交付、累计用户与付费用户分别记录；没有披露的指标保留空缺。公司总览保留统计期，不把热度当作增长。</p></section><section><h2>更正与引用</h2><p>公开页面可修订。读者发现错误可在GitHub仓库提交Issue，并提供对应页面与原始资料。本站只概括和必要短引，原视频、图片和论文版权归原权利人。</p><a class="button" href="https://github.com/flow-specter/3d-business-daily/issues">反馈资料问题 ↗</a></section></article>')
+    about_body='''<article class="reading about-page"><p class="eyebrow">ABOUT / 关于我们</p><h1>看懂三维产业正在发生的变化</h1><p class="lede">三维商业观察整理公司的经营与产品变化、真实使用反馈，以及与行业相关的研究，帮助读者找到值得继续追踪的问题和原始资料。</p>
+<section id="about-focus"><h2>我们关注什么</h2><p>从采集真实世界，到生成、制造和使用三维内容，本站覆盖六个相互关联的方向：</p><ul><li><a href="scanning.html">三维扫描</a>：硬件扫描仪、手机采集、重建与场景编辑软件。</li><li><a href="printing.html">三维打印</a>：设备、材料、切片软件与制造流程。</li><li><a href="arvr.html">AR／VR与空间计算</a>：头显、眼镜、空间交互与内容生态。</li><li><a href="imaging.html">影像硬件</a>：消费级相机、全景与运动影像，以及与三维采集有关的AI硬件。</li><li><a href="robotics.html">具身机器人</a>：产品、三维感知、场景数据与仿真应用。</li><li><a href="world-ai.html">世界模型与三维AI</a>：三维生成、模型补全、空间理解与工具应用。</li></ul></section>
+<section id="about-readers"><h2>适合谁阅读</h2><p>关注产品与研发的从业者，可以查产品矩阵、软件变化和用户反馈；负责市场、渠道和经营的读者，可以跟踪公司披露、价格与客户进展；研究者和开发者，可以沿论文、代码和产品文档继续阅读。</p></section>
+<section id="about-content"><h2>怎样使用这个网站</h2><ul><li><a href="business.html">行业日报</a>：阅读近期商业与产品变化，回看公司经营数据。</li><li><a href="papers.html">论文前沿</a>：按研究方向与应用行业筛选，查看作者原图、方法和原文入口。</li><li><a href="voices.html">用户声音</a>：了解具体设备、软件和使用任务中的体验。</li><li><a href="interviews.html">人物访谈</a>：浏览三维行业与AI人物的公开访谈、演讲和节目资料。</li><li><a href="basics.html">基础知识</a>：补充常见术语、文件格式和操作流程。</li><li><a href="search.html">全站搜索</a>：按公司、型号或问题查找历史内容。</li></ul></section>
+<section id="about-method"><h2>内容如何整理</h2><p>内容以公开资料为基础，优先查阅公司公告、财务披露、产品文档、论文与作者项目页。每篇保留日期和来源链接，区分厂商介绍、用户体验、研究结果与本站整理。</p><p>经营数据注明统计期间和范围，分别记录出货、终端销量、订单与交付、收入和付费用户。用户反馈保留已知设备、版本和任务条件。访谈摘要标明原作者，节目简介与完整文字稿摘要分开呈现。</p><p>自动化工具参与检索与整理。读者可沿原始链接检查具体信息；页面发现错误后可修订，并对影响理解的变化补充说明。</p></section>
+<section id="about-feedback"><h2>反馈与更正</h2><p>发现型号、日期、数字或链接有误，可通过下方入口提出问题，并附上页面地址及相关原文。产品更新和资料补充也可以提交到这里。</p><a class="button primary" href="https://github.com/flow-specter/3d-business-daily/issues">提交反馈与资料补充 ↗</a></section>
+<section id="about-rights"><h2>引用与图片</h2><p>本站采用摘要和必要短引，原文、视频、论文和图片保留作者与来源归属。官方示例图与用户实测图分别标注；需要完整内容时，请进入原作者页面阅读。</p><p><a href="feed.xml">订阅RSS</a> · <a href="archive.html">浏览历史日报</a></p></section></article>'''
+    page('about.html','关于我们',about_body,'三维商业观察：关注扫描、打印、空间计算、影像硬件、机器人与三维AI的公开行业资料。了解本站定位、内容整理方式和反馈入口。')
     ai_people=build_ai_people()
     build_basics()
     # The home page links to the expanded people collection without duplicating interview summaries.
