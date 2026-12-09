@@ -32,11 +32,12 @@ body{font-size:16px;line-height:1.85}h1,h2,h3{text-wrap:balance}p{overflow-wrap:
 def nav(active):
     if active.startswith('basics-'):active='basics.html'
     if active.startswith('paper-'):active='papers.html'
-    primary=[('index.html','首页'),('scanning.html','扫描'),('printing.html','打印'),('arvr.html','AR/VR'),('imaging.html','影像硬件'),('papers.html','论文'),('search.html','搜索')]
-    secondary=[('business.html','行业日报'),('basics.html','基础知识'),('interviews.html','人物访谈'),('companies.html','公司索引'),('voices.html','用户声音'),('archive.html','历史归档')]
-    links=''.join(f'<a href="{u}"'+(' aria-current="page"' if u==active else '')+f'>{t}</a>' for u,t in primary)
-    more='<details class="nav-more"><summary>更多栏目</summary><div>'+''.join(f'<a href="{u}"'+(' aria-current="page"' if u==active else '')+f'>{t}</a>' for u,t in secondary)+'</div></details>'
-    return '<a class="skip" href="#main">跳至正文</a><header class="mast"><div class="mast-top"><a class="wordmark" href="index.html">三维商业观察</a><span class="date">三维产业 · 产品 · 研究</span></div><nav class="site-nav" aria-label="主导航">'+links+more+'</nav></header>'
+    industries=[('index.html','首页'),('scanning.html','三维扫描'),('printing.html','三维打印')]+[(sector['file'],sector['nav']) for sector in sector_definitions()]
+    contents=[('business.html','行业日报'),('papers.html','论文前沿'),('basics.html','基础知识'),('interviews.html','人物访谈'),('companies.html','公司索引'),('voices.html','用户声音'),('archive.html','历史归档'),('search.html','搜索')]
+    def row(label,items,kind):
+        links=''.join('<a href="'+u+'"'+(' aria-current="page"' if u==active else '')+'>'+t+'</a>' for u,t in items)
+        return '<nav class="site-nav '+kind+'" aria-label="'+label+'导航"><span class="nav-label">'+label+'</span>'+links+'</nav>'
+    return '<a class="skip" href="#main">跳至正文</a><header class="mast"><div class="mast-top"><a class="wordmark" href="index.html">三维商业观察</a><span class="date">三维产业 · 产品 · 研究</span></div>'+row('行业',industries,'industry-nav')+row('内容',contents,'content-nav')+'</header>'
 
 def page(name,title,body,description='三维扫描、三维打印、公开行业资料与前沿论文。'):
     document=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · 三维商业观察</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE+name}"><meta property="og:title" content="{esc(title)} · 三维商业观察"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+name}"><meta name="theme-color" content="#faf8f3"><link rel="alternate" type="application/rss+xml" title="三维商业观察更新" href="feed.xml"><style>{CSS}</style></head><body>{nav(name)}<main id="main">{body}</main><footer class="footer"><div><strong>三维商业观察</strong><p>整理公开信息，连接产品、研究与行业人物。</p></div><div><a href="about.html">来源与更正</a><a href="archive.html">历史日报</a><a href="tech-archive.html">论文归档</a><a href="feed.xml">RSS订阅</a></div></footer></body></html>'
@@ -249,16 +250,19 @@ CSS += '''.matrix-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1
 CSS += '''.product-matrix{margin:28px 0 45px}.matrix-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.matrix-brand{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:4px;background:#fffdf9}.matrix-brand h3{font-size:18px;margin:0 0 5px}.matrix-focus,.matrix-note{font-size:13px;color:var(--muted)}.matrix-models{font-size:14px;margin:12px 0;line-height:1.8}.matrix-brand summary{color:var(--accent);font-size:13px;cursor:pointer;min-height:44px;padding:10px 0}.matrix-brand table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:12px 0}.matrix-brand th,.matrix-brand td{text-align:left;vertical-align:top;padding:12px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.matrix-brand th:first-child{width:28%;font-weight:550}.matrix-brand td small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.matrix-brand thead th{color:var(--muted);font-size:12px}.matrix-sources{font-size:12px;line-height:2}.matrix-sources a{display:inline-block}.matrix-brand details:open{margin-top:4px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#news-index{scroll-margin-top:20px}@media(max-width:760px){.matrix-brands{grid-template-columns:1fr;gap:14px}.matrix-brand{padding:17px}.product-matrix>.section-head{align-items:flex-start;flex-direction:column;gap:8px}.matrix-brand table{font-size:12px}.matrix-brand th:first-child{width:26%}}@media print{.matrix-brands{display:block}.matrix-brand{break-inside:avoid;margin-bottom:15px}}'''
 
 def article_nav():
-    snippet='<nav data-portal-nav="true" aria-label="网站导航" style="max-width:900px;margin:0 auto;padding:15px 18px;border-bottom:1px solid #ded7cb;display:flex;gap:18px;flex-wrap:wrap;font:13px/1.7 system-ui;background:#faf8f3"><a href="index.html">三维商业观察 · 首页</a><a href="business.html">行业日报</a><a href="arvr.html">AR/VR</a><a href="imaging.html">影像硬件</a><a href="basics.html">基础知识</a><a href="papers.html">论文前沿</a><a href="interviews.html">人物访谈</a><a href="search.html">搜索</a></nav>'
+    snippet=nav('').replace('<header class="mast">','<header class="mast" data-portal-nav="true">',1)
     for p in edition_paths()+edition_paths(True):
         s=p.read_text(encoding='utf-8-sig')
         s=re.sub(r'<nav data-portal-nav="true".*?</nav>','',s,flags=re.S)
-        s=s.replace('<body>','<body>'+snippet,1)
+        s=re.sub(r'<a class="skip" href="#main">跳至正文</a><header class="mast" data-portal-nav="true">.*?</header>','',s,flags=re.S)
+        if not re.search(r'id=["\']main["\']',s):
+            s=s.replace('<main', '<span id="main" tabindex="-1"></span><main',1)
+        s=re.sub(r'(<body\b[^>]*>)',lambda m:m.group(1)+snippet,s,count=1,flags=re.I)
         s=s.replace('当日固定快照','按日期归档的日报').replace('第三方快照','查询记录').replace('固定快照','按日期归档').replace('快照','记录')
         s=s.replace('href="index.html">行业日报','href="business.html">行业日报')
         if 'rel="canonical"' not in s:s=s.replace('</head>',f'<link rel="canonical" href="{BASE+p.name}"></head>',1)
         s=re.sub(r'<style data-site-theme="black-orange">.*?</style>','',s,flags=re.S)
-        s=s.replace('</head>','<style data-site-theme="black-orange">'+THEME_CSS+'</style></head>',1)
+        s=s.replace('</head>','<style data-site-theme="black-orange">'+THEME_CSS+NAV_CSS+'</style></head>',1)
         s=re.sub(r'<script data-water-flow="true"[^>]*></script>','',s)
         s=s.replace('</body>',interaction_script()+'</body>')
         p.write_text(s,encoding='utf-8')
@@ -341,7 +345,8 @@ def main():
     home_text=home_path.read_text(encoding='utf-8').replace('行业人物与访谈','行业与AI人物').replace('公开访谈原文、视频入口与中文摘要，区分受访者表述和已披露事实。','收录三维行业与AI人物的公开访谈：李飞飞、黄仁勋、Sam Altman及三维产品创业者。')
     basic_entry='<section class="learning-start"><div class="eyebrow">基础知识</div><h2><a href="basics.html">从基础知识开始</a></h2><p>扫描仪怎么测量？切片是什么？STL和STEP有何区别？从7篇短文开始了解。</p><div class="quick"><a class="button" href="basics.html">浏览全部入门文章 →</a><a class="read" href="basics-accuracy-resolution.html">先分清精度与分辨率</a></div></section>'
     home_text=home_text.replace('<div class="section-head"><h2>最近收录</h2>',basic_entry+'<div class="section-head"><h2>最近收录</h2>',1)
-    industry_entry='<section class="industry-entry"><h2>按行业阅读</h2><div class="industry-entry-links"><a href="scanning.html">三维扫描<small>设备、软件与用户反馈</small></a><a href="printing.html">三维打印<small>打印机、材料与制造流程</small></a><a href="arvr.html">AR／VR<small>头显、眼镜与空间计算</small></a><a href="imaging.html">影像硬件<small>全景、运动与消费级相机</small></a></div></section>'
+    industry_links=[('scanning.html','三维扫描','设备、重建软件与用户反馈'),('printing.html','三维打印','打印机、材料与制造流程')]+[(sector['file'],sector['title'],sector['description']) for sector in sector_definitions()]
+    industry_entry='<section class="industry-entry"><h2>按行业阅读</h2><div class="industry-entry-links">'+''.join('<a href="'+esc(u)+'">'+esc(t)+'<small>'+esc(d)+'</small></a>' for u,t,d in industry_links)+'</div></section>'
     home_text=home_text.replace('<div class="section-head"><h2>本期精选</h2>',industry_entry+'<div class="section-head"><h2>本期精选</h2>',1)
     people_cards='<section class="grid people-preview" aria-label="人物专辑预览"><article class="entry"><p class="meta">2026-09-24 · 新京报 · 访谈摘要</p><h3><a href="interview-kiri-wang.html">王正男：KIRI Engine与Remy</a></h3><p>专业扫描工具与大众空间记录，两条产品线如何发展。</p><a class="read" href="interview-kiri-wang.html">阅读摘要与原文</a></article>'
     for e in ai_people:
@@ -378,5 +383,12 @@ CSS+='@media(max-width:360px){.page-sections{gap:6px}.page-sections a{font-size:
 CSS+='''.sector-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-bottom:28px}.sector-directions article{padding:18px 0;border-bottom:1px solid var(--line)}.sector-directions h3{font-size:19px}.sector-directions p,#industry-players .company p{font-size:14px;color:var(--muted)}#industry-scope,#industry-players,#sector-news,#related-research{scroll-margin-top:80px}.industry-entry{margin:5px 0 35px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.industry-entry h2{font-size:20px;margin-bottom:17px}.industry-entry-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.industry-entry-links a{font-size:17px;text-decoration:none;border-left:3px solid var(--orange);padding-left:13px}.industry-entry-links small{display:block;font-size:12px;color:var(--muted);margin-top:5px}@media(max-width:760px){.industry-entry-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.industry-entry-links a{font-size:15px}.sector-directions{grid-template-columns:1fr}}'''
 
 CSS+='@media(max-width:360px){.mast .site-nav>a,.mast .nav-more summary{font-size:12px}}'
+
+NAV_CSS="""
+.mast{max-width:1180px;margin:20px auto 0;padding:24px 28px 0;box-sizing:border-box;background:#202522;color:#f4f0e8;border-left:5px solid #e58a49}.mast-top{display:flex;align-items:center;justify-content:space-between;gap:15px}.mast .wordmark{font:650 22px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#f4f0e8;text-decoration:none}.mast .date{font-size:12px;color:#cbc8bd}.mast .site-nav{display:flex;align-items:center;justify-content:flex-start;gap:24px;overflow-x:auto;white-space:nowrap;padding:6px 0;margin:0;border:0;border-top:1px solid #51564f;scrollbar-width:thin}.mast .industry-nav{margin-top:20px}.mast .site-nav a{display:inline-flex;align-items:center;flex-shrink:0;min-height:42px;padding:5px 0;font-size:13px;line-height:1.5;text-decoration:none;color:#f4f0e8}.mast .site-nav a:hover,.mast .site-nav a[aria-current]{color:#ffb37a!important}.mast .nav-label{flex-shrink:0;color:#bdbfb5;font-size:11px;letter-spacing:1px;min-width:28px}.mast .site-nav a:focus-visible{outline:2px solid #ffb37a;outline-offset:3px}.industry-entry-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.mast{margin:10px 10px 0;padding:18px 15px 0}.mast .site-nav{gap:20px}.mast .industry-nav{margin-top:16px}.mast .site-nav a{font-size:12px;min-height:42px}.mast .date{font-size:10px}.mast .wordmark{font-size:20px}.industry-entry-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.mast .site-nav{display:none}.mast{background:white;color:#202522;border:0;margin:0}.mast .wordmark{color:#202522}}
+"""
+CSS+=NAV_CSS
 
 if __name__=='__main__':main()

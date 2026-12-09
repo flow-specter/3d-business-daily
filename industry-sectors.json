@@ -1,38 +1,198 @@
 [
   {
-    "id":"arvr","file":"arvr.html","title":"AR／VR与空间计算","nav":"AR/VR","industry":"AR/VR与空间计算",
-    "description":"从VR/MR头显、AR眼镜到空间交互与沉浸内容，关注产品、生态与三维研究。",
-    "news_pattern":"PICO|Meta Quest|Vision Pro|XREAL|Rokid|AR眼镜|VR头显|Space Pro",
-    "directions":[
-      {"title":"VR / MR头显","text":"头显硬件、佩戴与显示体验、空间定位，以及消费和企业应用。"},
-      {"title":"AR眼镜","text":"眼镜形态、光学显示、空间跟踪，以及计算与供电配件。"},
-      {"title":"交互与系统","text":"手眼追踪、控制器、操作系统、开发工具和应用生态。"},
-      {"title":"空间内容","text":"沉浸视频、三维场景采集、动态重建和可交互资产。"}
+    "id": "arvr",
+    "file": "arvr.html",
+    "title": "AR／VR与空间计算",
+    "nav": "AR/VR",
+    "industry": "AR/VR与空间计算",
+    "description": "从VR/MR头显、AR眼镜到空间交互与沉浸内容，关注产品、生态与三维研究。",
+    "news_pattern": "PICO|Meta Quest|Vision Pro|XREAL|Rokid|AR眼镜|VR头显|Space Pro",
+    "directions": [
+      {
+        "title": "VR / MR头显",
+        "text": "头显硬件、佩戴与显示体验、空间定位，以及消费和企业应用。"
+      },
+      {
+        "title": "AR眼镜",
+        "text": "眼镜形态、光学显示、空间跟踪，以及计算与供电配件。"
+      },
+      {
+        "title": "交互与系统",
+        "text": "手眼追踪、控制器、操作系统、开发工具和应用生态。"
+      },
+      {
+        "title": "空间内容",
+        "text": "沉浸视频、三维场景采集、动态重建和可交互资产。"
+      }
     ],
-    "players":[
-      {"name":"PICO","focus":"VR/MR头显与空间应用","url":"https://www.picoxr.com/"},
-      {"name":"Meta","focus":"Quest设备、Horizon OS与开发者生态","url":"https://developers.meta.com/vr/essentials/compare-devices/"},
-      {"name":"Apple","focus":"Vision Pro与空间内容体验","url":"https://www.apple.com/apple-vision-pro/"},
-      {"name":"XREAL","focus":"AR眼镜及Beam等配套设备","url":"https://www.xreal.com/"}
+    "players": [
+      {
+        "name": "PICO",
+        "focus": "VR/MR头显与空间应用",
+        "url": "https://www.picoxr.com/"
+      },
+      {
+        "name": "Meta",
+        "focus": "Quest设备、Horizon OS与开发者生态",
+        "url": "https://developers.meta.com/vr/essentials/compare-devices/"
+      },
+      {
+        "name": "Apple",
+        "focus": "Vision Pro与空间内容体验",
+        "url": "https://www.apple.com/apple-vision-pro/"
+      },
+      {
+        "name": "XREAL",
+        "focus": "AR眼镜及Beam等配套设备",
+        "url": "https://www.xreal.com/"
+      }
     ]
   },
   {
-    "id":"imaging","file":"imaging.html","title":"影像硬件","nav":"影像","industry":"影像硬件",
-    "description":"消费级相机也是三维产业的采集入口：全景、运动、随身影像和可换镜头相机都纳入关注。",
-    "news_pattern":"影石|Insta360|DJI|大疆|GoPro|全景相机|消费级相机",
-    "directions":[
-      {"title":"全景与空间采集","text":"全景相机、空间影像与多机位采集，关注素材怎样进入三维重建和沉浸内容。"},
-      {"title":"运动与随身影像","text":"运动相机、轻量相机和云台相机，关注拍摄体验、软件处理与内容使用。"},
-      {"title":"可换镜头相机","text":"相机机身、镜头与拍摄系统，关注画质、视频和采集工作流。"},
-      {"title":"三维采集工作流","text":"镜头畸变、相机标定、多视角拍摄、动态重建和摄影测量。"}
+    "id": "imaging",
+    "file": "imaging.html",
+    "title": "影像硬件",
+    "nav": "影像",
+    "industry": "影像硬件",
+    "description": "消费级相机也是三维产业的采集入口：全景、运动、随身影像和可换镜头相机都纳入关注。",
+    "news_pattern": "影石|Insta360|DJI|大疆|GoPro|全景相机|消费级相机",
+    "directions": [
+      {
+        "title": "全景与空间采集",
+        "text": "全景相机、空间影像与多机位采集，关注素材怎样进入三维重建和沉浸内容。"
+      },
+      {
+        "title": "运动与随身影像",
+        "text": "运动相机、轻量相机和云台相机，关注拍摄体验、软件处理与内容使用。"
+      },
+      {
+        "title": "可换镜头相机",
+        "text": "相机机身、镜头与拍摄系统，关注画质、视频和采集工作流。"
+      },
+      {
+        "title": "三维采集工作流",
+        "text": "镜头畸变、相机标定、多视角拍摄、动态重建和摄影测量。"
+      }
     ],
-    "players":[
-      {"name":"DJI / 大疆","focus":"Osmo运动、随身与云台影像","url":"https://www.dji.com/products/handheld-imaging-devices"},
-      {"name":"Insta360 / 影石","focus":"全景、运动、随身和专业VR相机","url":"https://www.insta360.com/"},
-      {"name":"GoPro","focus":"运动相机、MAX全景与创作设备","url":"https://gopro.com/en/us/"},
-      {"name":"Sony / 索尼","focus":"可换镜头相机、电影机与Vlog影像","url":"https://electronics.sony.com/imaging/c/interchangeable-lens-cameras"},
-      {"name":"Canon / 佳能","focus":"EOS相机与镜头系统","url":"https://www.usa.canon.com/digital-cameras/eos-r-system"},
-      {"name":"Nikon / 尼康","focus":"相机、镜头及影像系统","url":"https://www.nikonusa.com/c/cameras"}
+    "players": [
+      {
+        "name": "DJI / 大疆",
+        "focus": "Osmo运动、随身与云台影像",
+        "url": "https://www.dji.com/products/handheld-imaging-devices"
+      },
+      {
+        "name": "Insta360 / 影石",
+        "focus": "全景、运动、随身和专业VR相机",
+        "url": "https://www.insta360.com/"
+      },
+      {
+        "name": "GoPro",
+        "focus": "运动相机、MAX全景与创作设备",
+        "url": "https://gopro.com/en/us/"
+      },
+      {
+        "name": "Sony / 索尼",
+        "focus": "可换镜头相机、电影机与Vlog影像",
+        "url": "https://electronics.sony.com/imaging/c/interchangeable-lens-cameras"
+      },
+      {
+        "name": "Canon / 佳能",
+        "focus": "EOS相机与镜头系统",
+        "url": "https://www.usa.canon.com/digital-cameras/eos-r-system"
+      },
+      {
+        "name": "Nikon / 尼康",
+        "focus": "相机、镜头及影像系统",
+        "url": "https://www.nikonusa.com/c/cameras"
+      }
+    ]
+  },
+  {
+    "id": "robotics",
+    "file": "robotics.html",
+    "title": "具身机器人",
+    "nav": "具身机器人",
+    "industry": "具身机器人",
+    "description": "关注机器人产品、三维感知、真实场景采集、仿真训练与实际应用。",
+    "news_pattern": "具身|机器人|robotics|Isaac|Sim2Real|TwinWM|宇树|Unitree|智元|AGIBOT",
+    "directions": [
+      {
+        "title": "机器人与操作系统",
+        "text": "人形、四足与操作平台，区分产品发布、交付和实际工作表现。"
+      },
+      {
+        "title": "三维感知与空间数据",
+        "text": "定位、建图、物体理解与场景采集，关注数据如何用于机器人任务。"
+      },
+      {
+        "title": "仿真与训练",
+        "text": "真实场景进入仿真环境、策略训练和真实部署，分别记录各阶段结果。"
+      },
+      {
+        "title": "商业应用",
+        "text": "关注客户、订单、部署数量与任务完成情况，保留公开统计范围。"
+      }
+    ],
+    "players": [
+      {
+        "name": "宇树 / Unitree",
+        "focus": "人形、四足机器人与感知组件",
+        "url": "https://www.unitree.com/"
+      },
+      {
+        "name": "智元 / AGIBOT",
+        "focus": "机器人产品、操作与数据平台",
+        "url": "https://www.agibot.com/"
+      }
+    ]
+  },
+  {
+    "id": "world-ai",
+    "file": "world-ai.html",
+    "title": "世界模型与三维AI",
+    "nav": "世界模型与三维AI",
+    "industry": "世界模型与三维AI",
+    "description": "关注场景与物体生成、空间理解、模型补全，以及三维AI进入实际产品的方式。",
+    "news_pattern": "世界模型|三维生成|3D生成|Tripo|Meshy|Hyper3D|Rodin|SpAItial|VAST|GaussianDiT",
+    "directions": [
+      {
+        "title": "三维物体与资产生成",
+        "text": "从文字、图片到可编辑资产，关注几何、材质、导出和实际使用成本。"
+      },
+      {
+        "title": "场景生成与补全",
+        "text": "真实观测与生成内容结合，关注多视角一致性、空间结构和缺失区域。"
+      },
+      {
+        "title": "空间理解与世界模型",
+        "text": "理解场景、预测变化与交互，区分视频表现、三维结构和物理行为。"
+      },
+      {
+        "title": "工具与商业应用",
+        "text": "API、代理与三维软件接入，以及定价、客户、付费使用和交付。"
+      }
+    ],
+    "players": [
+      {
+        "name": "SpAItial AI",
+        "focus": "Echo场景生成、手机采集与重建",
+        "url": "https://spaitial.ai/"
+      },
+      {
+        "name": "Tripo AI",
+        "focus": "三维资产生成与工作流",
+        "url": "https://www.tripo3d.ai/"
+      },
+      {
+        "name": "Meshy AI",
+        "focus": "三维模型与材质生成",
+        "url": "https://www.meshy.ai/"
+      },
+      {
+        "name": "Hyper3D",
+        "focus": "Rodin三维资产生成",
+        "url": "https://hyper3d.ai/"
+      }
     ]
   }
 ]
