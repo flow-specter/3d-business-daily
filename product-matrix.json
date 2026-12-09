@@ -1471,7 +1471,8 @@
           "title": "公司与产品资料",
           "url": "2026-12-09.html#spaitial"
         }
-      ]
+      ],
+      "group": "手机扫描与场景重建"
     },
     {
       "id": "kiri",
@@ -1512,6 +1513,109 @@
         {
           "title": "站内KIRI资料",
           "url": "search.html?q=KIRI"
+        }
+      ],
+      "group": "手机扫描与场景重建"
+    },
+    {
+      "id": "polycam",
+      "brand": "Polycam",
+      "reviewed": "2026-12-09",
+      "group": "手机扫描与空间资料",
+      "focus": "手机物体扫描、空间采集与团队协作",
+      "summary": "覆盖Object Capture、Spatial Capture和楼层平面图，面向物体资产、建筑空间与现场记录。",
+      "products": [
+        {
+          "name": "Object Capture",
+          "description": "通过多视角影像进行物体采集；官网介绍摄影测量与Gaussian Splatting相关能力，可分享和导出采集结果。"
+        },
+        {
+          "name": "Spatial Capture / Floor Plans",
+          "description": "采集真实空间，结合三维模型、房间平面图、测量与标注进行现场记录和团队协作。"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "Polycam · Spatial Capture",
+          "src": "https://cdn.prod.website-files.com/67a3e58efec5f4dc95fd18c6/67b51709d0a311406247b8b0_3f0111ffa17cf0249a91893dc6fd1678_staticspmode.avif",
+          "source": "https://poly.cam/spatial-capture",
+          "credit": "Polycam官方空间采集界面示例，版权归原权利人"
+        },
+        {
+          "model": "Polycam · Object Capture",
+          "src": "https://cdn.prod.website-files.com/67a3e58efec5f4dc95fd18c6/67b5206fd165af3fd1287bbd_455409a1234f87bd46bb25b814ae1400_objmode_full.avif",
+          "source": "https://poly.cam/object-capture",
+          "credit": "Polycam官方物体采集界面示例，版权归原权利人"
+        }
+      ],
+      "note": "不同采集模式的设备要求、处理方式和导出权限不同；手机端有iOS和Android入口，不代表所有模式在两端一致。",
+      "sources": [
+        {
+          "title": "官网",
+          "url": "https://poly.cam/"
+        },
+        {
+          "title": "空间采集",
+          "url": "https://poly.cam/spatial-capture"
+        },
+        {
+          "title": "物体采集",
+          "url": "https://poly.cam/object-capture"
+        }
+      ]
+    },
+    {
+      "id": "lcc",
+      "brand": "其域创新 / XGRIDS LCC",
+      "reviewed": "2026-12-09",
+      "group": "专业重建与场景编辑平台",
+      "focus": "Lixel CyberColor：3DGS重建、编辑、可视化与发布",
+      "summary": "LCC Studio负责重建和数据处理；LCC Scene Editor负责场景编辑与应用；另有引擎插件和SDK。",
+      "products": [
+        {
+          "name": "LCC Studio",
+          "description": "在PC上处理XGRIDS设备采集的LiDAR与影像数据，生成3DGS场景；官方文档另列航拍照片、视频和照片序列重建。不同输入方式各有采集要求与授权范围。"
+        },
+        {
+          "name": "LCC Scene Editor",
+          "description": "在重建结果上进行场景编辑、测量、标注、外部资产叠加、漫游和分享发布。"
+        },
+        {
+          "name": "引擎插件与SDK",
+          "description": "官网提供Unreal、Unity与Web接入入口，用于将场景带入展示与交互应用；具体功能和授权分别查看对应文档。"
+        }
+      ],
+      "gallery": [
+        {
+          "model": "LCC Studio · 创建重建任务",
+          "src": "https://cdn-bukbb1.xgrids.cloud/xgrids-docs/assets/03-%E9%A9%AC%E4%B8%8A%E7%94%9F%E6%88%90-BdRbgaXH.png",
+          "source": "https://cdn-docs.xgrids.cloud/en-us/06-lixel-cybercolor/01-lcc-studio/v2.7.0/01-getting-started.html",
+          "credit": "XGRIDS官方LCC Studio v2.7.0手册界面图，版权归原权利人"
+        },
+        {
+          "model": "LCC Studio · 场景导出",
+          "src": "https://cdn-bukbb1.xgrids.cloud/xgrids-docs/assets/05-%E5%AF%BC%E5%87%BA-D10mfN-v.png",
+          "source": "https://cdn-docs.xgrids.cloud/en-us/06-lixel-cybercolor/01-lcc-studio/v2.7.0/01-getting-started.html",
+          "credit": "XGRIDS官方LCC Studio v2.7.0手册界面图，版权归原权利人"
+        }
+      ],
+      "note": "与XGRIDS硬件共同构成采集到应用流程，但软件在本栏独立介绍。高斯场景格式不等于可编辑CAD或可制造Mesh；导出、融合及高级功能按版本与授权区分。",
+      "sources": [
+        {
+          "title": "LCC Studio官方手册 v2.7.0",
+          "url": "https://cdn-docs.xgrids.cloud/en-us/06-lixel-cybercolor/01-lcc-studio/v2.7.0/01-getting-started.html"
+        },
+        {
+          "title": "视频与照片序列重建",
+          "url": "https://cdn-docs.xgrids.cloud/en-us/06-lixel-cybercolor/01-lcc-studio/latest/16-video-reconstruction.html"
+        },
+        {
+          "title": "Scene Editor官方说明",
+          "url": "https://www.xgrids.com/intl/support/download/lcc-scene-editor"
+        },
+        {
+          "title": "官方软件下载与SDK",
+          "url": "https://www.xgrids.com/intl/support/download"
         }
       ]
     }
