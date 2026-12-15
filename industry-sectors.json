@@ -6,7 +6,7 @@
     "nav": "AR/VR",
     "industry": "AR/VR与空间计算",
     "description": "从VR/MR头显、AR眼镜到空间交互与沉浸内容，关注产品、生态与三维研究。",
-    "news_pattern": "PICO|Meta Quest|Vision Pro|XREAL|Rokid|AR眼镜|VR头显|Space Pro|World Labs|Atlas开放|Atlas技术|Atlas\\b",
+    "news_pattern": "PICO|Meta Quest|Vision Pro|XREAL|Rokid|AR眼镜|VR头显|Space Pro|World Labs|Atlas开放|Atlas技术|Atlas\\b|OpsiClear|ARKit",
     "directions": [
       {
         "title": "VR / MR头显",
@@ -45,6 +45,11 @@
         "name": "XREAL",
         "focus": "AR眼镜及Beam等配套设备",
         "url": "https://www.xreal.com/"
+      },
+      {
+        "name": "OpsiClear",
+        "focus": "splatting手机3D/4DGS查看与AR分发；非扫描生成工具",
+        "url": "https://apps.apple.com/us/app/splatting/id6829902818"
       }
     ]
   },
@@ -153,7 +158,7 @@
     "nav": "世界模型与三维AI",
     "industry": "世界模型与三维AI",
     "description": "关注场景与物体生成、空间理解、模型补全，以及三维AI进入实际产品的方式。",
-    "news_pattern": "世界模型|三维生成|3D生成|Tripo|Meshy|Hyper3D|Rodin|SpAItial|VAST|GaussianDiT|World Labs|Atlas开放|Atlas技术|Atlas\\b",
+    "news_pattern": "世界模型|三维生成|3D生成|Tripo|Meshy|Hyper3D|Rodin|SpAItial|VAST|GaussianDiT|World Labs|Atlas开放|Atlas技术|Atlas\\b|Cumuli|Solipsist",
     "directions": [
       {
         "title": "三维物体与资产生成",

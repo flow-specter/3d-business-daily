@@ -320,6 +320,10 @@
         {
           "title": "官方产品分类与型号",
           "url": "https://www.revopoint3d.com/"
+        },
+        {
+          "title": "MetroZ系列12月10日预售公告",
+          "url": "https://forum.revopoint3d.com/t/lightning-fast-scanning-micron-level-cloning-meet-metroz-and-metroz-plus/44786"
         }
       ],
       "families": [
@@ -344,9 +348,9 @@
           "status": "官方目录列示"
         },
         {
-          "category": "新品预告",
+          "category": "预售产品",
           "models": "MetroZ / MetroZ Plus",
-          "status": "官网标注Coming Soon，未列作已交付产品"
+          "status": "12月10日官方论坛公布预售；未列作已交付"
         }
       ],
       "gallery": [
@@ -454,11 +458,16 @@
           "source": "https://www.kickstarter.com/projects/revopoint3d/517436016?ref=6enzlp",
           "credit": "Revopoint 官方产品图",
           "reviewed": "2026-12-08"
+        },
+        {
+          "model": "MetroZ / MetroZ Plus",
+          "src": "https://canada1.discourse-cdn.com/flex029/uploads/revopoint3d/original/3X/c/7/c7a042b2b8af8dea1502949be157f49962fee156.jpeg",
+          "source": "https://forum.revopoint3d.com/t/lightning-fast-scanning-micron-level-cloning-meet-metroz-and-metroz-plus/44786",
+          "credit": "Revopoint官方预售海报（12月10日活动口径）",
+          "reviewed": "2026-12-11"
         }
       ],
-      "image_pending": [
-        "MetroZ / MetroZ Plus（预告）"
-      ]
+      "image_pending": []
     },
     {
       "brand": "思看科技 / SCANOLOGY、3DeVOK",
