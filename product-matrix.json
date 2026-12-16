@@ -324,6 +324,10 @@
         {
           "title": "MetroZ系列12月10日预售公告",
           "url": "https://forum.revopoint3d.com/t/lightning-fast-scanning-micron-level-cloning-meet-metroz-and-metroz-plus/44786"
+        },
+        {
+          "title": "INSPIRE 3 预售公告",
+          "url": "https://forum.revopoint3d.com/t/meet-the-all-new-inspire-3-capture-the-real-inspire-the-digital/44839"
         }
       ],
       "families": [
@@ -351,6 +355,11 @@
           "category": "预售产品",
           "models": "MetroZ / MetroZ Plus",
           "status": "12月10日官方论坛公布预售；未列作已交付"
+        },
+        {
+          "category": "便携扫描仪",
+          "models": "INSPIRE 3",
+          "status": "12月15日官方预售，12月16日核对"
         }
       ],
       "gallery": [
@@ -465,6 +474,13 @@
           "source": "https://forum.revopoint3d.com/t/lightning-fast-scanning-micron-level-cloning-meet-metroz-and-metroz-plus/44786",
           "credit": "Revopoint官方预售海报（12月10日活动口径）",
           "reviewed": "2026-12-11"
+        },
+        {
+          "model": "INSPIRE 3",
+          "src": "https://store.revopoint3d.com/cdn/shop/files/INSPIRE33DScanner.jpg?v=1797322142&width=800",
+          "source": "https://store.revopoint3d.com/products/inspire3-portable-hybrid-3d-scanner",
+          "credit": "Revopoint 官方产品图",
+          "reviewed": "2026-12-16"
         }
       ],
       "image_pending": []
