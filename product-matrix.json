@@ -1455,9 +1455,9 @@
     {
       "id": "spaitial",
       "brand": "SpAItial AI",
-      "reviewed": "2026-12-09",
+      "reviewed": "2026-12-17",
       "focus": "手机场景采集、云端重建与生成补全",
-      "summary": "Echo-3高斯场景、Echo-3 Mesh纹理网格；Capture App与开发者API。",
+      "summary": "Echo-3 重建高斯场景，Echo-3 Mesh 生成纹理网格，Proxima-1 把场景拆成可仿真的物体。",
       "products": [
         {
           "name": "Echo-3 / Capture",
@@ -1466,6 +1466,10 @@
         {
           "name": "Echo-3 Mesh",
           "description": "从同类采集数据生成纹理三角网格，导出GLB、FBX、USDZ与OBJ；面向场景编辑、展示与仿真。"
+        },
+        {
+          "name": "Proxima-1",
+          "description": "12月16日开放。支持旧场景转为刚体仿真，质量和摩擦系数由模型估算。新建最低 5,000 积分，导出免费。"
         }
       ],
       "gallery": [
@@ -1495,6 +1499,14 @@
         {
           "title": "公司与产品资料",
           "url": "2026-12-09.html#spaitial"
+        },
+        {
+          "title": "Proxima-1 发布",
+          "url": "https://spaitial.ai/blog/proxima-1-release"
+        },
+        {
+          "title": "积分定价",
+          "url": "https://spaitial.ai/pricing"
         }
       ],
       "group": "手机扫描与场景重建"
