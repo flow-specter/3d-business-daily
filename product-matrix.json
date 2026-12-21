@@ -1604,7 +1604,7 @@
     {
       "id": "lcc",
       "brand": "其域创新 / XGRIDS LCC",
-      "reviewed": "2026-12-09",
+      "reviewed": "2026-12-21",
       "group": "专业重建与场景编辑平台",
       "focus": "Lixel CyberColor：3DGS重建、编辑、可视化与发布",
       "summary": "LCC Studio负责重建和数据处理；LCC Scene Editor负责场景编辑与应用；另有引擎插件和SDK。",
@@ -1620,6 +1620,10 @@
         {
           "name": "引擎插件与SDK",
           "description": "官网提供Unreal、Unity与Web接入入口，用于将场景带入展示与交互应用；具体功能和授权分别查看对应文档。"
+        },
+        {
+          "name": "LCC2 查看器",
+          "description": "12月16日其域创新披露 Agile Lens 开发者为 PICO、Meta Quest 3、XREAL Aura 和 Apple Vision Pro 制作查看器。未列出 PICO 适配型号及上架时间。"
         }
       ],
       "gallery": [
@@ -1653,6 +1657,10 @@
         {
           "title": "官方软件下载与SDK",
           "url": "https://www.xgrids.com/intl/support/download"
+        },
+        {
+          "title": "跨平台查看器进展",
+          "url": "https://www.prnewswire.com/news-releases/xgrids-advances-the-vr-content-ecosystem-with-open-3dgs-technology-and-cross-platform-xr-integration-302969177.html"
         }
       ]
     }
