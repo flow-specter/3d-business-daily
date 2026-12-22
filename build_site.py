@@ -50,6 +50,37 @@ def interaction_script():
     version=hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
     return f'<script data-water-flow="true" src="water-flow.js?v={version}" defer></script>'
 
+def business_directory(paths):
+    from datetime import date
+    months={}
+    for p in paths:
+        months.setdefault(p.stem[:7],[]).append(p)
+    style="""<style>
+    .editions{max-width:960px;margin:auto}.editions h1{margin:0 0 12px}
+    .months{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+    .months a{padding:6px 12px;border:1px solid #c9bba9;border-radius:6px;color:#753814;text-decoration:none}
+    .editions section{scroll-margin-top:190px;margin:0 0 36px}.editions h2{font-size:21px;margin:0 0 8px}
+    .editions small{font-size:14px;color:#6c6156;font-weight:400}
+    .editions .issue-link{display:grid;align-items:center;grid-template-columns:125px 1fr auto;gap:16px;border-top:1px solid #d6cbbc;padding:16px 10px;color:#202522;text-decoration:none;line-height:1.55}
+    .issue-link time{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.issue-link b{color:#9d4b21}
+    .editions .issue-link:hover,.editions .issue-link:focus-visible,.months a:hover{background:#f6e2cb}
+    .issue-link em{background:#e58a49;color:#202522;padding:2px 7px;font:600 13px sans-serif;border-radius:4px}
+    @media(max-width:620px){.editions .issue-link{grid-template-columns:1fr auto;gap:4px 8px;padding:13px 2px}.issue-link span{grid-column:1/-1;grid-row:2;font-size:15px}.issue-link b{grid-area:1/2}}
+    </style>"""
+    def label(m):return f'{m[:4]}年{int(m[5:])}月'
+    body=f'<div class="editions"><h1>行业日报</h1><small>共 {len(paths)} 期</small><div class="months">'+''.join(f'<a href="#month-{m}">{label(m)}</a>' for m in months)+'</div>'
+    for m,items in months.items():
+        body+=f'<section id="month-{m}"><h2>{label(m)} <small> · {len(items)} 期</small></h2>'
+        for p in items:
+            d=date.fromisoformat(p.stem)
+            text=p.read_text(encoding='utf8')
+            summary=get(r'<section class="(?:tldr|summary)[^"]*"[^>]*>(.*?)</section>',text)
+            lead=clean(get(r'<li[^>]*>(.*?)</li>',summary)) or '扫描与打印行业日报'
+            tag='<em>最新</em>' if p==paths[0] else '→'
+            body+=f'<a class="issue-link" href="{p.name}"><time datetime="{d}" aria-label="{d.year}年{d.month}月{d.day}日">{d.month}月{d.day}日 <small>周{"一二三四五六日"[d.weekday()]}</small></time><span>{esc(teaser(lead))}</span><b>{tag}</b></a>'
+        body+='</section>'
+    page('business.html','行业日报',style+body+'</div>','按日期查阅扫描与打印行业日报，浏览每期要闻。')
+
 def edition_paths(tech=False):return sorted(ROOT.glob('tech-20??-??-??.html' if tech else '20??-??-??.html'),reverse=True)
 
 def teaser(text):
@@ -304,7 +335,7 @@ def build_market_context():
     path=ROOT/'market-context.json'
     if not path.exists():return
     data=json.loads(path.read_text(encoding='utf-8'))
-    body='<article class="market-context"><p class="eyebrow">行业资料 / 按披露更新</p><h1>行业经营参考</h1><p class="lede">'+esc(data['description'])+'</p><p class="meta">最近整理：'+esc(data['reviewed'])+'；每项统计期与披露日期见对应来源。</p><p><a class="button" href="business.html">返回最新日报</a> <a class="button" href="companies.html">按公司查找</a></p><section><h2>市场统计</h2>'+data['chart_html']+data['chart_sources_html']+'</section><section><h2>公司最近公开数据</h2><div class="context-table">'+data['company_table_html']+'</div></section><p class="note">'+esc(data['note'])+'</p></article>'
+    body='<article class="market-context"><p class="eyebrow">行业资料 / 按披露更新</p><h1>行业经营参考</h1><p class="lede">'+esc(data['description'])+'</p><p class="meta">最近整理：'+esc(data['reviewed'])+'；每项统计期与披露日期见对应来源。</p><p><a class="button" href="business.html">按日期查看日报</a> <a class="button" href="companies.html">按公司查找</a></p><section><h2>市场统计</h2>'+data['chart_html']+data['chart_sources_html']+'</section><section><h2>公司最近公开数据</h2><div class="context-table">'+data['company_table_html']+'</div></section><p class="note">'+esc(data['note'])+'</p></article>'
     page('market-context.html','行业经营参考',body,data['description'])
 
 def main():
@@ -312,23 +343,23 @@ def main():
     build_market_context()
     commercial=edition_paths();technical=edition_paths(True)
     latest=commercial[0]; lt=technical[0] if technical else None
-    (ROOT/'business.html').write_text(latest.read_text(encoding='utf-8').replace(BASE+latest.name,BASE+latest.name),encoding='utf-8')
+    business_directory(commercial)
     if lt:(ROOT/'tech.html').write_text(lt.read_text(encoding='utf-8'),encoding='utf-8')
     rs=records(); news=[r for r in rs if not r['tech'] and r.get('kind') not in ['knowledge','product']];papers=[r for r in rs if r['tech']]
     build_paper_pages(papers)
     build_industry_sectors(news,papers)
-    latest_body=latest.read_text(encoding='utf-8'); bullets=[clean(x) for x in re.findall(r'<li>(.*?)</li>',get(r'<section class="tldr">(.*?)</section>',latest_body),re.S)][:3]
+    latest_body=latest.read_text(encoding='utf-8'); bullets=[clean(x) for x in re.findall(r'<li>(.*?)</li>',get(r'<section class="tldr[^"]*">(.*?)</section>',latest_body),re.S)][:3]
     tech_body=lt.read_text(encoding='utf-8') if lt else '';tech_bullets=[clean(x) for x in re.findall(r'<li>(.*?)</li>',get(r'<section class="summary".*?>(.*?)</section>',tech_body),re.S)][:3]
     img=get(r'<img[^>]*src="([^"]+)"',tech_body)
     top_news=news[:3]
     headline=next((r['title'] for r in news if r['url'].endswith('#sales')),news[0]['title'])
-    hero='<section class="news-lead"><div><p class="issue-date">'+latest.stem+' · 本期速读</p><h1>'+esc(headline)+'</h1><ul class="lead-lines">'+''.join('<li>'+esc(teaser(b))+'</li>' for b in bullets)+'</ul><div class="quick"><a class="button primary" href="business.html">阅读行业日报</a><a class="button" href="tech.html">阅读论文日报</a></div></div><aside class="lead-side"><h2>本期还值得看</h2>'+''.join('<p><a href="'+esc(r['url'])+'">'+esc(r['title'])+'</a></p>' for r in [n for n in news if n['date']==latest.stem and n['url'].endswith(('#creality','#meshy','#voices'))][:3])+'</aside></section>'
+    hero='<section class="news-lead"><div><p class="issue-date">'+latest.stem+' · 本期速读</p><h1>'+esc(headline)+'</h1><ul class="lead-lines">'+''.join('<li>'+esc(teaser(b))+'</li>' for b in bullets)+'</ul><div class="quick"><a class="button primary" href="'+latest.name+'">阅读最新一期</a><a class="button" href="tech.html">阅读论文日报</a></div></div><aside class="lead-side"><h2>本期还值得看</h2>'+''.join('<p><a href="'+esc(r['url'])+'">'+esc(r['title'])+'</a></p>' for r in [n for n in news if n['date']==latest.stem and n['url'].endswith(('#creality','#meshy','#voices'))][:3])+'</aside></section>'
     photo=get(r'(<figure class="photo">.*?</figure>)',latest_body)
     if photo:
         photo=re.sub(r'<img ', '<img class="visual" width="760" height="460" loading="lazy" decoding="async" ',photo, count=1)
     else:
         photo='<p class="note">本期公司与产品更新</p>'
-    features='<div class="section-head"><h2>本期精选</h2><a href="archive.html">历史日报</a></div><section class="twins"><article class="feature">'+photo+'<p class="meta">'+latest.stem+' / 行业日报</p><h2><a href="business.html">扫描与打印行业日报</a></h2><p class="lede">'+esc(teaser(bullets[0]) if bullets else '')+'</p><a class="read" href="business.html">阅读本期</a></article>'
+    features='<div class="section-head"><h2>本期精选</h2><a href="archive.html">历史日报</a></div><section class="twins"><article class="feature">'+photo+'<p class="meta">'+latest.stem+' / 行业日报</p><h2><a href="'+latest.name+'">扫描与打印行业日报</a></h2><p class="lede">'+esc(teaser(bullets[0]) if bullets else '')+'</p><a class="read" href="'+latest.name+'">阅读本期</a></article>'
     if lt:features+='<article class="feature"><a href="tech.html"><img class="visual" width="760" height="460" src="'+esc(img)+'" alt="最新论文作者原图；出处见论文日报" loading="eager" onerror="this.alt=&quot;原图暂未加载，请进入论文日报查看原始图片链接&quot;"></a><p class="meta">'+lt.stem.removeprefix('tech-')+' / 论文速报</p><h2><a href="tech.html">三维论文日报</a></h2><ul>'+''.join('<li>'+esc(teaser(b))+'</li>' for b in tech_bullets[:2])+'</ul><a class="read" href="tech.html">阅读本期与原论文 →</a></article>'
     features+='</section>'
     home=hero+features+'<div class="section-head"><h2>最近收录</h2><a href="search.html">检索全部资料 →</a></div><div class="grid">'+''.join(card(r) for r in news[:6])+'</div><div class="section-head"><h2>按主题查找</h2></div><div class="topics">'+''.join(f'<a href="search.html?q={esc(q)}">{esc(q)}</a>' for q in ['EINSTAR','Revopoint','Bambu','Creality','Mesh2CAD','3DGS','KIRI','Meshy','PICO','SpAItial'])+'</div><div class="section-head"><h2>行业人物与访谈</h2><a href="interviews.html">进入访谈专辑 →</a></div><p class="lede">公开访谈原文、视频入口与中文摘要，区分受访者表述和已披露事实。</p><h3><a href="interview-kiri-wang.html">王正男谈KIRI Engine与Remy：专业工具与大众记录</a></h3><p class="meta">新京报 · 2026-09-24 · 历史访谈整理</p>'
@@ -344,7 +375,7 @@ def main():
     page('interview-kiri-wang.html','王正男谈KIRI Engine与Remy','<article class="reading"><div class="eyebrow">INTERVIEW / 历史公开访谈</div><h1>专业工具与大众记录：<br>KIRI Engine、Remy的两条路径</h1><p class="meta">原文：新京报贝壳财经 · 2026-09-24 · 记者韦英姿，编辑王进雨</p><p class="lede">以下为原采访的简要概括，数据与计划均对应采访时点。</p><section><h2>一分钟摘要</h2><ul><li>受访者表示，公司当时主要依靠面向专业用户的KIRI Engine贡献收入；Remy尚未订阅收费。</li><li>报道披露Remy用户约280万、月活近100万，来自鸿蒙生态；属于用户规模，非付费人数。</li><li>他把降低记录门槛、提升分享与使用频率作为Remy的关注点；文中提到2026年8月与影石合作。</li></ul></section><section><h2>读原文时可关注</h2><p>两条产品线的用户和商业阶段如何区别，手机与相机合作怎样扩展输入，以及三维内容如何通过现有二维社交平台分享。</p><a class="button primary" href="https://www.bjnews.com.cn/detail/1789701140129753.html">阅读新京报完整访谈 ↗</a></section><p class="note">本文为公开来源摘要，不代表受访者或本站对当前经营状态的新增披露。</p></article>')
     for tech,name,title in [(False,'archive.html','行业日报归档'),(True,'tech-archive.html','论文日报归档')]:
         paths=edition_paths(tech)
-        page(name,title,f'<div class="eyebrow">ARCHIVE / 按日期阅读</div><h1>{title}</h1><ul class="archive-list">'+''.join(f'<li><time>{re.search(r"20\d\d-\d\d-\d\d",p.name).group()}</time><a href="{p.name}">{"三维技术日报" if tech else "扫描与打印行业日报"} →</a></li>' for p in paths)+'</ul>')
+        page(name,title,f'<div class="eyebrow">ARCHIVE / 按日期阅读</div><h1>{title}</h1><ul class="archive-list">'+''.join(f'<li><time>{p.stem[-10:]}</time><a href="{p.name}">{"三维技术日报" if tech else "扫描与打印行业日报"} →</a></li>' for p in paths)+'</ul>')
     about_body='''<article class="reading about-page"><p class="eyebrow">ABOUT / 关于我们</p><h1>看懂三维产业正在发生的变化</h1><p class="lede">三维商业观察整理公司的经营与产品变化、真实使用反馈，以及与行业相关的研究，帮助读者找到值得继续追踪的问题和原始资料。</p>
 <section id="about-focus"><h2>我们关注什么</h2><p>从采集真实世界，到生成、制造和使用三维内容，本站覆盖六个相互关联的方向：</p><ul><li><a href="scanning.html">三维扫描</a>：硬件扫描仪、手机采集、重建与场景编辑软件。</li><li><a href="printing.html">三维打印</a>：设备、材料、切片软件与制造流程。</li><li><a href="arvr.html">AR／VR与空间计算</a>：头显、眼镜、空间交互与内容生态。</li><li><a href="imaging.html">影像硬件</a>：消费级相机、全景与运动影像，以及与三维采集有关的AI硬件。</li><li><a href="robotics.html">具身机器人</a>：产品、三维感知、场景数据与仿真应用。</li><li><a href="world-ai.html">世界模型与三维AI</a>：三维生成、模型补全、空间理解与工具应用。</li></ul></section>
 <section id="about-readers"><h2>适合谁阅读</h2><p>关注产品与研发的从业者，可以查产品矩阵、软件变化和用户反馈；负责市场、渠道和经营的读者，可以跟踪公司披露、价格与客户进展；研究者和开发者，可以沿论文、代码和产品文档继续阅读。</p></section>
@@ -380,7 +411,7 @@ def main():
         item=ET.SubElement(channel,'item');date=re.search(r'20\d\d-\d\d-\d\d',p.name).group()
         for tag,text in [('title',date+' '+('三维技术日报' if tech else '扫描与打印行业日报')),('link',BASE+p.name),('guid',BASE+p.name)]:ET.SubElement(item,tag).text=text
     ET.ElementTree(rss).write(ROOT/'feed.xml',encoding='utf-8',xml_declaration=True)
-    (ROOT/'README.md').write_text('# 三维商业观察\n\n公开三维行业资料门户。\n\n- index.html：门户首页\n- business.html：最新行业日报\n- tech.html：最新技术日报\n- scanning.html / printing.html：主题索引\n- papers.html：六方向论文索引\n- interviews.html：公开人物访谈\n- companies.html / search.html：公司与全文检索\n- YYYY-MM-DD.html / tech-YYYY-MM-DD.html：可修订的日期归档\n\n新增日期HTML后运行 `python build_site.py`，更新门户、索引、RSS与站点地图。所有发布只含公开资料。\n',encoding='utf-8')
+    (ROOT/'README.md').write_text('# 三维商业观察\n\n公开三维行业资料门户。\n\n- index.html：门户首页\n- business.html：行业日报日期目录\n- tech.html：最新技术日报\n- scanning.html / printing.html：主题索引\n- papers.html：六方向论文索引\n- interviews.html：公开人物访谈\n- companies.html / search.html：公司与全文检索\n- YYYY-MM-DD.html / tech-YYYY-MM-DD.html：可修订的日期归档\n\n新增日期HTML后运行 `python build_site.py`，更新门户、索引、RSS与站点地图。所有发布只含公开资料。\n',encoding='utf-8')
     print(json.dumps({'commercial_editions':len(commercial),'technical_editions':len(technical),'search_records':len(rs),'latest_business':latest.name,'latest_tech':lt.name if lt else None}))
 
 THEME_CSS='''

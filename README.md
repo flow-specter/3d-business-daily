@@ -3,7 +3,7 @@
 公开三维行业资料门户。
 
 - index.html：门户首页
-- business.html：最新行业日报
+- business.html：行业日报日期目录
 - tech.html：最新技术日报
 - scanning.html / printing.html：主题索引
 - papers.html：六方向论文索引
